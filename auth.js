@@ -11,6 +11,8 @@ const path = require('path');
 const readline = require('readline');
 
 const BASE_URL = 'https://gomafia.pro';
+const AUTH_DIR = path.join(__dirname, '.auth');
+const STATE_PATH = path.join(AUTH_DIR, 'state.json');
 const LOGIN_PATH = '/login';
 
 let cached = null;
@@ -97,6 +99,33 @@ function isLoginUrl(url) {
     }
 }
 
+function loadState() {
+    try {
+        if (!fs.existsSync(STATE_PATH)) return undefined;
+        return JSON.parse(fs.readFileSync(STATE_PATH, 'utf-8'));
+    } catch {
+        return undefined;
+    }
+}
+
+async function saveState(context) {
+    try {
+        if (!fs.existsSync(AUTH_DIR)) fs.mkdirSync(AUTH_DIR, { recursive: true });
+        await context.storageState({ path: STATE_PATH });
+    } catch (e) {
+        console.warn(`⚠️ Не удалось сохранить сессию: ${e.message}`);
+    }
+}
+
+function clearState() {
+    try { if (fs.existsSync(STATE_PATH)) fs.unlinkSync(STATE_PATH); } catch { /* noop */ }
+}
+
+function hasSavedState() {
+    return fs.existsSync(STATE_PATH);
+}
+
+
 async function login(page, credentials) {
     const creds = credentials || getCredentials();
     if (!creds.login || !creds.password) throw new Error('Нет логина/пароля');
@@ -164,6 +193,7 @@ async function login(page, credentials) {
 
     await page.waitForTimeout(500);
     console.log('✅ Авторизация успешна');
+    try { await saveState(page.context()); } catch { /* noop */ }
     return true;
 }
 
@@ -195,5 +225,9 @@ module.exports = {
     promptCredentials,
     login,
     ensureLoggedIn,
-    isLoginUrl
+    isLoginUrl,
+    loadState,
+    saveState,
+    clearState,
+    hasSavedState
 };

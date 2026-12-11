@@ -1,5 +1,6389 @@
 [
   {
+    "tournament": "Doppelgänger 2026, Россия, Москва",
+    "url": "https://gomafia.pro/tournament/2701",
+    "dateStart": "2026-12-12",
+    "dateEnd": "2026-12-13",
+    "type": "individual",
+    "elo_average": 2233,
+    "elo_delta": 0,
+    "gg": 0,
+    "star": 3,
+    "hasFinalStage": false,
+    "inFinal": false,
+    "standings": [],
+    "team": null,
+    "games": [
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 1",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Ever",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": null,
+        "mvp": [],
+        "composition": [
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Мираж",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2646.09
+          },
+          {
+            "name": "Клоун228",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2286.21
+          },
+          {
+            "name": "L.e.x.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2124.33
+          },
+          {
+            "name": "Статистика",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2482.02
+          },
+          {
+            "name": "Darand",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2085.9
+          },
+          {
+            "name": "Лис",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2357.9
+          },
+          {
+            "name": "Dying Devil",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3149.27
+          },
+          {
+            "name": "Sonya Blade",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2592.72
+          },
+          {
+            "name": "007",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3276.68
+          }
+        ],
+        "averageElo": 2601
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 2",
+        "tableNumber": "Стол 8",
+        "tableJudge": "KEEPER",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": null,
+        "mvp": [],
+        "composition": [
+          {
+            "name": "Богема",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2360.04
+          },
+          {
+            "name": "Azula",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1000
+          },
+          {
+            "name": "Телепат",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2841.83
+          },
+          {
+            "name": "Паровоз",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1562.09
+          },
+          {
+            "name": "Просто Толя",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2983.42
+          },
+          {
+            "name": "Разгром",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2017.93
+          },
+          {
+            "name": "Каватэ",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1630.32
+          },
+          {
+            "name": "Бастурма",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2365.67
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Sirena",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2549.41
+          }
+        ],
+        "averageElo": 2232
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 3",
+        "tableNumber": "Стол 2",
+        "tableJudge": "Дари",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": null,
+        "mvp": [],
+        "composition": [
+          {
+            "name": "ЭфДжейкин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "СНЕЖА",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2124.19
+          },
+          {
+            "name": "smd",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2260.91
+          },
+          {
+            "name": "Заварка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2249.39
+          },
+          {
+            "name": "Ариадна",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1844.12
+          },
+          {
+            "name": "Клоун228",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2286.21
+          },
+          {
+            "name": "Радиатор",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0
+          },
+          {
+            "name": "Loki",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2876.77
+          },
+          {
+            "name": "Nigma",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2515.29
+          }
+        ],
+        "averageElo": 2396
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 4",
+        "tableNumber": "Стол 9",
+        "tableJudge": "Плюша",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": null,
+        "mvp": [],
+        "composition": [
+          {
+            "name": "Чёрная вдова",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2490.28
+          },
+          {
+            "name": "Cопрано",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1000
+          },
+          {
+            "name": "Нимфа.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1670.8
+          },
+          {
+            "name": "Игрок 9",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2659.02
+          },
+          {
+            "name": "Смайлик",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2835.54
+          },
+          {
+            "name": "Кассандрa",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0
+          },
+          {
+            "name": "Procrastinator",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1592.87
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Фар",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2280.35
+          },
+          {
+            "name": "Неадекват",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2295.1
+          }
+        ],
+        "averageElo": 2204
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 5",
+        "tableNumber": "Стол 10",
+        "tableJudge": "Зажигалочка",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": null,
+        "mvp": [],
+        "composition": [
+          {
+            "name": "Папаха",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2728.07
+          },
+          {
+            "name": "Procrastinator",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1592.87
+          },
+          {
+            "name": "Kev",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1981.45
+          },
+          {
+            "name": "_Крокодильчик_",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2417.93
+          },
+          {
+            "name": "Муфаса",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2883.95
+          },
+          {
+            "name": "Incognitо",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2599.51
+          },
+          {
+            "name": "Стоников",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3237.79
+          },
+          {
+            "name": "Никто.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2806.87
+          },
+          {
+            "name": "Воробушек",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3229.47
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          }
+        ],
+        "averageElo": 2649
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 6",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Ever",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": null,
+        "mvp": [],
+        "composition": [
+          {
+            "name": "Сладкая",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1666.82
+          },
+          {
+            "name": "Ирония",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2484.15
+          },
+          {
+            "name": "ДаФомин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3069.61
+          },
+          {
+            "name": "Пифагор",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1924.31
+          },
+          {
+            "name": "Аполлинария",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1188.05
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Муфаса",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2883.95
+          },
+          {
+            "name": "Каватэ",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1630.32
+          },
+          {
+            "name": "Shakal",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1000
+          },
+          {
+            "name": "Эд",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2318.63
+          }
+        ],
+        "averageElo": 2117
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 7",
+        "tableNumber": "Стол 7",
+        "tableJudge": "Мол4ун",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": null,
+        "mvp": [],
+        "composition": [
+          {
+            "name": "Еления Холовна",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2477.48
+          },
+          {
+            "name": "Ультра",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2095.42
+          },
+          {
+            "name": "Мираж",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2646.09
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Баунти",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2647.35
+          },
+          {
+            "name": "Юпитер",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2210.45
+          },
+          {
+            "name": "EZY BLACK",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3146.68
+          },
+          {
+            "name": "Марфа",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2645.45
+          },
+          {
+            "name": "Аполлинария",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1188.05
+          },
+          {
+            "name": "Сону",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2213.44
+          }
+        ],
+        "averageElo": 2428
+      }
+    ],
+    "index": 1,
+    "playerUrl": "https://gomafia.pro/stats/972",
+    "playerName": "Lemona",
+    "playerId": 972
+  },
+  {
+    "tournament": "Mystery Trophy 2026, Россия, Москва",
+    "url": "https://gomafia.pro/tournament/2700",
+    "dateStart": "2026-12-05",
+    "dateEnd": "2026-12-06",
+    "type": "individual",
+    "elo_average": 2320,
+    "elo_delta": 15,
+    "gg": 24,
+    "star": 3,
+    "hasFinalStage": true,
+    "inFinal": true,
+    "standings": [
+      {
+        "source": "json",
+        "stage": "Итог (Финал)",
+        "rank": 7,
+        "total_points": 14.09,
+        "sum_db": 3.64,
+        "plus": 4.08,
+        "minus": 0.64,
+        "first_kill_point": 0.2,
+        "compensation_point": 0.25,
+        "wins": 10,
+        "wins_as_don": 0,
+        "wins_as_sheriff": 1,
+        "first_kill": 2,
+        "gg": 24,
+        "elo_delta": 15,
+        "is_paid": true
+      },
+      {
+        "source": "json",
+        "stage": "Отбор (не прошёл в Финал)",
+        "rank": 7,
+        "total_points": 12.05,
+        "sum_db": 2.8,
+        "plus": 3,
+        "minus": 0.4,
+        "first_kill_point": 0.2,
+        "compensation_point": 0.25,
+        "wins": 9,
+        "wins_as_don": 0,
+        "wins_as_sheriff": 1,
+        "first_kill": 2,
+        "gg": 24,
+        "elo_delta": 15,
+        "is_paid": true
+      }
+    ],
+    "team": null,
+    "games": [
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 1",
+        "tableNumber": "Стол 4",
+        "tableJudge": "Мол4ун",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Lemona",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Кудряшка Сью.",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Неон",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": 1.2,
+            "elo": 3244.87
+          },
+          {
+            "name": "Викуша",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 1.3,
+            "elo": 2016.51
+          },
+          {
+            "name": "4ацкий",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2436.3
+          },
+          {
+            "name": "Licht",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5
+          },
+          {
+            "name": "Никто.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2806.87
+          },
+          {
+            "name": "Кудряшка Сью.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 1124.08
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "lg",
+            "points": 1.03,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3008.16
+          },
+          {
+            "name": "meT",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 2999.26
+          },
+          {
+            "name": "Кассандрa",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4
+          },
+          {
+            "name": "Аргентум",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2290.15
+          }
+        ],
+        "averageElo": 2491
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 2",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Крёстный Отец",
+        "role": "Маф",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "Paradise",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "День",
+            "role": "Дон",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "Paradise",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.68,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3155.35
+          },
+          {
+            "name": "Trust",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2466.26
+          },
+          {
+            "name": "Че",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.8,
+            "elo": 2106.67
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 3008.16
+          },
+          {
+            "name": "mh",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 2486.79
+          },
+          {
+            "name": "007",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.8,
+            "elo": 3276.68
+          },
+          {
+            "name": "РФ",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3531.41
+          },
+          {
+            "name": "День",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 2420.07
+          },
+          {
+            "name": "Чёрный Ящик",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1688.35
+          },
+          {
+            "name": "dank0sha",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 1645.28
+          }
+        ],
+        "averageElo": 2579
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 3",
+        "tableNumber": "Стол 7",
+        "tableJudge": "Воробушек",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "РФ",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Свой",
+            "role": "Дон",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "Сладкая",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 1666.82
+          },
+          {
+            "name": "Парус",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1719.59
+          },
+          {
+            "name": "МARS",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2545.94
+          },
+          {
+            "name": "_Крокодильчик_",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.3,
+            "elo": 2417.93
+          },
+          {
+            "name": "Радиатор",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4
+          },
+          {
+            "name": "РФ",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.28,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3531.41
+          },
+          {
+            "name": "Rumi",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 1669.41
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 3008.16
+          },
+          {
+            "name": "Свой",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 2567.7
+          },
+          {
+            "name": "Йогурт",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2918.92
+          }
+        ],
+        "averageElo": 2450
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 4",
+        "tableNumber": "Стол 2",
+        "tableJudge": "Yupi",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": null,
+        "mvp": [
+          {
+            "name": "Губернатор",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "ведунЪ______________",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 1325.22
+          },
+          {
+            "name": "MUR",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2645.84
+          },
+          {
+            "name": "Nigma",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2515.29
+          },
+          {
+            "name": "ДаФомин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 3069.61
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 3008.16
+          },
+          {
+            "name": "Incognitо",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2599.51
+          },
+          {
+            "name": "б0р0да",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 2480.75
+          },
+          {
+            "name": "Губернатор",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 1890.41
+          },
+          {
+            "name": "EvgeN",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 1661.53
+          },
+          {
+            "name": "Ревизoр",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1832.69
+          }
+        ],
+        "averageElo": 2303
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 5",
+        "tableNumber": "Стол 5",
+        "tableJudge": "Баунти",
+        "role": "Шериф",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Lemona",
+          "role": "Шериф",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "EZY BLACK",
+            "role": "Мирный",
+            "points": 1.7
+          },
+          {
+            "name": "РусКор",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Djazz",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2049.03
+          },
+          {
+            "name": "Lemona",
+            "role": "Шериф",
+            "isYou": true,
+            "playType": "lg",
+            "points": 1.43,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3008.16
+          },
+          {
+            "name": "EZY BLACK",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3146.68
+          },
+          {
+            "name": "Нелли",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2745.98
+          },
+          {
+            "name": "Мэд",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2719.3
+          },
+          {
+            "name": "Еления Холовна",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2477.48
+          },
+          {
+            "name": "Аргентум",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 2290.15
+          },
+          {
+            "name": "Леди",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 2932.58
+          },
+          {
+            "name": "Ревизoр",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1832.69
+          },
+          {
+            "name": "РусКор",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2560.31
+          }
+        ],
+        "averageElo": 2576
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 6",
+        "tableNumber": "Стол 6",
+        "tableJudge": "Настасья Филипповна",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Чаплин",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Dying Devil",
+            "role": "Мирный",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "Растишка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3246.54
+          },
+          {
+            "name": "Йогурт",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 2918.92
+          },
+          {
+            "name": "Dying Devil",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 3149.27
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.6,
+            "elo": 2963.08
+          },
+          {
+            "name": "Вторник",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1744.02
+          },
+          {
+            "name": "Кассандрa",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3
+          },
+          {
+            "name": "Пифагор",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 1924.31
+          },
+          {
+            "name": "Чаплин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.43,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2880.63
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 1,
+            "elo": 3008.16
+          },
+          {
+            "name": "Парус",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 1719.59
+          }
+        ],
+        "averageElo": 2617
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 7",
+        "tableNumber": "Стол 8",
+        "tableJudge": "Плюша",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Licht",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Sladkaya",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Свой",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 2567.7
+          },
+          {
+            "name": "Paradise",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.8,
+            "elo": 3155.35
+          },
+          {
+            "name": "Licht",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.79,
+            "isFirstKill": true,
+            "lhStatus": "частичный"
+          },
+          {
+            "name": "Triss",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 1780.7
+          },
+          {
+            "name": "б0р0да",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2480.75
+          },
+          {
+            "name": "Trust",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2466.26
+          },
+          {
+            "name": "Sladkaya",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 1000
+          },
+          {
+            "name": "Вторник",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.6,
+            "elo": 1744.02
+          },
+          {
+            "name": "Antonio",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2938.18
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 3008.16
+          }
+        ],
+        "averageElo": 2349
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 8",
+        "tableNumber": "Стол 2",
+        "tableJudge": "Yupi",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Incognitо",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "_Крокодильчик_",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2417.93
+          },
+          {
+            "name": "Чаплин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2880.63
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3008.16
+          },
+          {
+            "name": "Ривер",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2620.05
+          },
+          {
+            "name": "Бастурма",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2365.67
+          },
+          {
+            "name": "Licht",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6
+          },
+          {
+            "name": "Cobalt",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2329.89
+          },
+          {
+            "name": "Фаффка",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1468.59
+          },
+          {
+            "name": "Incognitо",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.76,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2599.51
+          },
+          {
+            "name": "Рокси",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2649.84
+          }
+        ],
+        "averageElo": 2482
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 9",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Адвокат",
+        "role": "Маф",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "Фреско",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "Фанатка футбола",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 1292.34
+          },
+          {
+            "name": "Аполлинария",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 1188.05
+          },
+          {
+            "name": "Cobalt",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 2329.89
+          },
+          {
+            "name": "Фреско",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.4,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3403.85
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 3008.16
+          },
+          {
+            "name": "Ривер",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 2620.05
+          },
+          {
+            "name": "Шико",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 2493.87
+          },
+          {
+            "name": "Triss",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 1780.7
+          },
+          {
+            "name": "Рокси",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 2649.84
+          },
+          {
+            "name": "Никто.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.5,
+            "elo": 2806.87
+          }
+        ],
+        "averageElo": 2357
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 10",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Адвокат",
+        "role": "Маф",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "EZY BLACK",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "День",
+            "role": "Маф",
+            "points": 1.9
+          }
+        ],
+        "composition": [
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "n",
+            "points": 1,
+            "elo": 3008.16
+          },
+          {
+            "name": "Бап",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2322.22
+          },
+          {
+            "name": "Губернатор",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 1890.41
+          },
+          {
+            "name": "EZY BLACK",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.98,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3146.68
+          },
+          {
+            "name": "Растишка",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 3246.54
+          },
+          {
+            "name": "Рокси",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 2649.84
+          },
+          {
+            "name": "День",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.9,
+            "elo": 2420.07
+          },
+          {
+            "name": "Фаффка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1468.59
+          },
+          {
+            "name": "Triss",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1780.7
+          },
+          {
+            "name": "Неон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 3244.87
+          }
+        ],
+        "averageElo": 2518
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 11",
+        "tableNumber": "Стол 2",
+        "tableJudge": "Yupi",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Сладкая",
+          "role": "Шериф",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Мэд",
+            "role": "Маф",
+            "points": 1.6
+          },
+          {
+            "name": "MUR",
+            "role": "Дон",
+            "points": 1.6
+          }
+        ],
+        "composition": [
+          {
+            "name": "Мэд",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2719.3
+          },
+          {
+            "name": "Cobalt",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.3,
+            "elo": 2329.89
+          },
+          {
+            "name": "Triss",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1780.7
+          },
+          {
+            "name": "MUR",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2645.84
+          },
+          {
+            "name": "Сладкая",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.55,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 1666.82
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 3008.16
+          },
+          {
+            "name": "Неон",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 3244.87
+          },
+          {
+            "name": "Antonio",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.2,
+            "elo": 2938.18
+          },
+          {
+            "name": "Бап",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2322.22
+          },
+          {
+            "name": "Game over",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1292.66
+          }
+        ],
+        "averageElo": 2395
+      },
+      {
+        "round": "Финал",
+        "gameNumber": "Игра 12",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Крёстный Отец",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "meT",
+          "role": "Шериф",
+          "lhStatus": "нулевой"
+        },
+        "mvp": [
+          {
+            "name": "Свой",
+            "role": "Маф",
+            "points": 2.04
+          }
+        ],
+        "composition": [
+          {
+            "name": "meT",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "b",
+            "points": -0.12,
+            "isFirstKill": true,
+            "lhStatus": "нулевой",
+            "elo": 2999.26
+          },
+          {
+            "name": "Чаплин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.36,
+            "elo": 2880.63
+          },
+          {
+            "name": "007",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.24,
+            "elo": 3276.68
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.68,
+            "elo": 2963.08
+          },
+          {
+            "name": "День",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.92,
+            "elo": 2420.07
+          },
+          {
+            "name": "Неон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.24,
+            "elo": 3244.87
+          },
+          {
+            "name": "Свой",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 2.04,
+            "elo": 2567.7
+          },
+          {
+            "name": "Растишка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3246.54
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "r",
+            "points": -0.24,
+            "elo": 3008.16
+          },
+          {
+            "name": "Никто.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.24,
+            "elo": 2806.87
+          }
+        ],
+        "averageElo": 2941
+      },
+      {
+        "round": "Финал",
+        "gameNumber": "Игра 13",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Крёстный Отец",
+        "role": "Маф",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": null,
+        "mvp": [
+          {
+            "name": "Растишка",
+            "role": "Маф",
+            "points": 2.28
+          }
+        ],
+        "composition": [
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.68,
+            "elo": 3008.16
+          },
+          {
+            "name": "Свой",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.68,
+            "elo": 2567.7
+          },
+          {
+            "name": "Никто.",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.36,
+            "elo": 2806.87
+          },
+          {
+            "name": "meT",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.24,
+            "elo": 2999.26
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.84,
+            "elo": 2963.08
+          },
+          {
+            "name": "День",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 2420.07
+          },
+          {
+            "name": "007",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.36,
+            "elo": 3276.68
+          },
+          {
+            "name": "Чаплин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.48,
+            "elo": 2880.63
+          },
+          {
+            "name": "Растишка",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 2.28,
+            "elo": 3246.54
+          },
+          {
+            "name": "Неон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.24,
+            "elo": 3244.87
+          }
+        ],
+        "averageElo": 2941
+      },
+      {
+        "round": "Финал",
+        "gameNumber": "Игра 14",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Крёстный Отец",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "007",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Никто.",
+            "role": "Дон",
+            "points": 2.04
+          },
+          {
+            "name": "Свой",
+            "role": "Маф",
+            "points": 2.04
+          }
+        ],
+        "composition": [
+          {
+            "name": "Никто.",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 2.04,
+            "elo": 2806.87
+          },
+          {
+            "name": "meT",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.44,
+            "elo": 2999.26
+          },
+          {
+            "name": "Растишка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.48,
+            "elo": 3246.54
+          },
+          {
+            "name": "007",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.54,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3276.68
+          },
+          {
+            "name": "Свой",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 2.04,
+            "elo": 2567.7
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.72,
+            "elo": 2963.08
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 0.24,
+            "elo": 3008.16
+          },
+          {
+            "name": "День",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.84,
+            "elo": 2420.07
+          },
+          {
+            "name": "Неон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.48,
+            "elo": 3244.87
+          },
+          {
+            "name": "Чаплин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.72,
+            "elo": 2880.63
+          }
+        ],
+        "averageElo": 2941
+      },
+      {
+        "round": "Финал",
+        "gameNumber": "Игра 15",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Крёстный Отец",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Свой",
+          "role": "Мирный",
+          "lhStatus": "полный"
+        },
+        "mvp": [
+          {
+            "name": "Неон",
+            "role": "Дон",
+            "points": 2.04
+          },
+          {
+            "name": "День",
+            "role": "Маф",
+            "points": 2.04
+          }
+        ],
+        "composition": [
+          {
+            "name": "Чаплин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2880.63
+          },
+          {
+            "name": "Никто.",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.72,
+            "elo": 2806.87
+          },
+          {
+            "name": "Неон",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 2.04,
+            "elo": 3244.87
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 0.36,
+            "elo": 3008.16
+          },
+          {
+            "name": "007",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.24,
+            "elo": 3276.68
+          },
+          {
+            "name": "meT",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.84,
+            "elo": 2999.26
+          },
+          {
+            "name": "Растишка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 3246.54
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 1.2,
+            "elo": 2963.08
+          },
+          {
+            "name": "День",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 2.04,
+            "elo": 2420.07
+          },
+          {
+            "name": "Свой",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "g",
+            "points": 1.14,
+            "isFirstKill": true,
+            "lhStatus": "полный",
+            "elo": 2567.7
+          }
+        ],
+        "averageElo": 2941
+      }
+    ],
+    "index": 2
+  },
+  {
+    "tournament": "Кубок Сибири и Урала 2026, Россия, Омск",
+    "url": "https://gomafia.pro/tournament/2660",
+    "dateStart": "2026-11-28",
+    "dateEnd": "2026-11-29",
+    "type": "individual",
+    "elo_average": 2204,
+    "elo_delta": 6,
+    "gg": 0,
+    "star": 5,
+    "hasFinalStage": true,
+    "inFinal": false,
+    "standings": [
+      {
+        "source": "json",
+        "stage": "Отбор (не прошёл в Финал)",
+        "rank": 21,
+        "total_points": 8.6,
+        "sum_db": 3,
+        "plus": 3.6,
+        "minus": 1,
+        "first_kill_point": 0,
+        "compensation_point": 0,
+        "wins": 6,
+        "wins_as_don": 1,
+        "wins_as_sheriff": 0,
+        "first_kill": 1,
+        "gg": 0,
+        "elo_delta": 6,
+        "is_paid": true
+      }
+    ],
+    "team": null,
+    "games": [
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 1",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Дро",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Lemona",
+          "role": "Мирный",
+          "lhStatus": "нулевой"
+        },
+        "mvp": [
+          {
+            "name": "Алек",
+            "role": "Дон",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "SUSHONIY",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1111.57
+          },
+          {
+            "name": "Змея",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2271.28
+          },
+          {
+            "name": "Myзыка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 1918.49
+          },
+          {
+            "name": "XyJIuraHkа",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.5,
+            "elo": 2199.88
+          },
+          {
+            "name": "Анхель",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1487.18
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "b",
+            "points": -0.2,
+            "isFirstKill": true,
+            "lhStatus": "нулевой",
+            "elo": 3008.16
+          },
+          {
+            "name": "MAGIС",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 2011.61
+          },
+          {
+            "name": "Starry",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 1982.3
+          },
+          {
+            "name": "Алек",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2673.09
+          },
+          {
+            "name": "Филя",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2830.34
+          }
+        ],
+        "averageElo": 2149
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 2",
+        "tableNumber": "Стол 5",
+        "tableJudge": "ЗПП",
+        "role": "Маф",
+        "winner": "Мирные",
+        "isWin": false,
+        "firstKill": {
+          "name": "Incognitо",
+          "role": "Мирный",
+          "lhStatus": "нулевой"
+        },
+        "mvp": [
+          {
+            "name": "Воробей",
+            "role": "Мирный",
+            "points": 1.7
+          },
+          {
+            "name": "Сэлем",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Воробей",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2643.63
+          },
+          {
+            "name": "Шахматиcт",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.5,
+            "elo": 1135.95
+          },
+          {
+            "name": "АКа",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2608.99
+          },
+          {
+            "name": "Matis",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2692.08
+          },
+          {
+            "name": "Сангрисса",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 1878.28
+          },
+          {
+            "name": "Сэлем",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2120.98
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Ларри",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 2233.4
+          },
+          {
+            "name": "SUSHONIY",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1111.57
+          },
+          {
+            "name": "Incognitо",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "b",
+            "points": 0.7,
+            "isFirstKill": true,
+            "lhStatus": "нулевой",
+            "elo": 2599.51
+          }
+        ],
+        "averageElo": 2203
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 3",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Дро",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Ясно",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "VerTu",
+            "role": "Дон",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Зонтик",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -1,
+            "elo": 1564.18
+          },
+          {
+            "name": "Ясно",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": -0.17,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 1899.23
+          },
+          {
+            "name": "Кирпич",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 2310.99
+          },
+          {
+            "name": "Джоли",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2004.63
+          },
+          {
+            "name": "Sikoka",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2187.77
+          },
+          {
+            "name": "Монарх",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 2972.46
+          },
+          {
+            "name": "VerTu",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 1905.66
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 3008.16
+          },
+          {
+            "name": "Mickey",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2360.74
+          },
+          {
+            "name": "Аноним",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 1998.77
+          }
+        ],
+        "averageElo": 2221
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 4",
+        "tableNumber": "Стол 2",
+        "tableJudge": "kam1kk.",
+        "role": "Маф",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "Ник.",
+          "role": "Мирный",
+          "lhStatus": "нулевой"
+        },
+        "mvp": [
+          {
+            "name": "Кубик",
+            "role": "Дон",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Sandrita",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 1819.21
+          },
+          {
+            "name": "Sladkaya",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 1000
+          },
+          {
+            "name": "Монарх",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.3,
+            "elo": 2972.46
+          },
+          {
+            "name": "Chicago",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 1000
+          },
+          {
+            "name": "Ник.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "b",
+            "points": -0.4,
+            "isFirstKill": true,
+            "lhStatus": "нулевой",
+            "elo": 2802.73
+          },
+          {
+            "name": "_Крокодильчик_",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 2417.93
+          },
+          {
+            "name": "Кудрявый",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 2674.68
+          },
+          {
+            "name": "слюни",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2028.49
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 3008.16
+          },
+          {
+            "name": "Кубик",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2086.58
+          }
+        ],
+        "averageElo": 2181
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 5",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Дро",
+        "role": "Маф",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "OBollj",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Ник.",
+            "role": "Дон",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Юпитер",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.8,
+            "elo": 2210.45
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "r",
+            "points": 1.1,
+            "elo": 3008.16
+          },
+          {
+            "name": "MAGIС",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2011.61
+          },
+          {
+            "name": "OBollj",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.1,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2844.96
+          },
+          {
+            "name": "Faust",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1306.73
+          },
+          {
+            "name": "Ник.",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2802.73
+          },
+          {
+            "name": "Джоли",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 2004.63
+          },
+          {
+            "name": "Фаффка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1468.59
+          },
+          {
+            "name": "Латина",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2480.8
+          },
+          {
+            "name": "Leonora",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1624.12
+          }
+        ],
+        "averageElo": 2176
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 6",
+        "tableNumber": "Стол 7",
+        "tableJudge": "Саске",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": null,
+        "mvp": [
+          {
+            "name": "Скай",
+            "role": "Шериф",
+            "points": 1.6
+          }
+        ],
+        "composition": [
+          {
+            "name": "Кубик",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2086.58
+          },
+          {
+            "name": "DaniCimo",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2
+          },
+          {
+            "name": "Воробушек",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3229.47
+          },
+          {
+            "name": "Анхель",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 1487.18
+          },
+          {
+            "name": "Скай",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2547.9
+          },
+          {
+            "name": "Фаффка",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1468.59
+          },
+          {
+            "name": "Ansar",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1840.58
+          },
+          {
+            "name": "Шахматиcт",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 1135.95
+          },
+          {
+            "name": "Жан",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 926.41
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 3008.16
+          }
+        ],
+        "averageElo": 1970
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 7",
+        "tableNumber": "Стол 2",
+        "tableJudge": "kam1kk.",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "XyJIuraHkа",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Cleo",
+            "role": "Мирный",
+            "points": 1.7
+          },
+          {
+            "name": "Фреско",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Cleo",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 1366.82
+          },
+          {
+            "name": "Bourbon",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2095.78
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3008.16
+          },
+          {
+            "name": "Сэлем",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2120.98
+          },
+          {
+            "name": "Фреско",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3403.85
+          },
+          {
+            "name": "Юпитер",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2210.45
+          },
+          {
+            "name": "Чаплин",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2880.63
+          },
+          {
+            "name": "Forever Alone",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.6,
+            "elo": 1000
+          },
+          {
+            "name": "XyJIuraHkа",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.96,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2199.88
+          },
+          {
+            "name": "Frame",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 1164.03
+          }
+        ],
+        "averageElo": 2145
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 8",
+        "tableNumber": "Стол 2",
+        "tableJudge": "kam1kk.",
+        "role": "Маф",
+        "winner": "Мирные",
+        "isWin": false,
+        "firstKill": {
+          "name": "Воробушек",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Chicago",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Воробушек",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.66,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3229.47
+          },
+          {
+            "name": "слюни",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2028.49
+          },
+          {
+            "name": "Юпитер",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2210.45
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Starry",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 1982.3
+          },
+          {
+            "name": "Flexiq",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 1622.8
+          },
+          {
+            "name": "xXxЛУКАНИКИФОРОВxXx",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2355.28
+          },
+          {
+            "name": "Сангрисса",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 1878.28
+          },
+          {
+            "name": "OBollj",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.6,
+            "elo": 2844.96
+          },
+          {
+            "name": "Chicago",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 1000
+          }
+        ],
+        "averageElo": 2216
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 9",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Картер",
+        "role": "Дон",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "OBollj",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Lemona",
+            "role": "Дон",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "Сангрисса",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 1878.28
+          },
+          {
+            "name": "MAGIС",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2011.61
+          },
+          {
+            "name": "Скай",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2547.9
+          },
+          {
+            "name": "Incognitо",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 2599.51
+          },
+          {
+            "name": "Lemona",
+            "role": "Дон",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 3008.16
+          },
+          {
+            "name": "Пожарский",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2690.57
+          },
+          {
+            "name": "Forever Alone",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1000
+          },
+          {
+            "name": "Блэк Джек",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2381.3
+          },
+          {
+            "name": "Licht",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2
+          },
+          {
+            "name": "OBollj",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.6,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2844.96
+          }
+        ],
+        "averageElo": 2329
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 10",
+        "tableNumber": "Стол 2",
+        "tableJudge": "kam1kk.",
+        "role": "Маф",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "xXxЛУКАНИКИФОРОВxXx",
+          "role": "Мирный",
+          "lhStatus": "нулевой"
+        },
+        "mvp": [
+          {
+            "name": "Bourbon",
+            "role": "Дон",
+            "points": 1.6
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "points": 1.6
+          },
+          {
+            "name": "Exi1e",
+            "role": "Маф",
+            "points": 1.6
+          }
+        ],
+        "composition": [
+          {
+            "name": "Bourbon",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2095.78
+          },
+          {
+            "name": "xXxЛУКАНИКИФОРОВxXx",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "b",
+            "points": 0,
+            "isFirstKill": true,
+            "lhStatus": "нулевой",
+            "elo": 2355.28
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 3008.16
+          },
+          {
+            "name": "Воробей",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2643.63
+          },
+          {
+            "name": "Флай",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 3118.62
+          },
+          {
+            "name": "Воробушек",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.3,
+            "elo": 3229.47
+          },
+          {
+            "name": "Змея",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 2271.28
+          },
+          {
+            "name": "Exi1e",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2689.61
+          },
+          {
+            "name": "Юпитер",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.3,
+            "elo": 2210.45
+          },
+          {
+            "name": "Licht",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4
+          }
+        ],
+        "averageElo": 2625
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 11",
+        "tableNumber": "Стол 2",
+        "tableJudge": "kam1kk.",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Vendetta",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Кубик",
+            "role": "Маф",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "Змея",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2271.28
+          },
+          {
+            "name": "слюни",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2028.49
+          },
+          {
+            "name": "Кубик",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 2086.58
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 3008.16
+          },
+          {
+            "name": "Starry",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 1982.3
+          },
+          {
+            "name": "Incognitо",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2599.51
+          },
+          {
+            "name": "Фаффка",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 1468.59
+          },
+          {
+            "name": "Vendetta",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.55,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2821.03
+          },
+          {
+            "name": "Forever Alone",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.7,
+            "elo": 1000
+          },
+          {
+            "name": "OlоF",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.5,
+            "elo": 2523.59
+          }
+        ],
+        "averageElo": 2179
+      }
+    ],
+    "index": 3
+  },
+  {
+    "tournament": "Game Cup 2026, Россия, Москва",
+    "url": "https://gomafia.pro/tournament/2699",
+    "dateStart": "2026-11-21",
+    "dateEnd": "2026-11-22",
+    "type": "individual",
+    "elo_average": 2303,
+    "elo_delta": -4,
+    "gg": 0,
+    "star": 4,
+    "hasFinalStage": true,
+    "inFinal": false,
+    "standings": [
+      {
+        "source": "json",
+        "stage": "Отбор (не прошёл в Финал)",
+        "rank": 46,
+        "total_points": 5.93,
+        "sum_db": 2.8,
+        "plus": 3.5,
+        "minus": 0.8,
+        "first_kill_point": 0.1,
+        "compensation_point": 0.13,
+        "wins": 3,
+        "wins_as_don": 1,
+        "wins_as_sheriff": 0,
+        "first_kill": 1,
+        "gg": 0,
+        "elo_delta": -4,
+        "is_paid": true
+      }
+    ],
+    "team": null,
+    "games": [
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 1",
+        "tableNumber": "Стол 4",
+        "tableJudge": "KEEPER",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Lemona",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Cheena",
+            "role": "Маф",
+            "points": 1.6
+          },
+          {
+            "name": "Elen",
+            "role": "Маф",
+            "points": 1.6
+          }
+        ],
+        "composition": [
+          {
+            "name": "Оксюморон",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2963.08
+          },
+          {
+            "name": "Градиент",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 3510.91
+          },
+          {
+            "name": "Фederal",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2207.28
+          },
+          {
+            "name": "Incognitо",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2599.51
+          },
+          {
+            "name": "Rumi",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 1669.41
+          },
+          {
+            "name": "Cheena",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 1412.75
+          },
+          {
+            "name": "Elen",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2290.29
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "lg",
+            "points": -0.17,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3008.16
+          },
+          {
+            "name": "ОД",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2218.47
+          },
+          {
+            "name": "Чёрная вдова",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 2490.28
+          }
+        ],
+        "averageElo": 2437
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 2",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Крёстный Отец",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Сира",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Аполлинария",
+            "role": "Маф",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Стоников",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3237.79
+          },
+          {
+            "name": "б0р0да",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 2480.75
+          },
+          {
+            "name": "Вторник",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 1744.02
+          },
+          {
+            "name": "Сира",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.75,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 1668.13
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 3008.16
+          },
+          {
+            "name": "Аполлинария",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 1188.05
+          },
+          {
+            "name": "_Leo_",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2383.23
+          },
+          {
+            "name": "Берлускони",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.5,
+            "elo": 3016.31
+          },
+          {
+            "name": "EvgeN",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 1661.53
+          },
+          {
+            "name": "Енч",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 2355.62
+          }
+        ],
+        "averageElo": 2274
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 3",
+        "tableNumber": "Стол 7",
+        "tableJudge": "Настасья Филипповна",
+        "role": "Дон",
+        "winner": "Мирные",
+        "isWin": false,
+        "firstKill": {
+          "name": "Dying Devil",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Фреско",
+            "role": "Мирный",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "Вояджер",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 1369.73
+          },
+          {
+            "name": "Cheena",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1412.75
+          },
+          {
+            "name": "Феня",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4
+          },
+          {
+            "name": "Фреско",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 3403.85
+          },
+          {
+            "name": "Dying Devil",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.53,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3149.27
+          },
+          {
+            "name": "Lemona",
+            "role": "Дон",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Эд",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2318.63
+          },
+          {
+            "name": "4ацкий",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 2436.3
+          },
+          {
+            "name": "ДаФомин",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.8,
+            "elo": 3069.61
+          },
+          {
+            "name": "Вторник",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 1744.02
+          }
+        ],
+        "averageElo": 2435
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 4",
+        "tableNumber": "Стол 6",
+        "tableJudge": "Дипси",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Konnor",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Konnor",
+            "role": "Мирный",
+            "points": 1.73
+          }
+        ],
+        "composition": [
+          {
+            "name": "Ультра",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2095.42
+          },
+          {
+            "name": "EZY BLACK",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3146.68
+          },
+          {
+            "name": "Воробушек",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 3229.47
+          },
+          {
+            "name": "Castle",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4
+          },
+          {
+            "name": "Konnor",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.73,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2004.64
+          },
+          {
+            "name": "Dying Devil",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3149.27
+          },
+          {
+            "name": "Пчелёнок",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2670.37
+          },
+          {
+            "name": "Банкир",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2543.3
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 3008.16
+          },
+          {
+            "name": "Мистер кусака",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.5,
+            "elo": 2202.34
+          }
+        ],
+        "averageElo": 2672
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 5",
+        "tableNumber": "Стол 7",
+        "tableJudge": "Настасья Филипповна",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Стоников",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "points": 1.7
+          },
+          {
+            "name": "VIP",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "ОД",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.1,
+            "elo": 2218.47
+          },
+          {
+            "name": "Antonio",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2938.18
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3008.16
+          },
+          {
+            "name": "VIP",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2463.66
+          },
+          {
+            "name": "Стоников",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.59,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3237.79
+          },
+          {
+            "name": "007",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3276.68
+          },
+          {
+            "name": "Растишка",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3246.54
+          },
+          {
+            "name": "Rumi",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 1669.41
+          },
+          {
+            "name": "Scarlet",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2245.25
+          },
+          {
+            "name": "Чёрный Ящик",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1688.35
+          }
+        ],
+        "averageElo": 2599
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 6",
+        "tableNumber": "Стол 7",
+        "tableJudge": "Настасья Филипповна",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Капелька",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Икра",
+            "role": "Маф",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Баконэко",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2323.21
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 3008.16
+          },
+          {
+            "name": "Интерпол",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 2467.96
+          },
+          {
+            "name": "Икра",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2139.17
+          },
+          {
+            "name": "Радиатор",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4
+          },
+          {
+            "name": "Фederal",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2207.28
+          },
+          {
+            "name": "Мистер кусака",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2202.34
+          },
+          {
+            "name": "ЭфДжейкин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2
+          },
+          {
+            "name": "Бастурма",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2365.67
+          },
+          {
+            "name": "Капелька",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.03,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 1576.31
+          }
+        ],
+        "averageElo": 2286
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 7",
+        "tableNumber": "Стол 4",
+        "tableJudge": "KEEPER",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": null,
+        "mvp": [
+          {
+            "name": "Licht",
+            "role": "Дон",
+            "points": 1.7
+          },
+          {
+            "name": "Бастурма",
+            "role": "Маф",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Статистика",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2482.02
+          },
+          {
+            "name": "YaD",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2154.41
+          },
+          {
+            "name": "Банкир",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 2543.3
+          },
+          {
+            "name": "Чёрная вдова",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2490.28
+          },
+          {
+            "name": "Неон",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 3244.87
+          },
+          {
+            "name": "Фреско",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.6,
+            "elo": 3403.85
+          },
+          {
+            "name": "Licht",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7
+          },
+          {
+            "name": "Бастурма",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2365.67
+          },
+          {
+            "name": "Аполлинария",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1188.05
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 3008.16
+          }
+        ],
+        "averageElo": 2542
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 8",
+        "tableNumber": "Стол 7",
+        "tableJudge": "Настасья Филипповна",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Cobalt",
+          "role": "Шериф",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Оксюморон",
+            "role": "Дон",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "б0р0да",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2480.75
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2963.08
+          },
+          {
+            "name": "Bolshania",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1837.29
+          },
+          {
+            "name": "Cobalt",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.15,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2329.89
+          },
+          {
+            "name": "4ацкий",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2436.3
+          },
+          {
+            "name": "Статистика",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 2482.02
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "r",
+            "points": -0.1,
+            "elo": 3008.16
+          },
+          {
+            "name": "Радиатор",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 1
+          },
+          {
+            "name": "Горожанка",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 1784.4
+          },
+          {
+            "name": "Льер Бримс",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 1274.32
+          }
+        ],
+        "averageElo": 2288
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 9",
+        "tableNumber": "Стол 5",
+        "tableJudge": "VENDETTА",
+        "role": "Дон",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "СНЕЖА",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Lemona",
+            "role": "Дон",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Lemona",
+            "role": "Дон",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3008.16
+          },
+          {
+            "name": "Bolshania",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.6,
+            "elo": 1837.29
+          },
+          {
+            "name": "Статистика",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 2482.02
+          },
+          {
+            "name": "Кассандрa",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2
+          },
+          {
+            "name": "Капелька",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1576.31
+          },
+          {
+            "name": "СНЕЖА",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.38,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2124.19
+          },
+          {
+            "name": "Икра",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2139.17
+          },
+          {
+            "name": "Scarlet",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 2245.25
+          },
+          {
+            "name": "Эд",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2318.63
+          },
+          {
+            "name": "ЭфДжейкин",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6
+          }
+        ],
+        "averageElo": 2216
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 10",
+        "tableNumber": "Стол 4",
+        "tableJudge": "KEEPER",
+        "role": "Маф",
+        "winner": "Мирные",
+        "isWin": false,
+        "firstKill": {
+          "name": "Интерпол",
+          "role": "Мирный",
+          "lhStatus": "полный"
+        },
+        "mvp": [
+          {
+            "name": "Scarlet",
+            "role": "Шериф",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Scarlet",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2245.25
+          },
+          {
+            "name": "ODIOZNYY",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2609.35
+          },
+          {
+            "name": "Cobalt",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2329.89
+          },
+          {
+            "name": "Феня",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6
+          },
+          {
+            "name": "Разгром",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2017.93
+          },
+          {
+            "name": "Elen",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2290.29
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Интерпол",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "g",
+            "points": 1.33,
+            "isFirstKill": true,
+            "lhStatus": "полный",
+            "elo": 2467.96
+          },
+          {
+            "name": "Радиатор",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5
+          },
+          {
+            "name": "Кассандрa",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.4
+          }
+        ],
+        "averageElo": 2424
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 11",
+        "tableNumber": "Стол 4",
+        "tableJudge": "KEEPER",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "СНЕЖА",
+          "role": "Мирный",
+          "lhStatus": "нулевой"
+        },
+        "mvp": [
+          {
+            "name": "EZY BLACK",
+            "role": "Маф",
+            "points": 1.9
+          }
+        ],
+        "composition": [
+          {
+            "name": "Интерпол",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2467.96
+          },
+          {
+            "name": "Льер Бримс",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1274.32
+          },
+          {
+            "name": "Нимфа.",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 1670.8
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 3008.16
+          },
+          {
+            "name": "EZY BLACK",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.9,
+            "elo": 3146.68
+          },
+          {
+            "name": "Shev",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 1630.83
+          },
+          {
+            "name": "Сира",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 1668.13
+          },
+          {
+            "name": "Феня",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4
+          },
+          {
+            "name": "Rumi",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 1669.41
+          },
+          {
+            "name": "СНЕЖА",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "b",
+            "points": 0.5,
+            "isFirstKill": true,
+            "lhStatus": "нулевой",
+            "elo": 2124.19
+          }
+        ],
+        "averageElo": 2073
+      }
+    ],
+    "index": 4
+  },
+  {
+    "tournament": "Битва Чемпионов 2026, Россия, Москва",
+    "url": "https://gomafia.pro/tournament/3269",
+    "dateStart": "2026-11-14",
+    "dateEnd": "2026-11-16",
+    "type": "individual",
+    "elo_average": 2855,
+    "elo_delta": 2,
+    "gg": 0,
+    "star": 5,
+    "hasFinalStage": true,
+    "inFinal": false,
+    "standings": [
+      {
+        "source": "json",
+        "stage": "Отбор (не прошёл в Финал)",
+        "rank": 18,
+        "total_points": 11.63,
+        "sum_db": 2.5,
+        "plus": 3.7,
+        "minus": 1.3,
+        "first_kill_point": 0.1,
+        "compensation_point": 0.13,
+        "wins": 9,
+        "wins_as_don": 1,
+        "wins_as_sheriff": 1,
+        "first_kill": 3,
+        "gg": 0,
+        "elo_delta": 2,
+        "is_paid": true
+      }
+    ],
+    "team": null,
+    "games": [
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 1",
+        "tableNumber": "Стол 2",
+        "tableJudge": "Славяночка",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Lemona",
+          "role": "Мирный",
+          "lhStatus": "нулевой"
+        },
+        "mvp": [
+          {
+            "name": "Варик",
+            "role": "Маф",
+            "points": 1.7
+          },
+          {
+            "name": "Флай",
+            "role": "Дон",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Зажигалочка",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 2848.27
+          },
+          {
+            "name": "Леди",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2932.58
+          },
+          {
+            "name": "Варик",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3141.86
+          },
+          {
+            "name": "Флай",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3118.62
+          },
+          {
+            "name": "EZY BLACK",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0,
+            "elo": 3146.68
+          },
+          {
+            "name": "Провокация.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2239.79
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "b",
+            "points": -0.2,
+            "isFirstKill": true,
+            "lhStatus": "нулевой",
+            "elo": 3008.16
+          },
+          {
+            "name": "smd",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2260.91
+          },
+          {
+            "name": "Икигай",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 2284.24
+          },
+          {
+            "name": "Дипси",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 2320.12
+          }
+        ],
+        "averageElo": 2730
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 2",
+        "tableNumber": "Стол 5",
+        "tableJudge": "Дари",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "smd",
+          "role": "Мирный",
+          "lhStatus": "нулевой"
+        },
+        "mvp": [
+          {
+            "name": "Градиент",
+            "role": "Маф",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 3008.16
+          },
+          {
+            "name": "Чаплин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2880.63
+          },
+          {
+            "name": "Градиент",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 3510.91
+          },
+          {
+            "name": "Шико",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 2493.87
+          },
+          {
+            "name": "Тихий Закат",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.2,
+            "elo": 3124.6
+          },
+          {
+            "name": "smd",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "b",
+            "points": -0.6,
+            "isFirstKill": true,
+            "lhStatus": "нулевой",
+            "elo": 2260.91
+          },
+          {
+            "name": "Еления Холовна",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2477.48
+          },
+          {
+            "name": "Телепат",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2841.83
+          },
+          {
+            "name": "_Крокодильчик_",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2417.93
+          },
+          {
+            "name": "_Leo_",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2383.23
+          }
+        ],
+        "averageElo": 2740
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 3",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Мол4ун",
+        "role": "Маф",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": null,
+        "mvp": [
+          {
+            "name": "Воробушек",
+            "role": "Маф",
+            "points": 1.7
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Dante",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 2605.95
+          },
+          {
+            "name": "_Крокодильчик_",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 2417.93
+          },
+          {
+            "name": "Воробушек",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3229.47
+          },
+          {
+            "name": "Кукурузник",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2397.97
+          },
+          {
+            "name": "День",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 2420.07
+          },
+          {
+            "name": "Варик",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 3141.86
+          },
+          {
+            "name": "Игрок 9",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 2659.02
+          },
+          {
+            "name": "007",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.3,
+            "elo": 3276.68
+          },
+          {
+            "name": "Никто.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 2806.87
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3008.16
+          }
+        ],
+        "averageElo": 2796
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 4",
+        "tableNumber": "Стол 5",
+        "tableJudge": "Дари",
+        "role": "Маф",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "007",
+          "role": "Шериф",
+          "lhStatus": "полный"
+        },
+        "mvp": [
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "points": 1.7
+          },
+          {
+            "name": "Воробушек",
+            "role": "Маф",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Леди",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2932.58
+          },
+          {
+            "name": "Lemona",
+            "role": "Маф",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3008.16
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2963.08
+          },
+          {
+            "name": "Воробушек",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3229.47
+          },
+          {
+            "name": "007",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "g",
+            "points": 0.97,
+            "isFirstKill": true,
+            "lhStatus": "полный",
+            "elo": 3276.68
+          },
+          {
+            "name": "Dying Devil",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 3149.27
+          },
+          {
+            "name": "Аделаида",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 2151.01
+          },
+          {
+            "name": "Просто Толя",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2983.42
+          },
+          {
+            "name": "Провокация.",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 2239.79
+          },
+          {
+            "name": "Телепат",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2841.83
+          }
+        ],
+        "averageElo": 2878
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 5",
+        "tableNumber": "Стол 5",
+        "tableJudge": "Дари",
+        "role": "Шериф",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "EZY BLACK",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Licht",
+            "role": "Мирный",
+            "points": 1.5
+          }
+        ],
+        "composition": [
+          {
+            "name": "Dying Devil",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 3149.27
+          },
+          {
+            "name": "Игрок 9",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2659.02
+          },
+          {
+            "name": "Lemona",
+            "role": "Шериф",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 3008.16
+          },
+          {
+            "name": "Берлускони",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.6,
+            "elo": 3016.31
+          },
+          {
+            "name": "Стоников",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3237.79
+          },
+          {
+            "name": "Licht",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5
+          },
+          {
+            "name": "Градиент",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 3510.91
+          },
+          {
+            "name": "Гаечка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 2859.62
+          },
+          {
+            "name": "meT",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 2999.26
+          },
+          {
+            "name": "EZY BLACK",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.43,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3146.68
+          }
+        ],
+        "averageElo": 3065
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 6",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Адвокат",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Стоников",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Шико",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Chicago",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 1000
+          },
+          {
+            "name": "007",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3276.68
+          },
+          {
+            "name": "crsms",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2668.95
+          },
+          {
+            "name": "MUR",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2645.84
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 3008.16
+          },
+          {
+            "name": "Шико",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2493.87
+          },
+          {
+            "name": "Зажигалочка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 2848.27
+          },
+          {
+            "name": "Монарх",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2972.46
+          },
+          {
+            "name": "ДаФомин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3069.61
+          },
+          {
+            "name": "Стоников",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.61,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3237.79
+          }
+        ],
+        "averageElo": 2722
+      },
+      {
+        "round": "Отбор",
+        "gameNumber": "Игра 7",
+        "tableNumber": "Стол 5",
+        "tableJudge": "Дари",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Зажигалочка",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Licht",
+            "role": "Маф",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "BWDMoscow",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0,
+            "elo": 3123.92
+          },
+          {
+            "name": "ДаФомин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 3069.61
+          },
+          {
+            "name": "Новенькая",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.7,
+            "elo": 2497.99
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.6,
+            "elo": 2963.08
+          },
+          {
+            "name": "Леди",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.4,
+            "elo": 2932.58
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Licht",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7
+          },
+          {
+            "name": "Флай",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 3118.62
+          },
+          {
+            "name": "Зажигалочка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.77,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2848.27
+          },
+          {
+            "name": "День",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2420.07
+          }
+        ],
+        "averageElo": 2887
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 8",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Лис",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Тихий Закат",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "РФ",
+            "role": "Маф",
+            "points": 1.9
+          }
+        ],
+        "composition": [
+          {
+            "name": "Телепат",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.3,
+            "elo": 2841.83
+          },
+          {
+            "name": "Destro",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.5,
+            "elo": 2701.96
+          },
+          {
+            "name": "РФ",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.9,
+            "elo": 3531.41
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "BWDMoscow",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.3,
+            "elo": 3123.92
+          },
+          {
+            "name": "MUR",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2645.84
+          },
+          {
+            "name": "Chicago",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 1000
+          },
+          {
+            "name": "Варик",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.2,
+            "elo": 3141.86
+          },
+          {
+            "name": "Градиент",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 3510.91
+          },
+          {
+            "name": "Тихий Закат",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.57,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3124.6
+          }
+        ],
+        "averageElo": 2863
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 9",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Адвокат",
+        "role": "Мирный",
+        "winner": "Мафия",
+        "isWin": false,
+        "firstKill": {
+          "name": "Просто Толя",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Оксюморон",
+            "role": "Маф",
+            "points": 1.6
+          }
+        ],
+        "composition": [
+          {
+            "name": "MUR",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2645.84
+          },
+          {
+            "name": "РФ",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.3,
+            "elo": 3531.41
+          },
+          {
+            "name": "meT",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2999.26
+          },
+          {
+            "name": "Просто Толя",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.97,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 2983.42
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 2963.08
+          },
+          {
+            "name": "EZY BLACK",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 3146.68
+          },
+          {
+            "name": "Шико",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.3,
+            "elo": 2493.87
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "r",
+            "points": -0.3,
+            "elo": 3008.16
+          },
+          {
+            "name": "Смайлик",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 2835.54
+          },
+          {
+            "name": "Йогурт",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2918.92
+          }
+        ],
+        "averageElo": 2953
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 10",
+        "tableNumber": "Стол 5",
+        "tableJudge": "Мол4ун",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Берлускони",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Incognitо",
+            "role": "Мирный",
+            "points": 1.9
+          }
+        ],
+        "composition": [
+          {
+            "name": "ДаФомин",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3069.61
+          },
+          {
+            "name": "Аделаида",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2151.01
+          },
+          {
+            "name": "Берлускони",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.58,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3016.31
+          },
+          {
+            "name": "Incognitо",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.9,
+            "elo": 2599.51
+          },
+          {
+            "name": "Destro",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 2701.96
+          },
+          {
+            "name": "Гаечка",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 2859.62
+          },
+          {
+            "name": "_Leo_",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2383.23
+          },
+          {
+            "name": "Неон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 3244.87
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3008.16
+          },
+          {
+            "name": "Растишка",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 3246.54
+          }
+        ],
+        "averageElo": 2828
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 11",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Лис",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Lemona",
+          "role": "Мирный",
+          "lhStatus": "нулевой"
+        },
+        "mvp": [
+          {
+            "name": "Шико",
+            "role": "Мирный",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "007",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3276.68
+          },
+          {
+            "name": "Licht",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "b",
+            "points": 0.8,
+            "isFirstKill": true,
+            "lhStatus": "нулевой",
+            "elo": 3008.16
+          },
+          {
+            "name": "Дипси",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 2320.12
+          },
+          {
+            "name": "Шико",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 2493.87
+          },
+          {
+            "name": "Просто Толя",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.2,
+            "elo": 2983.42
+          },
+          {
+            "name": "_Крокодильчик_",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2417.93
+          },
+          {
+            "name": "BWDMoscow",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 3123.92
+          },
+          {
+            "name": "Растишка",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3246.54
+          },
+          {
+            "name": "meT",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2999.26
+          }
+        ],
+        "averageElo": 2874
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 12",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Лис",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Lemona",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "MUR",
+            "role": "Мирный",
+            "points": 1.7
+          },
+          {
+            "name": "Новенькая",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Тихий Закат",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3124.6
+          },
+          {
+            "name": "Стоников",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 3237.79
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2963.08
+          },
+          {
+            "name": "День",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2420.07
+          },
+          {
+            "name": "MUR",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2645.84
+          },
+          {
+            "name": "Воробушек",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 3229.47
+          },
+          {
+            "name": "Еления Холовна",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 2477.48
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "lg",
+            "points": 0.93,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3008.16
+          },
+          {
+            "name": "Гаечка",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2859.62
+          },
+          {
+            "name": "Новенькая",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2497.99
+          }
+        ],
+        "averageElo": 2846
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 13",
+        "tableNumber": "Стол 2",
+        "tableJudge": "Славяночка",
+        "role": "Мирный",
+        "winner": "Мирные",
+        "isWin": true,
+        "firstKill": {
+          "name": "Воробушек",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "meT",
+            "role": "Мирный",
+            "points": 1.8
+          },
+          {
+            "name": "Варик",
+            "role": "Мирный",
+            "points": 1.8
+          }
+        ],
+        "composition": [
+          {
+            "name": "meT",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 2999.26
+          },
+          {
+            "name": "Dying Devil",
+            "role": "Дон",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3149.27
+          },
+          {
+            "name": "Варик",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.8,
+            "elo": 3141.86
+          },
+          {
+            "name": "Воробушек",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 1.43,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3229.47
+          },
+          {
+            "name": "Lemona",
+            "role": "Мирный",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.4,
+            "elo": 3008.16
+          },
+          {
+            "name": "Incognitо",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2599.51
+          },
+          {
+            "name": "Смайлик",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.6,
+            "elo": 2835.54
+          },
+          {
+            "name": "Тихий Закат",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 3124.6
+          },
+          {
+            "name": "Оксюморон",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 2963.08
+          },
+          {
+            "name": "Дипси",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2320.12
+          }
+        ],
+        "averageElo": 2937
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 14",
+        "tableNumber": "Стол 1",
+        "tableJudge": "Адвокат",
+        "role": "Дон",
+        "winner": "Мирные",
+        "isWin": false,
+        "firstKill": {
+          "name": "Градиент",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "День",
+            "role": "Мирный",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Licht",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": 0.5
+          },
+          {
+            "name": "Воробушек",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.6,
+            "elo": 3229.47
+          },
+          {
+            "name": "BWDMoscow",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 3123.92
+          },
+          {
+            "name": "Градиент",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.97,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3510.91
+          },
+          {
+            "name": "meT",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2999.26
+          },
+          {
+            "name": "Смайлик",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 2835.54
+          },
+          {
+            "name": "Lemona",
+            "role": "Дон",
+            "isYou": true,
+            "playType": "n",
+            "points": 0,
+            "elo": 3008.16
+          },
+          {
+            "name": "Еления Холовна",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 2477.48
+          },
+          {
+            "name": "День",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 2420.07
+          },
+          {
+            "name": "Шико",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.5,
+            "elo": 2493.87
+          }
+        ],
+        "averageElo": 2900
+      },
+      {
+        "round": "Полуфинал",
+        "gameNumber": "Игра 15",
+        "tableNumber": "Стол 3",
+        "tableJudge": "Лис",
+        "role": "Дон",
+        "winner": "Мафия",
+        "isWin": true,
+        "firstKill": {
+          "name": "007",
+          "role": "Мирный",
+          "lhStatus": "частичный"
+        },
+        "mvp": [
+          {
+            "name": "Lemona",
+            "role": "Дон",
+            "points": 1.7
+          },
+          {
+            "name": "Стоников",
+            "role": "Маф",
+            "points": 1.7
+          }
+        ],
+        "composition": [
+          {
+            "name": "Incognitо",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "n",
+            "points": 1,
+            "elo": 2599.51
+          },
+          {
+            "name": "Чаплин",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.4,
+            "elo": 2880.63
+          },
+          {
+            "name": "Смайлик",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2835.54
+          },
+          {
+            "name": "Флай",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "y",
+            "points": 0.5,
+            "elo": 3118.62
+          },
+          {
+            "name": "Еления Холовна",
+            "role": "Шериф",
+            "isYou": false,
+            "playType": "r",
+            "points": -0.2,
+            "elo": 2477.48
+          },
+          {
+            "name": "Lemona",
+            "role": "Дон",
+            "isYou": true,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3008.16
+          },
+          {
+            "name": "007",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "lg",
+            "points": 0.17,
+            "isFirstKill": true,
+            "lhStatus": "частичный",
+            "elo": 3276.68
+          },
+          {
+            "name": "Стоников",
+            "role": "Маф",
+            "isYou": false,
+            "playType": "y",
+            "points": 1.7,
+            "elo": 3237.79
+          },
+          {
+            "name": "Йогурт",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2918.92
+          },
+          {
+            "name": "Леди",
+            "role": "Мирный",
+            "isYou": false,
+            "playType": "n",
+            "points": 0,
+            "elo": 2932.58
+          }
+        ],
+        "averageElo": 2929
+      }
+    ],
+    "index": 5
+  },
+  {
     "tournament": "Кубок России | ЦР | 1/4 | Стол 2, Россия, Москва",
     "url": "https://gomafia.pro/tournament/3319",
     "dateStart": "2026-11-04",
@@ -1094,7 +7478,7 @@
         "averageElo": 2727
       }
     ],
-    "index": 1,
+    "index": 6,
     "playerUrl": "https://gomafia.pro/stats/972",
     "playerName": "Lemona",
     "playerId": 972
@@ -2301,7 +8685,7 @@
         "averageElo": 2588
       }
     ],
-    "index": 2
+    "index": 7
   },
   {
     "tournament": "Game Of Thrones 2026, Россия, Москва",
@@ -4039,7 +10423,7 @@
         "averageElo": 2669
       }
     ],
-    "index": 3,
+    "index": 8,
     "playerUrl": "https://gomafia.pro/stats/972",
     "playerName": "Lemona",
     "playerId": 972
@@ -5720,7 +12104,7 @@
     "playerUrl": "https://gomafia.pro/stats/972",
     "playerName": "Lemona",
     "playerId": 972,
-    "index": 4
+    "index": 9
   },
   {
     "tournament": "The King of the Mountain 2026, Россия, Москва",
@@ -6936,7 +13320,7 @@
         "averageElo": 2573
       }
     ],
-    "index": 5
+    "index": 10
   },
   {
     "tournament": "Звёздные войны. Эпизод IV. 2026, Россия, Воронеж",
@@ -8528,7 +14912,7 @@
         "averageElo": 2367
       }
     ],
-    "index": 6
+    "index": 11
   },
   {
     "tournament": "Кубок России 2026 | Отбор | ЦР | Инкогнито | 1 серия, Россия, Москва",
@@ -9633,7 +16017,7 @@
         "averageElo": 2125
       }
     ],
-    "index": 7
+    "index": 12
   },
   {
     "tournament": "Альянс Cup 2026, Россия, Москва",
@@ -11336,7 +17720,7 @@
         "averageElo": 2669
       }
     ],
-    "index": 8
+    "index": 13
   },
   {
     "tournament": "Бонни и Клайд 2026, Россия, Москва",
@@ -13048,7 +19432,7 @@
         "averageElo": 2411
       }
     ],
-    "index": 9
+    "index": 14
   },
   {
     "tournament": "Битва Титанов 2026, Россия, Москва",
@@ -14817,7 +21201,7 @@
         "averageElo": 2988
       }
     ],
-    "index": 10
+    "index": 15
   },
   {
     "tournament": "OverTime Cup 2026, Россия, Москва",
@@ -16546,7 +22930,7 @@
         "averageElo": 2382
       }
     ],
-    "index": 11
+    "index": 16
   },
   {
     "tournament": "Кубок Поволжья 2026, Россия, Казань",
@@ -18199,7 +24583,7 @@
         "averageElo": 2525
       }
     ],
-    "index": 12
+    "index": 17
   },
   {
     "tournament": "Meeble Cup 2026, Россия, Москва",
@@ -19884,7 +26268,7 @@
         "averageElo": 2745
       }
     ],
-    "index": 13
+    "index": 18
   },
   {
     "tournament": "Titan Open 2026, Россия, Москва",
@@ -21090,7 +27474,7 @@
         "averageElo": 2117
       }
     ],
-    "index": 14
+    "index": 19
   },
   {
     "tournament": "Клубный Чемпионат Мира 2026, Россия, Москва",
@@ -22840,7 +29224,7 @@
         "averageElo": 2521
       }
     ],
-    "index": 15
+    "index": 20
   },
   {
     "tournament": "Shprots Cup 2026, Россия, Санкт-Петербург",
@@ -24540,7 +30924,7 @@
         "averageElo": 2403
       }
     ],
-    "index": 16
+    "index": 21
   },
   {
     "tournament": "Чемпионат России 2026, Россия, Москва",
@@ -25857,7 +32241,7 @@
         "averageElo": 2491
       }
     ],
-    "index": 17
+    "index": 22
   },
   {
     "tournament": "Командный Чемпионат России 2026, Россия, Москва",
@@ -27607,7 +33991,7 @@
         "averageElo": 2306
       }
     ],
-    "index": 18
+    "index": 23
   },
   {
     "tournament": "Triple Strike 2026, Россия, Москва",
@@ -29337,7 +35721,7 @@
         "averageElo": 2568
       }
     ],
-    "index": 19
+    "index": 24
   },
   {
     "tournament": "Кубок Москвы 2026, Россия, Москва",
@@ -30562,7 +36946,7 @@
         "averageElo": 2494
       }
     ],
-    "index": 20
+    "index": 25
   },
   {
     "tournament": "Mystery Trophy 2025, Россия, Москва",
@@ -31751,7 +38135,7 @@
         "averageElo": 1828
       }
     ],
-    "index": 21
+    "index": 26
   },
   {
     "tournament": "Кубок России | ЦР| Отбор | Инкогнито | 2 серия, Россия, Москва",
@@ -32871,7 +39255,7 @@
         "averageElo": 2379
       }
     ],
-    "index": 22
+    "index": 27
   },
   {
     "tournament": "Бонни и Клайд 2025, Россия, Москва",
@@ -34556,7 +40940,7 @@
         "averageElo": 2163
       }
     ],
-    "index": 23
+    "index": 28
   },
   {
     "tournament": "Meeble Cup 2025, Россия, Москва",
@@ -36249,7 +42633,7 @@
         "averageElo": 2605
       }
     ],
-    "index": 24
+    "index": 29
   },
   {
     "tournament": "Культурные сражения 2025, Россия, Санкт-Петербург",
@@ -37942,7 +44326,7 @@
         "averageElo": 2339
       }
     ],
-    "index": 25
+    "index": 30
   },
   {
     "tournament": "TRES CUP 2025, Россия, Москва",
@@ -39625,7 +46009,7 @@
         "averageElo": 2680
       }
     ],
-    "index": 26
+    "index": 31
   },
   {
     "tournament": "Кубок Белых Ночей 2025, Россия, Санкт-Петербург",
@@ -40845,7 +47229,7 @@
         "averageElo": 2539
       }
     ],
-    "index": 27
+    "index": 32
   },
   {
     "tournament": "Клубный Чемпионат Мира 2025, Россия, Москва",
@@ -42625,7 +49009,7 @@
         "averageElo": 2576
       }
     ],
-    "index": 28
+    "index": 33
   },
   {
     "tournament": "Битва Чемпионов 2025, Россия, Санкт-Петербург",
@@ -44355,7 +50739,7 @@
         "averageElo": 2519
       }
     ],
-    "index": 29
+    "index": 34
   },
   {
     "tournament": "Aurora cup 2025, Россия, Санкт-Петербург",
@@ -46041,7 +52425,7 @@
         "averageElo": 2040
       }
     ],
-    "index": 30
+    "index": 35
   },
   {
     "tournament": "Командный Чемпионат России 2025, Россия, Москва",
@@ -47785,7 +54169,7 @@
         "averageElo": 2366
       }
     ],
-    "index": 31
+    "index": 36
   },
   {
     "tournament": "Triple Strike 2025, Россия, Москва",
@@ -49505,7 +55889,7 @@
         "averageElo": 2287
       }
     ],
-    "index": 32
+    "index": 37
   },
   {
     "tournament": "ОЛИМПИЯ 2025 | Red Elvis Mafia #1 | ОТБОР, Россия, Москва",
@@ -50640,7 +57024,7 @@
         "averageElo": 2798
       }
     ],
-    "index": 33
+    "index": 38
   },
   {
     "tournament": "Kover Cup 2025, Россия, Москва",
@@ -52340,7 +58724,7 @@
         "averageElo": 2374
       }
     ],
-    "index": 34
+    "index": 39
   },
   {
     "tournament": "North Cup 2025, Россия, Санкт-Петербург",
@@ -53672,7 +60056,7 @@
         "averageElo": 1997
       }
     ],
-    "index": 35
+    "index": 40
   },
   {
     "tournament": "Mystery Trophy 2024, Россия, Москва",
@@ -54898,7 +61282,7 @@
         "averageElo": 2375
       }
     ],
-    "index": 36
+    "index": 41
   },
   {
     "tournament": "Game Cup 2024, Россия, Москва",
@@ -56091,7 +62475,7 @@
         "averageElo": 2242
       }
     ],
-    "index": 37
+    "index": 42
   },
   {
     "tournament": "Калейдоскоп / Четвертьфинал / Инкогнито, Россия, Москва",
@@ -57210,7 +63594,7 @@
         "averageElo": 2346
       }
     ],
-    "index": 38
+    "index": 43
   },
   {
     "tournament": "REunion 2024, Россия, Москва",
@@ -58898,7 +65282,7 @@
         "averageElo": 2651
       }
     ],
-    "index": 39
+    "index": 44
   },
   {
     "tournament": "Открытый Клубный Кубок Поволжья 2024, Россия, Самара",
@@ -60610,7 +66994,7 @@
         "averageElo": 2333
       }
     ],
-    "index": 40
+    "index": 45
   },
   {
     "tournament": "Кубок России | Отбор | ЦР | Инкогнито | 2 серия, Россия, Москва",
@@ -61760,7 +68144,7 @@
         "averageElo": 2382
       }
     ],
-    "index": 41
+    "index": 46
   },
   {
     "tournament": "Битва Титанов 2024, Россия, Москва",
@@ -62974,7 +69358,7 @@
         "averageElo": 2254
       }
     ],
-    "index": 42
+    "index": 47
   },
   {
     "tournament": "Кубок России | Отбор | ЦР | Инкогнито | 1 серия, Россия, Москва",
@@ -64103,7 +70487,7 @@
         "averageElo": 2597
       }
     ],
-    "index": 43
+    "index": 48
   },
   {
     "tournament": "All Stars 2024, Россия, Москва",
@@ -65427,7 +71811,7 @@
         "averageElo": 2818
       }
     ],
-    "index": 44
+    "index": 49
   },
   {
     "tournament": "Калейдоскоп/ Отборы/ Москва, Россия, Москва",
@@ -66532,7 +72916,7 @@
         "averageElo": 2577
       }
     ],
-    "index": 45
+    "index": 50
   },
   {
     "tournament": "Meeble Cup 2024, Россия, Москва",
@@ -68222,7 +74606,7 @@
         "averageElo": 2615
       }
     ],
-    "index": 46
+    "index": 51
   },
   {
     "tournament": "Олимпия | Отбор | TITAN | 9 серия, Россия, Москва",
@@ -69327,7 +75711,7 @@
         "averageElo": 2413
       }
     ],
-    "index": 47
+    "index": 52
   },
   {
     "tournament": "TRES CUP 2024, Россия, Москва",
@@ -71045,7 +77429,7 @@
         "averageElo": 2804
       }
     ],
-    "index": 48
+    "index": 53
   },
   {
     "tournament": "Клубный Чемпионат Мира 2024, Россия, Москва",
@@ -72775,7 +79159,7 @@
         "averageElo": 2246
       }
     ],
-    "index": 49
+    "index": 54
   },
   {
     "tournament": "TITAN MAFIA OPEN, Россия, Москва",
@@ -73970,7 +80354,7 @@
         "averageElo": 2539
       }
     ],
-    "index": 50
+    "index": 55
   },
   {
     "tournament": "Легион Cup 2024, Россия, Москва",
@@ -75196,7 +81580,7 @@
         "averageElo": 2265
       }
     ],
-    "index": 51
+    "index": 56
   },
   {
     "tournament": "Олимпия | ЦР | Инкогнито | 2 серия, Россия, Москва",
@@ -76299,7 +82683,7 @@
         "averageElo": 2322
       }
     ],
-    "index": 52
+    "index": 57
   },
   {
     "tournament": "Кубок 5 Мостов 2024, Россия, Нижний Новгород",
@@ -78092,7 +84476,7 @@
         "averageElo": 2601
       }
     ],
-    "index": 53
+    "index": 58
   },
   {
     "tournament": "Олимпия | ЦР | Red Elvis | 1 серия, Россия, Москва",
@@ -79191,7 +85575,7 @@
         "averageElo": 2432
       }
     ],
-    "index": 54
+    "index": 59
   },
   {
     "tournament": "Командный Чемпионат России 2024, Россия, Москва",
@@ -80937,7 +87321,7 @@
         "averageElo": 2301
       }
     ],
-    "index": 55
+    "index": 60
   },
   {
     "tournament": "Triple Strike 2024, Россия, Москва",
@@ -82631,7 +89015,7 @@
         "averageElo": 2688
       }
     ],
-    "index": 56
+    "index": 61
   },
   {
     "tournament": "Кубок Самары 2023, Россия, Самара",
@@ -83857,7 +90241,7 @@
         "averageElo": 2228
       }
     ],
-    "index": 57
+    "index": 62
   },
   {
     "tournament": "The King of the Mountain 2023, Россия, Москва",
@@ -85067,7 +91451,7 @@
         "averageElo": 2814
       }
     ],
-    "index": 58
+    "index": 63
   },
   {
     "tournament": "Кубок России | Москва| Инкогнито | 2 серия, Россия, Москва",
@@ -86185,7 +92569,7 @@
         "averageElo": 2288
       }
     ],
-    "index": 59
+    "index": 64
   },
   {
     "tournament": "Fox Cup 2023, Россия, Саранск",
@@ -87406,7 +93790,7 @@
         "averageElo": 2265
       }
     ],
-    "index": 60
+    "index": 65
   },
   {
     "tournament": "All Stars 2023, Россия, Москва",
@@ -88728,7 +95112,7 @@
         "averageElo": 2737
       }
     ],
-    "index": 61
+    "index": 66
   },
   {
     "tournament": "Кубок Поволжья 2023, Россия, Казань",
@@ -89933,7 +96317,7 @@
         "averageElo": 2326
       }
     ],
-    "index": 62
+    "index": 67
   },
   {
     "tournament": "Meeble Cup 2023, Россия, Москва",
@@ -91645,7 +98029,7 @@
         "averageElo": 2675
       }
     ],
-    "index": 63
+    "index": 68
   },
   {
     "tournament": "Family Challenge 2023, Россия, Москва",
@@ -92851,7 +99235,7 @@
         "averageElo": 2741
       }
     ],
-    "index": 64
+    "index": 69
   },
   {
     "tournament": "TRES CUP 2023, Россия, Москва",
@@ -94567,7 +100951,7 @@
         "averageElo": 2331
       }
     ],
-    "index": 65
+    "index": 70
   },
   {
     "tournament": "Клубный чемпионат мира 2023, Россия, Москва",
@@ -96334,7 +102718,7 @@
         "averageElo": 2526
       }
     ],
-    "index": 66
+    "index": 71
   },
   {
     "tournament": "Кубок Казани 2023, Россия, Казань",
@@ -97548,7 +103932,7 @@
         "averageElo": 2260
       }
     ],
-    "index": 67
+    "index": 72
   },
   {
     "tournament": "Командный чемпионат России 2023, Россия, Москва",
@@ -99295,7 +105679,7 @@
         "averageElo": 2331
       }
     ],
-    "index": 68
+    "index": 73
   },
   {
     "tournament": "Red Elvis CUP 2023, Россия, Москва",
@@ -100506,7 +106890,7 @@
         "averageElo": 2342
       }
     ],
-    "index": 69
+    "index": 74
   },
   {
     "tournament": "Mystery Trophy 2022, Россия, Москва",
@@ -101717,7 +108101,7 @@
         "averageElo": 2006
       }
     ],
-    "index": 70
+    "index": 75
   },
   {
     "tournament": "Чемпионат ПФО 2022, Россия, Нижний Новгород",
@@ -102942,7 +109326,7 @@
         "averageElo": 2084
       }
     ],
-    "index": 71
+    "index": 76
   },
   {
     "tournament": "Кубок Балашихи 2022, Россия, Москва",
@@ -104587,7 +110971,7 @@
         "averageElo": 2678
       }
     ],
-    "index": 72
+    "index": 77
   },
   {
     "tournament": "Кубок России 2022. Москва 2 Серия 1., Россия, Москва",
@@ -105696,7 +112080,7 @@
         "averageElo": 2272
       }
     ],
-    "index": 73
+    "index": 78
   },
   {
     "tournament": "Meeble Cup 2022, Россия, Москва",
@@ -107387,7 +113771,7 @@
         "averageElo": 2545
       }
     ],
-    "index": 74
+    "index": 79
   },
   {
     "tournament": "Чемпионат России по мафии 2022, Россия, Москва",
@@ -108724,7 +115108,7 @@
         "averageElo": 2476
       }
     ],
-    "index": 75
+    "index": 80
   },
   {
     "tournament": "Family Challenge, Россия, Москва",
@@ -109919,7 +116303,7 @@
         "averageElo": 2704
       }
     ],
-    "index": 76
+    "index": 81
   },
   {
     "tournament": "Клубный Чемпионат Мира 2022, Россия, Москва",
@@ -111660,7 +118044,7 @@
         "averageElo": 2304
       }
     ],
-    "index": 77
+    "index": 82
   },
   {
     "tournament": "Командный чемпионат России по мафии 2022, Россия, Москва",
@@ -113416,7 +119800,7 @@
         "averageElo": 2174
       }
     ],
-    "index": 78
+    "index": 83
   },
   {
     "tournament": "North Cup 2022, Россия, Санкт-Петербург",
@@ -114642,6 +121026,6 @@
         "averageElo": 2014
       }
     ],
-    "index": 79
+    "index": 84
   }
 ]

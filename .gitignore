@@ -3,3 +3,4 @@ elo-cache.json
 missing-elo-players.txt
 viewer-db.json
 .env
+.auth/

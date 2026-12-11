@@ -116,6 +116,7 @@ function printMenu() {
   13. 📁 Показать содержимое ./results
   14. ℹ️  Справка по сценариям
   15. 🔐 Настройки авторизации gomafia.pro
+  16. 📋 Пересобрать манифест results/index.json
    0. 🚪 Выход
 `);
 }
@@ -249,23 +250,27 @@ async function hPipelinePlayers() {
   console.log('   Шаг 2. buildEloCache --from-results ./results');
   console.log('   Шаг 3. enrichTournaments.js  (обогащение results/*.json)');
   console.log('   Шаг 4. merge-for-viewer -i ./results -o tournaments-db.json');
+  console.log('   Шаг 5. generate-manifest.js  (пересборка results/index.json)');
   if (!(await askYesNo('\nПродолжить?', true))) return;
 
   if (!fs.existsSync(path.join(ROOT, 'results'))) {
     fs.mkdirSync(path.join(ROOT, 'results'), { recursive: true });
   }
 
-  console.log('\n═══ ШАГ 1/4: Скрейп игроков ═══');
+  console.log('\n═══ ШАГ 1/5: Скрейп игроков ═══');
   await spawnChild('scraper.js');
 
-  console.log('\n═══ ШАГ 2/4: Сбор ELO из results ═══');
+  console.log('\n═══ ШАГ 2/5: Сбор ELO из results ═══');
   await spawnChild('buildEloCache.js', ['--from-results', './results']);
 
-  console.log('\n═══ ШАГ 3/4: Обогащение results/*.json ═══');
+  console.log('\n═══ ШАГ 3/5: Обогащение results/*.json ═══');
   await spawnChild('enrichTournaments.js');
 
-  console.log('\n═══ ШАГ 4/4: Слияние в tournaments-db.json ═══');
+  console.log('\n═══ ШАГ 4/5: Слияние в tournaments-db.json ═══');
   await spawnChild('merge-for-viewer.js', ['-i', './results', '-o', 'tournaments-db.json']);
+
+  console.log('\n═══ ШАГ 5/5: Пересборка манифеста ═══');
+  await spawnChild('generate-manifest.js');
 
   console.log('\n✅ Пайплайн завершён.');
   console.log('   💡 Откройте tournament-viewer.html и загрузите tournaments-db.json');
@@ -316,7 +321,9 @@ async function hShowResults() {
     return;
   }
   const files = fs.readdirSync(dir)
-    .filter(f => f.toLowerCase().endsWith('.json') && !f.includes('_enriched'));
+    .filter(f => f.toLowerCase().endsWith('.json')
+              && !f.includes('_enriched')
+              && f !== 'index.json');
 
   if (!files.length) {
     console.log('📭 В ./results нет JSON-файлов.');
@@ -345,6 +352,16 @@ async function hShowResults() {
     }
   }
   console.log(`\n📊 Итого: ${totalTournaments} турниров, ${totalGames} игр`);
+}
+
+async function hGenerateManifest() {
+  if (!fs.existsSync(path.join(ROOT, 'results'))) {
+    console.log('❌ Папка ./results не существует — нечего манифестировать.');
+    return;
+  }
+  console.log('\nℹ️  generate-manifest.js пересобирает results/index.json');
+  console.log('   по фактическому содержимому папки (имя игрока берётся из имени файла).\n');
+  await spawnChild('generate-manifest.js');
 }
 
 function hHelp() {
@@ -404,11 +421,20 @@ async function hAuthSettings() {
   console.log('\n🔐 Авторизация gomafia.pro');
   console.log(`   Логин:  ${cur.login || '(не задан)'}`);
   console.log(`   Пароль: ${cur.password ? '***' : '(не задан)'}`);
+  console.log(`   Сессия: ${auth.hasSavedState() ? '✅ сохранена (.auth/state.json)' : '— нет'}`);
+
   console.log('\nИсточники кредов (по приоритету):');
   console.log('   1) --login=X --password=Y');
   console.log('   2) .env рядом с run.js (GOMAFIA_LOGIN / GOMAFIA_PASSWORD)');
   console.log('   3) env GOMAFIA_LOGIN / GOMAFIA_PASSWORD');
   console.log('   4) интерактивный ввод при первом редиректе на /login\n');
+
+  // Сброс сохранённой сессии — до предложения задать креды,
+  // чтобы можно было сначала «выйти», а потом войти другим аккаунтом.
+  if (auth.hasSavedState() && await askYesNo('Сбросить сохранённую сессию (выйти)?', false)) {
+    auth.clearState();
+    console.log('✅ Сессия сброшена — при следующем запуске потребуется логин');
+  }
 
   if (await askYesNo('Задать креды сейчас (на эту сессию)?', false)) {
     const login = (await ask('   Логин: ')).trim();
@@ -417,6 +443,11 @@ async function hAuthSettings() {
       auth.setCredentials(login, password);
       process.env.GOMAFIA_LOGIN = login;
       process.env.GOMAFIA_PASSWORD = password;
+      // Новая пара кредов должна примениться сразу, а не после истечения старых cookies
+      if (auth.hasSavedState()) {
+        auth.clearState();
+        console.log('🧹 Старая сессия очищена — вход выполнится заново с новыми кредами');
+      }
       console.log('✅ Креды установлены на текущую сессию запуска');
     } else {
       console.log('⚠️ Пустые логин/пароль — отмена');
@@ -446,6 +477,7 @@ async function dispatch(choice) {
     case '13': await hShowResults(); break;
     case '14': hHelp(); break;
     case '15': await hAuthSettings(); break;
+    case '16': await hGenerateManifest(); break;
     default:   console.log(`❓ Неизвестный пункт: ${choice}`);
   }
 }

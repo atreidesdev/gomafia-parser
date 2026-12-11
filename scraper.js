@@ -549,7 +549,10 @@ async function fetchTournamentListFromProfile(page, playerUrl, opts = {}) {
 
 async function parsePlayerHistory(playerUrl, targetRoles, matchMode, startIdx, endIdx) {
     const browser = await chromium.launch({ headless: true });
-    const context = await browser.newContext({ userAgent: USER_AGENT });
+    const ctxOpts = { userAgent: USER_AGENT };
+    const st = auth.loadState();
+    if (st) ctxOpts.storageState = st;
+    const context = await browser.newContext(ctxOpts);
 if (auth.hasCredentials()) {
     try {
         await auth.ensureLoggedIn(context);
@@ -611,7 +614,17 @@ if (auth.hasCredentials()) {
 
 async function updatePlayerHistory(playerUrl) {
     const browser = await chromium.launch({ headless: true });
-    const context = await browser.newContext({ userAgent: USER_AGENT });
+    const ctxOpts = { userAgent: USER_AGENT };
+    const st = auth.loadState();
+    if (st) ctxOpts.storageState = st;
+    const context = await browser.newContext(ctxOpts);
+    if (auth.hasCredentials()) {
+        try {
+            await auth.ensureLoggedIn(context);
+        } catch (e) {
+            console.warn(`⚠️ Пре-логин не удался: ${e.message}`);
+        }
+    }
     const page = await context.newPage();
     try {
         await page.goto(playerUrl, { waitUntil: 'networkidle', timeout: 30000 });
