@@ -286,7 +286,7 @@ function main() {
         const primary = entries[0].tournament;
         const playerLogin = entries[0].playerLogin;
 
-        // Склеиваем игры из всех файлов (дедуп по game|table)
+        // Склеиваем игры из всех файлов (дедуп по game|table) — без изменений
         const mergedGames = [];
         const keys = new Set();
         for (const entry of entries) {
@@ -298,8 +298,41 @@ function main() {
             }
         }
 
+        // ── Склеиваем standings из ВСЕХ файлов этого турнира ──
+        // В каждом файле scraper.js только строка своего игрока,
+        // поэтому без слияния в турнире будет таблица из одного человека.
+        // Ключ дедупа: login|stage, stage нормализован
+        // ('Итог (Финал)' и 'Итог' считаем одной строкой, как и 'Отбор (...)' и 'Отбор').
+        const mergedStandings = [];
+        if (opts.withStandings) {
+            const seen = new Map();
+            for (const entry of entries) {
+                const plLogin = (entry.playerLogin || '').trim();
+                for (const s of (entry.tournament.standings || [])) {
+                    const login = (s.login || plLogin).trim();
+                    if (!login) continue;
+                    const stageRaw = s.stage || '';
+                    const stageNorm = String(stageRaw)
+                        .replace(/\s*\(.*?\)\s*/g, '')
+                        .trim()
+                        .toLowerCase();
+                    const key = `${login.toLowerCase()}|${stageNorm}`;
+                    const existing = seen.get(key);
+                    if (!existing) {
+                        // сохраняем оригинальный stage как есть — convertTournament
+                        // по нему делит на withFinal/withoutFinal
+                        seen.set(key, { ...s, login });
+                    } else if (existing.source === 'html' && s.source === 'json') {
+                        // JSON-снимок точнее HTML — перекрываем
+                        seen.set(key, { ...s, login });
+                    }
+                }
+            }
+            mergedStandings.push(...seen.values());
+        }
+
         const conv = convertTournament(
-            { ...primary, games: mergedGames },
+            { ...primary, games: mergedGames, standings: mergedStandings },
             { withStandings: opts.withStandings, _playerLogin: playerLogin }
         );
 

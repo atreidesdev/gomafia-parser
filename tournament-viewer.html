@@ -1892,6 +1892,8 @@ function buildGameCard(tournament, game, table, filters, opts) {
 function buildVkSearchQuery(tournament, game, table) {
   // 1) Название турнира — убираем брендовые хвосты
   let t = String(tournament.tournament || '').trim();
+  const commaIdx = t.indexOf(',');
+  if (commaIdx !== -1) t = t.slice(0, commaIdx).trim();
   t = t.replace(/(?:[\s|,]+(?:gomafia(?:\.pro)?|мафия|mafia))+\s*$/gi, '').trim();
   // 2) Чистим поисковые операторы и шумную пунктуацию
   t = t.replace(/[|,;:]+/g, ' ').replace(/\s+/g, ' ').trim();

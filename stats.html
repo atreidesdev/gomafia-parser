@@ -2728,6 +2728,13 @@
                   placeholder="🔍 Игрок или несколько через запятую"
                   oninput="onPlayerSearchInput()"
                />
+               <input
+                  type="text"
+                  id="tournamentSearch"
+                  class="search-input"
+                  placeholder="🏆 Поиск турнира по названию"
+                  oninput="onTournamentSearchInput()"
+               />
                <select
                   id="sortMode"
                   class="filter-select"
@@ -4179,6 +4186,8 @@
             hasFinalStage,
          ) {
             let t = String(tournamentName || "").trim();
+            const commaIdx = t.indexOf(",");
+            if (commaIdx !== -1) t = t.slice(0, commaIdx).trim();
             // Убираем брендовые хвосты gomafia.pro / мафия / mafia
             t = t
                .replace(/(?:[\s|,]+(?:gomafia(?:\.pro)?|мафия|mafia))+\s*$/gi, "")
@@ -4560,6 +4569,8 @@
             setVal("filterTournamentType", "all");
             setVal("filterTournamentFinal", "all");
             setVal("filterWatched", "all");
+            setVal("playerSearch", "");
+            setVal("tournamentSearch", "");
 
             renderViz();
             renderAnalytics();
@@ -5136,6 +5147,11 @@
 
             const filters = state.filters;
             const sortMode = state.sortMode;
+            const tournamentSearch = (
+               document.getElementById("tournamentSearch").value || ""
+            )
+               .trim()
+               .toLowerCase();
             const searchRaw = (
                document.getElementById("playerSearch").value || ""
             )
@@ -5152,6 +5168,12 @@
 
             state.rawData.forEach((tournament) => {
                if (!Array.isArray(tournament.games)) return;
+               const tournamentFullName = String(tournament.tournament || "");
+               if (
+                  tournamentSearch &&
+                  !tournamentFullName.toLowerCase().includes(tournamentSearch)
+               )
+                  return;
                if (!tournamentPassesFilters(tournament, filters)) return;
                let games = tournament.games.filter((g) => {
                   if (!gamePassesFilters(g, filters, tournament.url))
@@ -5447,9 +5469,13 @@
                if (totalGames === 0) {
                   infoEl.textContent = "По выбранным фильтрам игр не найдено";
                } else {
-                  const searchHint = searchTerms.length
-                     ? ` · поиск: <b>${escapeHtml(searchTerms.join(" + "))}</b>`
+                  const playerSearchHint = searchTerms.length
+                     ? ` · игрок: <b>${escapeHtml(searchTerms.join(" + "))}</b>`
                      : "";
+                  const tournamentSearchHint = tournamentSearch
+                     ? ` · турнир: <b>${escapeHtml(tournamentSearch)}</b>`
+                     : "";
+                  const searchHint = `${playerSearchHint}${tournamentSearchHint}`;
                   const renderedInfo =
                      totalTournaments > max
                         ? ` · показано <b>${Math.min(max, totalTournaments)}</b>`
@@ -5610,6 +5636,14 @@ ${judgeHtml}
          function onPlayerSearchInput() {
             clearTimeout(searchDebounceTimer);
             searchDebounceTimer = setTimeout(() => applyVizFilters(), 500);
+         }
+         let tournamentSearchDebounceTimer = null;
+         function onTournamentSearchInput() {
+            clearTimeout(tournamentSearchDebounceTimer);
+            tournamentSearchDebounceTimer = setTimeout(
+               () => applyVizFilters(),
+               300,
+            );
          }
          let tableSearchDebounceTimer = null;
          function onTableSearchInput() {
