@@ -988,6 +988,9 @@
 
          #wrChartContainer,
          #eloChartContainer,
+         #eloGamesChartContainer,
+         #eloCompareChartContainer,
+         #eloRoleChartContainer,
          #ggChartContainer {
             position: relative;
             height: 440px;
@@ -1416,6 +1419,45 @@
             flex-wrap: wrap;
             gap: 0.5rem;
          }
+         .tournament-role-stats {
+            margin-top: 0.85rem;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--card-bg);
+         }
+         .tournament-role-stats-title {
+            padding: 0.55rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 1px solid var(--border-color);
+         }
+         .tournament-role-stats table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+         }
+         .tournament-role-stats th,
+         .tournament-role-stats td {
+            padding: 0.45rem 0.65rem;
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: center;
+            white-space: nowrap;
+         }
+         .tournament-role-stats th {
+            color: var(--text-secondary);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+         }
+         .tournament-role-stats td:first-child,
+         .tournament-role-stats th:first-child {
+            text-align: left;
+         }
+         .tournament-role-stats tr:last-child td { border-bottom: 0; }
+         .tournament-role-points { font-weight: 800; color: var(--accent); }
          .meta-chip {
             display: inline-flex;
             align-items: center;
@@ -2115,6 +2157,7 @@
                🎮 Визуализация
             </button>
             <button class="tab-btn" data-tab="analytics">📊 Аналитика</button>
+            <button class="tab-btn" data-tab="elo-games">🏋️ Игры по ELO стола</button>
             <button class="tab-btn" data-tab="sheriffs">🕵️ Шерифы</button>
             <button class="tab-btn" data-tab="judges">🧑‍⚖️ Судьи</button>
          </nav>
@@ -2899,201 +2942,6 @@
                </div>
             </div>
             <div class="section">
-               <div class="section-title">
-                  <span>📈 График ELO</span>
-                  <div
-                     style="
-                        display: flex;
-                        gap: 0.6rem;
-                        align-items: center;
-                        flex-wrap: wrap;
-                     "
-                  >
-                     <span
-                        style="
-                           font-size: 0.8rem;
-                           color: var(--text-secondary);
-                           font-weight: 500;
-                        "
-                        >(старт 1000)</span
-                     >
-                     <select
-                        id="eloChartMode"
-                        class="filter-select"
-                        onchange="renderEloChart()"
-                     >
-                        <option value="cumulative" selected>
-                           Накопительный ELO
-                        </option>
-                        <option value="delta">Дельта по турнирам</option>
-                     </select>
-                     <button
-                        class="chart-export-btn"
-                        onclick="exportChartAsPng('elo', 'elo_chart')"
-                        title="Скачать PNG"
-                     >
-                        📷 Скачать
-                     </button>
-                  </div>
-               </div>
-               <div class="chart-container" id="eloChartContainer">
-                  <canvas id="eloChart"></canvas>
-               </div>
-            </div>
-            <div class="section">
-               <div class="section-title">
-                  <span>🎯 GG по годам</span>
-                  <div
-                     style="
-                        display: flex;
-                        gap: 0.5rem;
-                        align-items: center;
-                        flex-wrap: wrap;
-                     "
-                  >
-                     <select
-                        id="ggChartMode"
-                        class="filter-select"
-                        onchange="onGgChartModeChange()"
-                     >
-                        <option value="yearly" selected>
-                           По годам (сумма)
-                        </option>
-                        <option value="tournaments">
-                           По турнирам за выбранный год
-                        </option>
-                     </select>
-                     <select
-                        id="ggYearSelect"
-                        class="filter-select"
-                        style="display: none"
-                        onchange="renderGgChart()"
-                     ></select>
-                     <button
-                        class="chart-export-btn"
-                        onclick="exportChartAsPng('gg', 'gg_chart')"
-                        title="Скачать PNG"
-                     >
-                        📷 Скачать
-                     </button>
-                  </div>
-               </div>
-               <div class="chart-container" id="ggChartContainer">
-                  <canvas id="ggChart"></canvas>
-               </div>
-            </div>
-
-            <!-- ===== СЕРИИ (победы / поражения) ===== -->
-            <div class="section">
-               <div class="section-title">
-                  <span>🎢 Влияние серий на винрейт</span>
-               </div>
-               <div class="section-desc">
-                  Винрейт в игре в зависимости от текущей серии побед или
-                  поражений. Серии показываются, пока ситуация встречалась хотя
-                  бы
-                  <b>10 раз</b>.
-                  <br />
-                  <span style="font-size: 0.78rem; color: var(--text-muted)">
-                     <code>п.п.</code> — <b>процентные пункты</b>: разница между
-                     двумя процентами. Например, если винрейт был 60% и стал
-                     55%, это <b>−5 п.п.</b> (а не −5%).
-                  </span>
-               </div>
-               <div class="charts-split-container">
-                  <div>
-                     <div
-                        style="
-                           font-weight: 700;
-                           text-align: center;
-                           margin-bottom: 0.5rem;
-                        "
-                     >
-                        📉 После серии поражений
-                     </div>
-                     <div
-                        id="lossStreakInsight"
-                        class="filter-result-info"
-                     ></div>
-                     <div
-                        class="chart-container"
-                        style="height: 340px; position: relative"
-                     >
-                        <canvas id="lossStreakChart"></canvas>
-                     </div>
-                  </div>
-                  <div>
-                     <div
-                        style="
-                           font-weight: 700;
-                           text-align: center;
-                           margin-bottom: 0.5rem;
-                        "
-                     >
-                        📈 После серии побед
-                     </div>
-                     <div
-                        id="winStreakInsight"
-                        class="filter-result-info"
-                     ></div>
-                     <div
-                        class="chart-container"
-                        style="height: 340px; position: relative"
-                     >
-                        <canvas id="winStreakChart"></canvas>
-                     </div>
-                  </div>
-               </div>
-            </div>
-
-            <!-- ===== УСТАЛОСТЬ ===== -->
-            <div class="section">
-               <div class="section-title">
-                  <span>⏱️ Винрейт по номеру игры в турнире</span>
-               </div>
-               <div class="section-desc">
-                  Винрейт в зависимости от порядкового номера игры внутри
-                  турнира (1 — первая игра турнира).
-               </div>
-               <div id="fatigueInsight" class="filter-result-info"></div>
-               <div
-                  class="chart-container"
-                  style="height: 360px; position: relative"
-               >
-                  <canvas id="fatigueChart"></canvas>
-               </div>
-            </div>
-
-            <!-- ===== РАСПРЕДЕЛЕНИЕ MVP ===== -->
-            <div class="section">
-               <div class="section-title">💪 Распределение наград MVP</div>
-               <div class="section-desc">
-                  Сколько раз игрок получал MVP или MVP проигравших, и какую
-                  долю это составляет от общего числа игр и побед.
-               </div>
-               <div class="stats-grid" id="carryFactorGrid"></div>
-            </div>
-
-            <!-- ===== ОТБОР vs ФИНАЛ ===== -->
-            <div class="section">
-               <div class="section-title">
-                  🔥 Эффективность в отборе и финале
-               </div>
-               <div class="section-desc">
-                  Сравнение винрейта и среднего балла в отборе и финале.
-                  <b>Учитываются только турниры, где есть финальная стадия</b>
-                  и где игрок сыграл хотя бы одну игру.
-                  <br />
-                  <span style="font-size: 0.78rem; color: var(--text-muted)">
-                     <code>п.п.</code> — <b>процентные пункты</b>: разница между
-                     двумя процентами. Например, 53.7% → 53.3% =
-                     <b>−0.4 п.п.</b>
-                  </span>
-               </div>
-               <div class="stats-grid" id="clutchFactorGrid"></div>
-            </div>
-
-            <div class="section">
                <div class="section-title">🔥 Тепловая карта взаимодействий</div>
                <div
                   style="
@@ -3119,23 +2967,25 @@
                      onchange="renderHeatmap()"
                   >
                      <option value="all_together" selected>
-                        Все игры за столом (≥10)
+                        Все игры за столом
                      </option>
                      <option value="together_red">
-                        🟥 Вместе Красные (≥5)
+                        🟥 Вместе Красные
                      </option>
                      <option value="together_black">
-                        ⬛ Вместе Черные (≥5)
+                        ⬛ Вместе Черные
                      </option>
-                     <option value="same_color_all">Одноцвет (≥10)</option>
+                     <option value="same_color_all">Одноцвет</option>
                      <option value="opposite_me_red">
-                        🟥 Я vs ⬛ Они (≥5)
+                        🟥 Я vs ⬛ Они
                      </option>
                      <option value="opposite_me_black">
-                        ⬛ Я vs 🟥 Они (≥5)
+                        ⬛ Я vs 🟥 Они
                      </option>
-                     <option value="all_opposite">Разноцвет (≥10)</option>
+                     <option value="all_opposite">Разноцвет</option>
                   </select>
+                  <label style="font-weight:600;font-size:0.85rem;color:var(--text-secondary);">МИН. ИГР:</label>
+                  <input type="number" id="heatmapMinGames" class="filter-select" min="1" value="10" style="width:80px;padding:0.4rem 0.5rem;font-size:0.85rem;" oninput="renderHeatmap()" onchange="renderHeatmap()">
                   <label
                      style="
                         font-weight: 600;
@@ -3293,9 +3143,610 @@
                   </table>
                </div>
             </div>
+            <div class="section">
+               <div class="section-title">
+                  <span>📈 График ELO</span>
+                  <div
+                     style="
+                        display: flex;
+                        gap: 0.6rem;
+                        align-items: center;
+                        flex-wrap: wrap;
+                     "
+                  >
+                     <span
+                        style="
+                           font-size: 0.8rem;
+                           color: var(--text-secondary);
+                           font-weight: 500;
+                        "
+                        >(старт 1000)</span
+                     >
+                     <select
+                        id="eloChartMode"
+                        class="filter-select"
+                        onchange="renderEloChart()"
+                     >
+                        <option value="cumulative" selected>
+                           Накопительный ELO
+                        </option>
+                        <option value="delta">Дельта по турнирам</option>
+                     </select>
+                     <button
+                        class="chart-export-btn"
+                        onclick="exportChartAsPng('elo', 'elo_chart')"
+                        title="Скачать PNG"
+                     >
+                        📷 Скачать
+                     </button>
+                  </div>
+               </div>
+               <div class="chart-container" id="eloChartContainer">
+                  <canvas id="eloChart"></canvas>
+               </div>
+            </div>
+            <div class="section">
+               <div class="section-title">
+                  <span>📊 ELO: профиль и турниры</span>
+                  <button
+                     class="chart-export-btn"
+                     onclick="exportChartAsPng('eloCompare', 'elo_compare')"
+                     title="Скачать PNG"
+                  >
+                     📷 Скачать
+                  </button>
+               </div>
+               <div class="section-desc">
+                  Сравнение личного ELO с турнирным
+                  <code>elo_average</code>. Исторического ELO по играм в данных
+                  нет, поэтому личная кривая строится от 1000 с накоплением
+                  <code>elo_delta</code>.
+               </div>
+               <div class="stats-grid" id="eloCompareGrid"></div>
+               <div
+                  id="eloCompareChartContainer"
+                  style="position: relative; height: 340px"
+               >
+                  <canvas id="eloCompareChart"></canvas>
+               </div>
+            </div>
+            <div class="section">
+               <div class="section-title">
+                  <span>🎮 Персональный ELO по играм</span>
+                  <div
+                     style="
+                        display: flex;
+                        gap: 0.5rem;
+                        align-items: center;
+                        flex-wrap: wrap;
+                     "
+                  >
+                     <select
+                        id="eloGamesRoleFilter"
+                        class="filter-select"
+                        onchange="renderEloGamesChart()"
+                     >
+                        <option value="all">🎭 Все роли</option>
+                        <option value="peaceful">🟥 Мирный</option>
+                        <option value="sheriff">🕵️ Шериф</option>
+                        <option value="mafia">⬛ Мафия</option>
+                        <option value="don">👑 Дон</option>
+                     </select>
+                     <button
+                        class="chart-export-btn"
+                        onclick="exportChartAsPng('eloGames', 'elo_by_games')"
+                        title="Скачать PNG"
+                     >
+                        📷 Скачать
+                     </button>
+                  </div>
+               </div>
+               <div class="section-desc">
+                  Оценка ELO по играм:
+                  <code>elo_delta</code> турнира распределяется равномерно между
+                  играми игрока в этом турнире. Пунктир — текущий ELO профиля.
+               </div>
+               <div id="eloGamesChartContainer">
+                  <canvas id="eloGamesChart"></canvas>
+               </div>
+            </div>
+            <div class="section">
+               <div class="section-title">
+                  🏋️ Винрейт и средний балл по силе стола
+               </div>
+               <div class="section-desc">
+                  Разбивка по среднему ELO стола (<code>averageElo</code>) — общее и по ролям.
+                   Слайдер задаёт минимальный порог ELO: игры со средним ELO
+                   ниже порога не считаются.
+               </div>
+               <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <label for="eloStrengthSlider" style="font-size:0.85rem;color:var(--text-secondary);font-weight:600;">Минимальный ELO стола: <span id="eloStrengthThresholdLabel">—</span></label>
+                  <input type="range" id="eloStrengthSlider" min="0" max="4000" step="10" value="0" style="flex:1;min-width:220px" oninput="renderEloTableStrength()" onchange="renderEloTableStrength()">
+                  <span id="eloStrengthRangeLabel" style="font-size:0.8rem;color:var(--text-muted);"></span>
+                </div>
+                <div class="stats-grid" id="eloTableStrengthGrid"></div>
+                <div class="table-container" style="margin-top:1rem">
+                  <table class="stats-table" id="eloTableStrengthRoleTable">
+                    <thead>
+                      <tr>
+                        <th class="no-sort">Диапазон ELO</th>
+                        <th class="no-sort">Роль</th>
+                        <th class="no-sort">Игр</th>
+                        <th class="no-sort">Побед</th>
+                        <th class="no-sort">Винрейт</th>
+                        <th class="no-sort">Ср. балл</th>
+                        <th class="no-sort">Ср. ELO стола</th>
+                      </tr>
+                    </thead>
+                    <tbody id="eloTableStrengthRoleBody"></tbody>
+                  </table>
+                </div>
+            </div>
+            <div class="section">
+               <div class="section-title">
+                  <span>🎭 ELO по ролям</span>
+                  <button
+                     class="chart-export-btn"
+                     onclick="exportChartAsPng('eloRole', 'elo_by_role')"
+                     title="Скачать PNG"
+                  >
+                     📷 Скачать
+                  </button>
+               </div>
+               <div class="section-desc">
+                  Вклад ролей в ELO рассчитан той же оценкой: дельта турнира
+                  делится между играми и относится к роли в каждой игре.
+               </div>
+               <div id="eloRoleChartContainer" style="position: relative; height: 320px">
+                  <canvas id="eloRoleChart"></canvas>
+               </div>
+               <div class="table-container" style="margin-top: 1rem">
+                  <table class="stats-table" id="eloRoleTable">
+                     <thead>
+                        <tr>
+                           <th class="no-sort">Роль</th>
+                           <th class="no-sort">Игр</th>
+                           <th class="no-sort">Побед</th>
+                           <th class="no-sort">Винрейт</th>
+                           <th class="no-sort">Вклад ELO</th>
+                           <th class="no-sort">ELO / игра</th>
+                           <th class="no-sort">Ср. ELO стола</th>
+                        </tr>
+                     </thead>
+                     <tbody id="eloRoleTableBody"></tbody>
+                  </table>
+               </div>
+            </div>
+            <div class="section">
+               <div class="section-title">
+                  <span>🎯 GG по годам</span>
+                  <div
+                     style="
+                        display: flex;
+                        gap: 0.5rem;
+                        align-items: center;
+                        flex-wrap: wrap;
+                     "
+                  >
+                     <select
+                        id="ggChartMode"
+                        class="filter-select"
+                        onchange="onGgChartModeChange()"
+                     >
+                        <option value="yearly" selected>
+                           По годам (сумма)
+                        </option>
+                        <option value="tournaments">
+                           По турнирам за выбранный год
+                        </option>
+                     </select>
+                     <select
+                        id="ggYearSelect"
+                        class="filter-select"
+                        style="display: none"
+                        onchange="renderGgChart()"
+                     ></select>
+                     <button
+                        class="chart-export-btn"
+                        onclick="exportChartAsPng('gg', 'gg_chart')"
+                        title="Скачать PNG"
+                     >
+                        📷 Скачать
+                     </button>
+                  </div>
+               </div>
+               <div class="chart-container" id="ggChartContainer">
+                  <canvas id="ggChart"></canvas>
+               </div>
+            </div>
+
+            <!-- ===== СЕРИИ (победы / поражения) ===== -->
+            <div class="section">
+               <div class="section-title">
+                  <span>🎢 Влияние серий на винрейт</span>
+               </div>
+               <div class="section-desc">
+                  Винрейт в игре в зависимости от текущей серии побед или
+                  поражений. Серии показываются, пока ситуация встречалась хотя
+                  бы
+                  <b>10 раз</b>.
+                  <br />
+                  <span style="font-size: 0.78rem; color: var(--text-muted)">
+                     <code>п.п.</code> — <b>процентные пункты</b>: разница между
+                     двумя процентами. Например, если винрейт был 60% и стал
+                     55%, это <b>−5 п.п.</b> (а не −5%).
+                  </span>
+               </div>
+               <div class="charts-split-container">
+                  <div>
+                     <div
+                        style="
+                           font-weight: 700;
+                           text-align: center;
+                           margin-bottom: 0.5rem;
+                        "
+                     >
+                        📉 После серии поражений
+                     </div>
+                     <div
+                        id="lossStreakInsight"
+                        class="filter-result-info"
+                     ></div>
+                     <div
+                        class="chart-container"
+                        style="height: 340px; position: relative"
+                     >
+                        <canvas id="lossStreakChart"></canvas>
+                     </div>
+                  </div>
+                  <div>
+                     <div
+                        style="
+                           font-weight: 700;
+                           text-align: center;
+                           margin-bottom: 0.5rem;
+                        "
+                     >
+                        📈 После серии побед
+                     </div>
+                     <div
+                        id="winStreakInsight"
+                        class="filter-result-info"
+                     ></div>
+                     <div
+                        class="chart-container"
+                        style="height: 340px; position: relative"
+                     >
+                        <canvas id="winStreakChart"></canvas>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+            <!-- ===== УСТАЛОСТЬ ===== -->
+            <div class="section">
+               <div class="section-title">
+                  <span>⏱️ Винрейт по номеру игры в турнире</span>
+               </div>
+               <div class="section-desc">
+                  Винрейт в зависимости от порядкового номера игры внутри
+                  турнира (1 — первая игра турнира).
+               </div>
+               <div id="fatigueInsight" class="filter-result-info"></div>
+               <div
+                  class="chart-container"
+                  style="height: 360px; position: relative"
+               >
+                  <canvas id="fatigueChart"></canvas>
+               </div>
+            </div>
+
+            <!-- ===== РАСПРЕДЕЛЕНИЕ MVP ===== -->
+            <div class="section">
+               <div class="section-title">💪 Распределение наград MVP</div>
+               <div class="section-desc">
+                  Сколько раз игрок получал MVP или MVP проигравших, и какую
+                  долю это составляет от общего числа игр и побед.
+               </div>
+               <div class="stats-grid" id="carryFactorGrid"></div>
+            </div>
+
+            <!-- ===== ОТБОР vs ФИНАЛ ===== -->
+            <div class="section">
+               <div class="section-title">
+                  🔥 Эффективность в отборе и финале
+               </div>
+               <div class="section-desc">
+                  Сравнение винрейта и среднего балла в отборе и финале.
+                  <b>Учитываются только турниры, где есть финальная стадия</b>
+                  и где игрок сыграл хотя бы одну игру.
+                  <br />
+                  <span style="font-size: 0.78rem; color: var(--text-muted)">
+                     <code>п.п.</code> — <b>процентные пункты</b>: разница между
+                     двумя процентами. Например, 53.7% → 53.3% =
+                     <b>−0.4 п.п.</b>
+                  </span>
+               </div>
+               <div class="stats-grid" id="clutchFactorGrid"></div>
+            </div>
+
+                     </section>
+
+                  <!-- ELO GAMES TAB -->
+         <section id="tab-elo-games" class="tab-panel hidden">
+            <div class="section">
+               <div class="section-title">
+                  🏋️ Игры по минимальному ELO стола
+               </div>
+               <div class="section-desc">
+                  Все найденные игры выводятся одним списком — как будто они в
+                  одном турнире. При этом каждая карточка сохраняет свой
+                  турнир: кнопки 📹 VK, 🔍, 📋 и 🔗 в карточке ищут видео и
+                  копируют запрос именно с турниром, столом и днём этой
+                  конкретной игры.
+               </div>
+               <div
+                  style="
+                     display: flex;
+                     align-items: center;
+                     gap: 1rem;
+                     flex-wrap: wrap;
+                     margin-bottom: 1rem;
+                  "
+               >
+                  <label
+                     for="eloListMinSlider"
+                     style="
+                        font-size: 0.85rem;
+                        color: var(--text-secondary);
+                        font-weight: 600;
+                     "
+                  >
+                     Минимальный ELO стола:
+                     <span id="eloListMinLabel">≥ 2500</span>
+                  </label>
+                  <input
+                     type="range"
+                     id="eloListMinSlider"
+                     min="0"
+                     max="4000"
+                     step="10"
+                     value="2500"
+                     style="flex: 1; min-width: 220px"
+                     oninput="onEloListSliderInput(this)"
+                     onchange="onEloListSliderInput(this)"
+                  />
+                  <input
+                     type="number"
+                     id="eloListMinInput"
+                     class="filter-select"
+                     min="0"
+                     max="4000"
+                     step="10"
+                     value="2500"
+                     style="width: 90px; padding: 0.4rem 0.5rem"
+                     title="Минимальный средний ELO стола (averageElo)"
+                     oninput="onEloListMinInput(this)"
+                     onchange="onEloListMinInput(this)"
+                  />
+                  <span
+                     id="eloListRangeHint"
+                     style="font-size: 0.8rem; color: var(--text-muted)"
+                  ></span>
+               </div>
+               <div class="filter-panel" style="margin-bottom: 0">
+                  <div class="filter-group">
+                     <label class="filter-label">Результат</label>
+                     <select
+                        id="eloListResult"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">Все результаты</option>
+                        <option value="win">✅ Победы</option>
+                        <option value="loss">❌ Поражения</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Моя роль</label>
+                     <select
+                        id="eloListRole"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">🎭 Любая роль</option>
+                        <option value="peaceful">🟥 Мирный</option>
+                        <option value="sheriff">🕵️ Шериф</option>
+                        <option value="mafia">⬛ Мафия</option>
+                        <option value="don">👑 Дон</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Игрок за столом</label>
+                     <input
+                        type="text"
+                        id="eloListPlayerSearch"
+                        class="search-input"
+                        placeholder="🔍 Игрок или несколько через запятую"
+                        oninput="onEloListSearchInput()"
+                     />
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Турнир</label>
+                     <input
+                        type="text"
+                        id="eloListTournamentSearch"
+                        class="search-input"
+                        placeholder="🏆 Поиск турнира по названию"
+                        oninput="onEloListSearchInput()"
+                     />
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Качество игры</label>
+                     <select
+                        id="eloListQuality"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">Любое</option>
+                        <option value="y">🌟 Хорошо</option>
+                        <option value="r">🔻 Плохо</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Покидание</label>
+                     <select
+                        id="eloListLeave"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">Любой статус</option>
+                        <option value="lg">Первый покинувший</option>
+                        <option value="not_lg">Не первый</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Смерть шерифа</label>
+                     <select
+                        id="eloListSheriffDeath"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">Любой</option>
+                        <option value="yes">💀 Убит в 1 ночь</option>
+                        <option value="no">🛡️ Жив в 1 ночь</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">MVP</label>
+                     <select
+                        id="eloListMvp"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">Любой</option>
+                        <option value="yes">🌟 Я MVP</option>
+                        <option value="no">Не MVP</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">MVP проигравших</label>
+                     <select
+                        id="eloListLosingMvp"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">Любой</option>
+                        <option value="yes">🥈 Я MVP проигравших</option>
+                        <option value="no">Не MVP проигравших</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Тип турнира</label>
+                     <select
+                        id="eloListTournamentType"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">Все типы</option>
+                        <option value="team">👥 Командные</option>
+                        <option value="individual">👤 Личные</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Финал</label>
+                     <select
+                        id="eloListTournamentFinal"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">Любой</option>
+                        <option value="has_final">🏁 С финалами</option>
+                        <option value="no_final">Без финалов</option>
+                        <option value="in_final">✅ Прошёл в финал</option>
+                        <option value="not_in_final">❌ Не прошёл в финал</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Просмотрено</label>
+                     <select
+                        id="eloListWatched"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="all">Все игры</option>
+                        <option value="yes">✅ Просмотрено</option>
+                        <option value="no">☐ Не просмотрено</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Дата турнира</label>
+                     <div style="display: flex; gap: 0.4rem; align-items: center">
+                        <input
+                           type="date"
+                           id="eloListDateFrom"
+                           class="filter-select"
+                           onchange="onEloListFilterChange()"
+                           title="Дата с"
+                        />
+                        <span style="font-size: 0.8rem; color: var(--text-secondary)">—</span>
+                        <input
+                           type="date"
+                           id="eloListDateTo"
+                           class="filter-select"
+                           onchange="onEloListFilterChange()"
+                           title="Дата по"
+                        />
+                     </div>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">Сортировка списка</label>
+                     <select
+                        id="eloListSort"
+                        class="filter-select"
+                        onchange="onEloListFilterChange()"
+                     >
+                        <option value="file">📅 По порядку (файл)</option>
+                        <option value="elo_desc">📊 ELO стола ↓</option>
+                        <option value="elo_asc">📊 ELO стола ↑</option>
+                        <option value="points_desc">⭐ По моим очкам ↓</option>
+                        <option value="date_new">🆕 Сначала новые</option>
+                        <option value="date_old">📜 Сначала старые</option>
+                     </select>
+                  </div>
+                  <div class="filter-group">
+                     <label class="filter-label">&nbsp;</label>
+                     <button
+                        class="pill-btn"
+                        onclick="clearEloListFilters()"
+                        title="Сбросить все фильтры списка"
+                     >
+                        ✕ Сбросить
+                     </button>
+                  </div>
+               </div>
+               <div id="eloListInfo" class="filter-result-info"></div>
+               <details class="tournament-block" open id="eloListBlock">
+                  <summary>
+                     <span class="tournament-header-inner">
+                        <span class="tournament-title-group">
+                           <span class="tournament-title" id="eloListTitle">
+                              🏆 Все игры
+                           </span>
+                        </span>
+                        <span class="tournament-quick" id="eloListQuick"></span>
+                     </span>
+                  </summary>
+                  <div class="games-grid" id="eloGamesListContainer"></div>
+               </details>
+               <div
+                  id="eloListLoadMore"
+                  style="text-align: center; margin-top: 1rem"
+               ></div>
+            </div>
          </section>
 
-         <!-- SHERIFFS TAB -->
+<!-- SHERIFFS TAB -->
          <section id="tab-sheriffs" class="tab-panel hidden">
             <div class="section">
                <div class="section-title">🕵️ Аналитика по шерифам</div>
@@ -3315,7 +3766,7 @@
                      type="text"
                      id="sheriffSearch"
                      class="search-input"
-                     placeholder="🔍 Поиск шерифа..."
+                     placeholder="🔍 Поиск игрока..."
                      oninput="onSheriffSearchInput()"
                   />
                   <div class="date-filter-box">
@@ -3360,7 +3811,7 @@
                            color: var(--text-secondary);
                            font-weight: 600;
                         "
-                        >Мин. игр шерифом:</span
+                        >Мин. игр:</span
                      >
                      <input
                         type="number"
@@ -3701,6 +4152,9 @@
                wr: null,
                radar: null,
                elo: null,
+               eloGames: null,
+               eloRole: null,
+               eloCompare: null,
                gg: null,
                lossStreak: null,
                winStreak: null,
@@ -3718,6 +4172,7 @@
             analyticsDateTo: "",
             tableDisplayCount: 50,
             tournamentDisplayCount: 20,
+            eloListDisplayCount: 50,
             filteredTournaments: [],
             totalFilteredGames: 0,
          };
@@ -3776,8 +4231,24 @@
                other: "badge-role-red",
             }[k];
          }
+         const FIRST_KILL_PLAY_TYPES = ["lg", "b", "g"];
+         const PLAY_TYPE_LH_STATUS = {
+            g: "полный",
+            b: "нулевой",
+            lg: "частичный",
+         };
+         function isFirstKillPlayer(p) {
+            if (!p) return false;
+            return (
+               Boolean(p.isFirstKill) ||
+               FIRST_KILL_PLAY_TYPES.includes(p.playType)
+            );
+         }
          function getPlayIcon(t) {
-            return t === "y" ? "🌟" : t === "r" ? "🔻" : "";
+            if (t === "y") return "🌟";
+            if (t === "r") return "🔻";
+            if (FIRST_KILL_PLAY_TYPES.includes(t)) return "💀";
+            return "";
          }
          function isRed(role) {
             const k = getRoleKey(role);
@@ -3798,8 +4269,9 @@
                )
                   return game.firstKill.lhStatus;
             }
-            const isFk = p.playType === "lg" || p.isFirstKill;
-            if (!isFk) return null;
+            if (PLAY_TYPE_LH_STATUS[p.playType])
+               return PLAY_TYPE_LH_STATUS[p.playType];
+            if (!isFirstKillPlayer(p)) return null;
             const pts = p.first_kill_point ?? p.points;
             if (typeof pts === "number") {
                if (pts >= 0.4) return "полный";
@@ -3922,6 +4394,26 @@
             if (!dateFrom && !dateTo) return flatGames;
             return flatGames.filter(({ tournament }) =>
                tournamentOverlapsRange(tournament, dateFrom, dateTo),
+            );
+         }
+         function getAnalyticsFlatGames() {
+            if (!state.analyticsDateFrom && !state.analyticsDateTo)
+               return state.flatGames;
+            return filterFlatGamesByDate(
+               state.flatGames,
+               state.analyticsDateFrom,
+               state.analyticsDateTo,
+            );
+         }
+         function getAnalyticsTournaments() {
+            if (!state.analyticsDateFrom && !state.analyticsDateTo)
+               return state.rawData;
+            return state.rawData.filter((t) =>
+               tournamentOverlapsRange(
+                  t,
+                  state.analyticsDateFrom,
+                  state.analyticsDateTo,
+               ),
             );
          }
          function copyTournamentName(text, btn) {
@@ -4599,6 +5091,7 @@
                );
             if (name === "analytics")
                setTimeout(() => renderAnalyticsCharts(), 50);
+            if (name === "elo-games") setTimeout(() => renderEloGamesList(), 50);
             if (name === "sheriffs") setTimeout(() => renderSheriffs(), 50);
             if (name === "judges") setTimeout(() => renderJudges(), 50);
          }
@@ -4706,11 +5199,7 @@
                const sheriff = game.composition.find(
                   (p) => p.role && p.role.toLowerCase().includes("шериф"),
                );
-               if (
-                  !sheriff ||
-                  (sheriff.playType !== "lg" && !sheriff.isFirstKill)
-               )
-                  return;
+               if (!sheriff || !isFirstKillPlayer(sheriff)) return;
                total++;
                const me = game.composition.find((p) => p.isYou);
                if (!me) return;
@@ -4749,7 +5238,7 @@
                if (!Array.isArray(game.composition)) return;
                const me = game.composition.find((p) => p.isYou);
                if (!me) return;
-               const isFk = me.playType === "lg" || me.isFirstKill;
+               const isFk = isFirstKillPlayer(me);
                if (!isFk) return;
                count++;
                if (game.isWin) wins++;
@@ -4810,9 +5299,12 @@
                }
             });
             ["peaceful", "sheriff", "mafia", "don"].forEach((roleKey) => {
-               const filtered = state.flatGames.filter(
-                  ({ game }) => getRoleKey(game.role) === roleKey,
-               );
+               const filtered = state.flatGames.filter(({ game }) => {
+                  const me = Array.isArray(game.composition)
+                     ? game.composition.find((p) => p.isYou)
+                     : null;
+                  return me && getRoleKey(me.role) === roleKey;
+               });
                results[roleKey].games = filtered.length;
                let rw = 0,
                   rl = 0;
@@ -4965,7 +5457,7 @@
                (p) => p.role && p.role.toLowerCase().includes("шериф"),
             );
             if (!sheriff) return null;
-            return sheriff.playType === "lg" || Boolean(sheriff.isFirstKill);
+            return isFirstKillPlayer(sheriff);
          }
 
          function tournamentPassesFilters(tournament, f) {
@@ -5026,7 +5518,7 @@
             }
             if (f.leave && f.leave !== "all") {
                if (!me) return false;
-               const isFk = me.playType === "lg" || me.isFirstKill;
+               const isFk = isFirstKillPlayer(me);
                if (f.leave === "lg" && !isFk) return false;
                if (f.leave === "not_lg" && isFk) return false;
             }
@@ -5291,6 +5783,7 @@
                      losses: 0,
                      extra: 0,
                      minus: 0,
+                     points: 0,
                   },
                   sheriff: {
                      label: "Шериф",
@@ -5298,6 +5791,7 @@
                      losses: 0,
                      extra: 0,
                      minus: 0,
+                     points: 0,
                   },
                   mafia: {
                      label: "Мафия",
@@ -5305,14 +5799,23 @@
                      losses: 0,
                      extra: 0,
                      minus: 0,
+                     points: 0,
                   },
-                  don: { label: "Дон", wins: 0, losses: 0, extra: 0, minus: 0 },
+                  don: {
+                     label: "Дон",
+                     wins: 0,
+                     losses: 0,
+                     extra: 0,
+                     minus: 0,
+                     points: 0,
+                  },
                   other: {
                      label: "Другое",
                      wins: 0,
                      losses: 0,
                      extra: 0,
                      minus: 0,
+                     points: 0,
                   },
                };
                allTourGames.forEach((g) => {
@@ -5332,6 +5835,9 @@
                   if (typeof me.points === "number") {
                      const baseline = g.isWin ? 1 : 0;
                      const diff = me.points - baseline;
+                     bucket.points += g.isWin
+                        ? diff
+                        : Math.max(0, me.points);
                      if (diff > 0) {
                         extraSum += diff;
                         bucket.extra += diff;
@@ -5353,6 +5859,15 @@
                   "don",
                   "other",
                ];
+               const roleStatsHtml = `<div class="tournament-role-stats"><div class="tournament-role-stats-title">Статистика по ролям</div><table><thead><tr><th>Роль</th><th>Игр</th><th>Побед</th><th>Доп. баллы</th><th>Сумма баллов</th></tr></thead><tbody>${roleOrder
+                  .filter((k) => roleAgg[k].wins + roleAgg[k].losses > 0)
+                  .map((k) => {
+                     const r = roleAgg[k];
+                     const games = r.wins + r.losses;
+                     const totalPoints = r.wins + r.points;
+                     return `<tr><td>${r.label}</td><td>${games}</td><td>${r.wins}</td><td class="tournament-role-points">${fmtPts(r.points)}</td><td class="tournament-role-points">${fmtPts(totalPoints)}</td></tr>`;
+                  })
+                  .join("")}</tbody></table></div>`;
 
                let winsTooltipHtml = "";
                roleOrder.forEach((k) => {
@@ -5450,7 +5965,7 @@
           <span class="tournament-quick">${quickHtml}</span>
         </span>
       </summary>
-      <div class="tournament-details-body"><div class="tournament-meta-grid">${metaChips}</div>${teamHtml}</div>
+      <div class="tournament-details-body"><div class="tournament-meta-grid">${metaChips}</div>${teamHtml}${roleStatsHtml}</div>
       <div class="games-grid">${gameCardsHtml}</div>
     `;
                container.appendChild(details);
@@ -5507,6 +6022,267 @@
          function loadMoreTournaments() {
             state.tournamentDisplayCount += 20;
             renderTournaments();
+         }
+
+         // =====================================================================
+         // ELO-GAMES TAB: flat list of games by minimum table ELO
+         // =====================================================================
+         function getEloListMinElo() {
+            const slider = document.getElementById("eloListMinSlider");
+            const input = document.getElementById("eloListMinInput");
+            const raw = parseFloat(
+               slider && slider.value !== "" ? slider.value : input?.value,
+            );
+            if (!Number.isFinite(raw)) return 2500;
+            return Math.min(4000, Math.max(0, raw));
+         }
+         function syncEloListMinUI(minElo, from) {
+            const slider = document.getElementById("eloListMinSlider");
+            const input = document.getElementById("eloListMinInput");
+            const label = document.getElementById("eloListMinLabel");
+            if (slider && String(slider.value) !== String(minElo))
+               slider.value = minElo;
+            if (input && from !== "input" && String(input.value) !== String(minElo))
+               input.value = minElo;
+            if (label)
+               label.textContent =
+                  minElo > 0 ? "≥ " + Math.round(minElo) : "любой (все игры)";
+         }
+         function onEloListSliderInput() {
+            state.eloListDisplayCount = 50;
+            syncEloListMinUI(getEloListMinElo(), "slider");
+            renderEloGamesList();
+         }
+         function onEloListMinInput(el) {
+            state.eloListDisplayCount = 50;
+            const raw = parseFloat(el?.value);
+            const minElo = Number.isFinite(raw)
+               ? Math.min(4000, Math.max(0, raw))
+               : 0;
+            syncEloListMinUI(minElo, "input");
+            renderEloGamesList();
+         }
+         function onEloListFilterChange() {
+            state.eloListDisplayCount = 50;
+            renderEloGamesList();
+         }
+         let eloListSearchTimer = null;
+         function onEloListSearchInput() {
+            clearTimeout(eloListSearchTimer);
+            eloListSearchTimer = setTimeout(() => {
+               state.eloListDisplayCount = 50;
+               renderEloGamesList();
+            }, 300);
+         }
+         function clearEloListFilters() {
+            const setVal = (id, v) => {
+               const el = document.getElementById(id);
+               if (el) el.value = v;
+            };
+            setVal("eloListResult", "all");
+            setVal("eloListRole", "all");
+            setVal("eloListPlayerSearch", "");
+            setVal("eloListTournamentSearch", "");
+            setVal("eloListQuality", "all");
+            setVal("eloListLeave", "all");
+            setVal("eloListSheriffDeath", "all");
+            setVal("eloListMvp", "all");
+            setVal("eloListLosingMvp", "all");
+            setVal("eloListTournamentType", "all");
+            setVal("eloListTournamentFinal", "all");
+            setVal("eloListWatched", "all");
+            setVal("eloListDateFrom", "");
+            setVal("eloListDateTo", "");
+            setVal("eloListSort", "file");
+            setVal("eloListMinSlider", "2500");
+            setVal("eloListMinInput", "2500");
+            state.eloListDisplayCount = 50;
+            renderEloGamesList();
+         }
+         function readEloListFilters() {
+            const val = (id, fallback = "all") =>
+               document.getElementById(id)?.value || fallback;
+            const role = val("eloListRole");
+            const filters = {
+               result: val("eloListResult"),
+               peaceful: role === "peaceful" ? "yes" : "all",
+               sheriff: role === "sheriff" ? "yes" : "all",
+               mafia: role === "mafia" ? "yes" : "all",
+               don: role === "don" ? "yes" : "all",
+               quality: val("eloListQuality"),
+               leave: val("eloListLeave"),
+               sheriffDeath: val("eloListSheriffDeath"),
+               mvp: val("eloListMvp"),
+               losingMvp: val("eloListLosingMvp"),
+               tournamentType: val("eloListTournamentType"),
+               tournamentFinal: val("eloListTournamentFinal"),
+               watched: val("eloListWatched"),
+            };
+            const playerRaw = (
+               document.getElementById("eloListPlayerSearch")?.value || ""
+            )
+               .trim()
+               .toLowerCase();
+            const playerTerms = playerRaw
+               ? playerRaw.split(",").map((t) => t.trim()).filter(Boolean)
+               : [];
+            return {
+               filters,
+               playerTerms,
+               tournamentSearch: (
+                  document.getElementById("eloListTournamentSearch")?.value || ""
+               )
+                  .trim()
+                  .toLowerCase(),
+               dateFrom: document.getElementById("eloListDateFrom")?.value || "",
+               dateTo: document.getElementById("eloListDateTo")?.value || "",
+               sort: val("eloListSort", "file"),
+            };
+         }
+         function eloListMyPoints(game) {
+            const me = Array.isArray(game.composition)
+               ? game.composition.find((p) => p.isYou)
+               : null;
+            return me && typeof me.points === "number" ? me.points : 0;
+         }
+         function renderEloGamesList() {
+            const container = document.getElementById("eloGamesListContainer");
+            if (!container) return;
+            const infoEl = document.getElementById("eloListInfo");
+            const titleEl = document.getElementById("eloListTitle");
+            const quickEl = document.getElementById("eloListQuick");
+            const loadMoreEl = document.getElementById("eloListLoadMore");
+            const rangeHint = document.getElementById("eloListRangeHint");
+            if (!state.flatGames.length) {
+               container.innerHTML =
+                  '<p class="empty-state">Загрузите JSON-файл с играми.</p>';
+               if (infoEl) infoEl.textContent = "";
+               if (titleEl) titleEl.textContent = "🏆 Все игры";
+               if (quickEl) quickEl.innerHTML = "";
+               if (loadMoreEl) loadMoreEl.innerHTML = "";
+               return;
+            }
+            let dataMin = Infinity,
+               dataMax = -Infinity;
+            state.flatGames.forEach(({ game }) => {
+               const v = parseFloat(game.averageElo);
+               if (Number.isFinite(v) && v > 0) {
+                  if (v < dataMin) dataMin = v;
+                  if (v > dataMax) dataMax = v;
+               }
+            });
+            if (rangeHint)
+               rangeHint.textContent =
+                  Number.isFinite(dataMin) && Number.isFinite(dataMax)
+                     ? `Диапазон данных: ${Math.round(dataMin)}–${Math.round(dataMax)}`
+                     : "";
+            const minElo = getEloListMinElo();
+            syncEloListMinUI(minElo, "render");
+            const { filters, playerTerms, tournamentSearch, dateFrom, dateTo, sort } =
+               readEloListFilters();
+            const entries = [];
+            state.flatGames.forEach(({ game, tournament }, idx) => {
+               if (!tournamentPassesFilters(tournament, filters)) return;
+               const avgEloRaw = parseFloat(game.averageElo);
+               const hasElo = Number.isFinite(avgEloRaw);
+               if (minElo > 0 && (!hasElo || avgEloRaw < minElo)) return;
+               if (!gamePassesFilters(game, filters, tournament.url)) return;
+               if (
+                  (dateFrom || dateTo) &&
+                  !tournamentOverlapsRange(tournament, dateFrom, dateTo)
+               )
+                  return;
+               if (
+                  tournamentSearch &&
+                  !String(tournament.tournament || "")
+                     .toLowerCase()
+                     .includes(tournamentSearch)
+               )
+                  return;
+               if (playerTerms.length) {
+                  if (!Array.isArray(game.composition)) return;
+                  const names = game.composition.map((p) =>
+                     (p.name || "").toLowerCase(),
+                  );
+                  for (const term of playerTerms) {
+                     if (!names.some((n) => n.includes(term))) return;
+                  }
+               }
+               entries.push({
+                  game,
+                  tournament,
+                  idx,
+                  avgElo: hasElo ? avgEloRaw : null,
+               });
+            });
+            if (sort === "elo_desc")
+               entries.sort((a, b) => (b.avgElo ?? -Infinity) - (a.avgElo ?? -Infinity) || a.idx - b.idx);
+            else if (sort === "elo_asc")
+               entries.sort((a, b) => (a.avgElo ?? Infinity) - (b.avgElo ?? Infinity) || a.idx - b.idx);
+            else if (sort === "points_desc")
+               entries.sort((a, b) => eloListMyPoints(b.game) - eloListMyPoints(a.game) || a.idx - b.idx);
+            else if (sort === "date_new")
+               entries.sort((a, b) => String(b.tournament.dateStart || "").localeCompare(String(a.tournament.dateStart || "")) || a.idx - b.idx);
+            else if (sort === "date_old")
+               entries.sort((a, b) => String(a.tournament.dateStart || "").localeCompare(String(b.tournament.dateStart || "")) || a.idx - b.idx);
+            const total = entries.length;
+            const tournamentsCount = new Set(entries.map((e) => e.tournament)).size;
+            const wins = entries.reduce((s, e) => s + (e.game.isWin ? 1 : 0), 0);
+            const wr = total ? ((wins / total) * 100).toFixed(1) : "0.0";
+            if (titleEl)
+               titleEl.textContent =
+                  minElo > 0
+                     ? `🏆 Все игры с ELO стола ≥ ${Math.round(minElo)}`
+                     : "🏆 Все игры";
+            if (quickEl)
+               quickEl.innerHTML =
+                  `<span class="tq-item"><span class="tq-lbl">Игр</span><b>${total}</b></span>` +
+                  `<span class="tq-item"><span class="tq-lbl">Турниров</span><b>${tournamentsCount}</b></span>` +
+                  `<span class="tq-item"><span class="tq-lbl">Побед</span><b>${wins}</b></span>` +
+                  `<span class="tq-item"><span class="tq-lbl">Винрейт</span><b>${wr}%</b></span>`;
+            if (infoEl) {
+               if (!total) {
+                  infoEl.textContent =
+                     "По выбранным фильтрам игр не найдено";
+               } else {
+                  const shown = Math.min(state.eloListDisplayCount || 50, total);
+                  infoEl.innerHTML =
+                     `Найдено: <b>${total}</b> ${pluralize(total, "игра", "игры", "игр")} · <b>${tournamentsCount}</b> ${pluralize(tournamentsCount, "турнир", "турнира", "турниров")} · ELO стола: <b>${minElo > 0 ? "≥ " + Math.round(minElo) : "любой"}</b>` +
+                     (shown < total ? ` · показано <b>${shown}</b>` : "");
+               }
+            }
+            const visible = entries.slice(0, state.eloListDisplayCount || 50);
+            container.innerHTML = visible.length
+               ? visible
+                    .map(({ game, tournament, avgElo }) => {
+                       const dateInfo = tournament.dateStart
+                          ? `${tournament.dateStart}${
+                               tournament.dateEnd &&
+                               tournament.dateEnd !== tournament.dateStart
+                                  ? " – " + tournament.dateEnd
+                                  : ""
+                            }`
+                          : "";
+                       const label =
+                          `<div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.4rem;">` +
+                          `🏆 ${escapeHtml(extractTournamentName(tournament.tournament || "Турнир"))}` +
+                          (dateInfo ? ` · 📅 ${escapeHtml(dateInfo)}` : "") +
+                          ` · 📊 ELO стола: <b>${avgElo !== null ? Math.round(avgElo) : "—"}</b></div>`;
+                       return `<div>${label}${renderGameCard(game, tournament)}</div>`;
+                    })
+                    .join("")
+               : '<p class="empty-state">По выбранным фильтрам игр не найдено.</p>';
+            if (loadMoreEl) {
+               const remaining = total - visible.length;
+               loadMoreEl.innerHTML =
+                  remaining > 0
+                     ? `<button class="load-more-btn" onclick="loadMoreEloGames()">Показать ещё ${Math.min(50, remaining)} из ${remaining}</button>`
+                     : "";
+            }
+         }
+         function loadMoreEloGames() {
+            state.eloListDisplayCount = (state.eloListDisplayCount || 50) + 50;
+            renderEloGamesList();
          }
 
 function renderGameCard(game, tournament) {
@@ -5592,7 +6368,7 @@ ${judgeHtml}
                   : getRoleClass(p.role);
                const youClass = isYou ? "is-you" : "";
                const playType = p.playType || "n";
-               const isFk = playType === "lg" || p.isFirstKill;
+               const isFk = isFirstKillPlayer(p);
                const lhStatus = isFk ? getPlayerLhStatus(p, game) : null;
                const lgClass =
                   !hidePlayInfo && isFk ? getLhClass(lhStatus) : "";
@@ -5764,6 +6540,7 @@ s.games.push({
 
          function renderAnalytics() {
             if (!state.flatGames.length) return;
+            const analyticsGames = getAnalyticsFlatGames();
             let totalGames = 0,
                totalWins = 0,
                totalPoints = 0;
@@ -5801,7 +6578,7 @@ s.games.push({
                   bad: 0,
                },
             };
-            state.flatGames.forEach(({ game }) => {
+            analyticsGames.forEach(({ game }) => {
                const me = Array.isArray(game.composition)
                   ? game.composition.find((p) => p.isYou)
                   : null;
@@ -5905,7 +6682,7 @@ s.games.push({
             const isDark = document.body.classList.contains("dark-mode");
             const textColor = isDark ? "#f8fafc" : "#0f172a";
             const counts = { peaceful: 0, sheriff: 0, mafia: 0, don: 0 };
-            state.flatGames.forEach(({ game }) => {
+            getAnalyticsFlatGames().forEach(({ game }) => {
                const me = Array.isArray(game.composition)
                   ? game.composition.find((p) => p.isYou)
                   : null;
@@ -5980,6 +6757,7 @@ s.games.push({
             renderRadarChart();
             renderWinrateChart();
             renderEloChart();
+            renderEloAnalytics();
             updateGgYearSelect();
             renderGgChart();
             renderLossStreakChart();
@@ -6015,8 +6793,8 @@ s.games.push({
                   : null;
                if (me) {
                   totalPoints += me.points || 0;
-                  if (me.playType === "lg" || me.isFirstKill) firstKillCount++;
-                  if (me.playType === "y" || me.playType === "gg") goodCount++;
+                  if (isFirstKillPlayer(me)) firstKillCount++;
+                  if (me.playType === "y") goodCount++;
                }
                if (isPlayerMvp(game)) mvpCount++;
                if (isLosingTeamMvp(game)) losingMvpCount++;
@@ -6078,8 +6856,9 @@ s.games.push({
                color: "#8b5cf6",
                bg: "rgba(139, 92, 246, 0.25)",
             };
-            const allMetrics = computeRadarMetrics(state.flatGames);
-            const roleGames = state.flatGames.filter(({ game }) => {
+            const analyticsGames = getAnalyticsFlatGames();
+            const allMetrics = computeRadarMetrics(analyticsGames);
+            const roleGames = analyticsGames.filter(({ game }) => {
                const me = Array.isArray(game.composition)
                   ? game.composition.find((p) => p.isYou)
                   : null;
@@ -6192,6 +6971,162 @@ s.games.push({
             });
          }
 
+         function getFinalStandingForElo(t) {
+            const standings = Array.isArray(t.standings) ? t.standings : [];
+            const finalStanding =
+               standings.find(
+                  (s) =>
+                     s.stage &&
+                     /итог|финал/i.test(s.stage) &&
+                     !/отбор|квалиф/i.test(s.stage),
+               ) || null;
+            return finalStanding || standings[0] || null;
+         }
+         function getTournamentEloDelta(t) {
+            if (!t) return null;
+            if (
+               t.elo_delta !== undefined &&
+               t.elo_delta !== null &&
+               t.elo_delta !== ""
+            ) {
+               const d = parseFloat(t.elo_delta);
+               if (!isNaN(d)) return d;
+            }
+            const standing = getFinalStandingForElo(t);
+            if (!standing) return null;
+            if (
+               standing.elo_delta !== undefined &&
+               standing.elo_delta !== null &&
+               standing.elo_delta !== ""
+            ) {
+               const d = parseFloat(standing.elo_delta);
+               if (!isNaN(d)) return d;
+            }
+            if (
+               standing.elo !== undefined &&
+               standing.elo !== null &&
+               standing.elo !== ""
+            ) {
+               const d = parseFloat(standing.elo);
+               if (!isNaN(d)) return d;
+            }
+            return null;
+         }
+         function getTournamentEloAverage(t) {
+            if (!t) return null;
+            if (
+               t.elo_average === undefined ||
+               t.elo_average === null ||
+               t.elo_average === ""
+            )
+               return null;
+            const v = parseFloat(t.elo_average);
+            return Number.isFinite(v) ? v : null;
+         }
+         function getPlayerProfileElo() {
+            for (const { game } of state.flatGames) {
+               if (!Array.isArray(game.composition)) continue;
+               const me = game.composition.find((p) => p.isYou);
+               if (!me) continue;
+               const v = parseFloat(me.elo);
+               if (Number.isFinite(v)) return v;
+            }
+            return null;
+         }
+         function getEloEntries() {
+            const list = [...state.rawData].reverse();
+            let cumulative = 1000;
+            const entries = [];
+            list.forEach((t) => {
+               const delta = getTournamentEloDelta(t);
+               if (delta === null) return;
+               cumulative += delta;
+               const standing = getFinalStandingForElo(t);
+               entries.push({
+                  tournament: t,
+                  shortName: extractTournamentName(
+                     t.tournament || "Турнир",
+                  ),
+                  fullName: t.tournament || "Турнир",
+                  date: t.dateStart || "",
+                  delta: Math.round(delta * 10) / 10,
+                  rawDelta: delta,
+                  cumulative: Math.round(cumulative * 10) / 10,
+                  cumulativeRaw: cumulative,
+                  rank:
+                     standing &&
+                     standing.rank !== undefined &&
+                     standing.rank !== null
+                        ? standing.rank
+                        : "—",
+                  eloAverage: getTournamentEloAverage(t),
+               });
+            });
+            return entries;
+         }
+         function getFilteredEloEntries() {
+            const entries = getEloEntries();
+            if (!state.analyticsDateFrom && !state.analyticsDateTo)
+               return entries;
+            return entries.filter((e) =>
+               tournamentOverlapsRange(
+                  e.tournament,
+                  state.analyticsDateFrom,
+                  state.analyticsDateTo,
+               ),
+            );
+         }
+         function buildEloGamesTimeline(entries = getEloEntries()) {
+            const games = [];
+            let cumulative = 1000;
+            let gameIndex = 0;
+            entries.forEach((entry) => {
+               const t = entry.tournament;
+               const tournamentGames = [];
+               (Array.isArray(t.games) ? t.games : []).forEach((game) => {
+                  const me = Array.isArray(game.composition)
+                     ? game.composition.find((p) => p.isYou)
+                     : null;
+                  if (me) tournamentGames.push({ game, me });
+               });
+               if (!tournamentGames.length) return;
+               const perGameDelta = entry.rawDelta / tournamentGames.length;
+               tournamentGames.forEach(({ game, me }) => {
+                  gameIndex++;
+                  cumulative += perGameDelta;
+                  const avgElo = parseFloat(game.averageElo);
+                  games.push({
+                     gameIndex,
+                     tournament: t,
+                     tournamentName: entry.fullName,
+                     tournamentShort: entry.shortName,
+                     date: entry.date,
+                     roleKey: getRoleKey(me.role),
+                     role: me.role,
+                     isWin: !!game.isWin,
+                     points:
+                        typeof me.points === "number" ? me.points : 0,
+                     delta: perGameDelta,
+                     cumulative: Math.round(cumulative * 10) / 10,
+                     cumulativeRaw: cumulative,
+                     tableElo: Number.isFinite(avgElo) ? avgElo : null,
+                  });
+               });
+            });
+            return games;
+         }
+         function getFilteredEloGamesTimeline() {
+            const games = buildEloGamesTimeline(getEloEntries());
+            if (!state.analyticsDateFrom && !state.analyticsDateTo)
+               return games;
+            return games.filter((g) =>
+               tournamentOverlapsRange(
+                  g.tournament,
+                  state.analyticsDateFrom,
+                  state.analyticsDateTo,
+               ),
+            );
+         }
          function renderEloChart() {
             if (!state.rawData.length) return;
             const isDark = document.body.classList.contains("dark-mode");
@@ -6207,72 +7142,28 @@ s.games.push({
             }
             if (!container.querySelector("canvas"))
                container.innerHTML = '<canvas id="eloChart"></canvas>';
-            const list = [...state.rawData].reverse();
-            const eloPoints = [
-               {
+            const hasDateFilter = !!(
+               state.analyticsDateFrom || state.analyticsDateTo
+            );
+            const entries = getFilteredEloEntries();
+            const eloPoints = [];
+            if (!hasDateFilter)
+               eloPoints.push({
                   shortName: "Начальный ELO",
                   fullName: "Начальный ELO",
                   date: "",
                   delta: 0,
                   cumulative: 1000,
                   isInitial: true,
-               },
-            ];
-            let cumulative = 1000;
-            list.forEach((t) => {
-               const standings = Array.isArray(t.standings) ? t.standings : [];
-               const finalStanding =
-                  standings.find(
-                     (s) =>
-                        s.stage &&
-                        /итог|финал/i.test(s.stage) &&
-                        !/отбор|квалиф/i.test(s.stage),
-                  ) || null;
-               const standing = finalStanding || standings[0] || null;
-               let delta = null;
-               if (
-                  t.elo_delta !== undefined &&
-                  t.elo_delta !== null &&
-                  t.elo_delta !== ""
-               )
-                  delta = parseFloat(t.elo_delta);
-               else if (standing) {
-                  if (
-                     standing.elo_delta !== undefined &&
-                     standing.elo_delta !== null &&
-                     standing.elo_delta !== ""
-                  )
-                     delta = parseFloat(standing.elo_delta);
-                  else if (
-                     standing.elo !== undefined &&
-                     standing.elo !== null &&
-                     standing.elo !== ""
-                  )
-                     delta = parseFloat(standing.elo);
-               }
-               if (delta === null || isNaN(delta)) return;
-               cumulative += delta;
-               eloPoints.push({
-                  shortName: extractTournamentName(t.tournament || "Турнир"),
-                  fullName: t.tournament || "Турнир",
-                  date: t.dateStart || "",
-                  delta: Math.round(delta * 10) / 10,
-                  cumulative: Math.round(cumulative * 10) / 10,
-                  rank:
-                     standing &&
-                     standing.rank !== undefined &&
-                     standing.rank !== null
-                        ? standing.rank
-                        : "—",
                });
-            });
-            if (eloPoints.length <= 1) {
+            entries.forEach((e) => eloPoints.push(e));
+            if (!entries.length) {
                container.innerHTML =
                   '<p class="empty-state">Нет данных ELO.</p>';
                return;
             }
             const isCumulative = mode === "cumulative";
-            const allPoints = isCumulative ? eloPoints : eloPoints.slice(1);
+            const allPoints = isCumulative ? eloPoints : entries;
             const dataValues = allPoints.map((p) =>
                isCumulative ? p.cumulative : p.delta,
             );
@@ -6352,6 +7243,742 @@ s.games.push({
             });
          }
 
+         // ===== ELO ANALYTICS =====
+         const ELO_ROLE_ORDER = ["peaceful", "sheriff", "mafia", "don", "other"];
+         const ELO_ROLE_LABELS = {
+            peaceful: "Мирный",
+            sheriff: "Шериф",
+            mafia: "Мафия",
+            don: "Дон",
+            other: "Другое",
+         };
+         const ELO_ROLE_COLORS = {
+            peaceful: "#ef4444",
+            sheriff: "#f59e0b",
+            mafia: "#64748b",
+            don: "#8b5cf6",
+            other: "#94a3b8",
+         };
+         function renderEloCompareCards() {
+            const grid = document.getElementById("eloCompareGrid");
+            if (!grid) return;
+            const entries = getFilteredEloEntries();
+            const allEntries = getEloEntries();
+            const profileElo = getPlayerProfileElo();
+            const estimateElo = allEntries.length
+               ? allEntries[allEntries.length - 1].cumulativeRaw
+               : null;
+            const tourElos = getAnalyticsTournaments()
+               .map((t) => getTournamentEloAverage(t))
+               .filter((v) => v !== null);
+            const avgTourElo = tourElos.length
+               ? tourElos.reduce((a, b) => a + b, 0) / tourElos.length
+               : null;
+            const analyticsGames = getAnalyticsFlatGames();
+            let tableEloSum = 0,
+               tableEloCount = 0;
+            analyticsGames.forEach(({ game }) => {
+               const avg = parseFloat(game.averageElo);
+               if (Number.isFinite(avg) && avg > 0) {
+                  tableEloSum += avg;
+                  tableEloCount++;
+               }
+            });
+            const avgTableElo = tableEloCount
+               ? tableEloSum / tableEloCount
+               : null;
+            const periodDelta = entries.length
+               ? entries.reduce((s, e) => s + e.rawDelta, 0)
+               : null;
+            const diff =
+               profileElo !== null && avgTourElo !== null
+                  ? profileElo - avgTourElo
+                  : null;
+            const fmt = (v) =>
+               v === null || !Number.isFinite(v) ? "—" : v.toFixed(1);
+            const fmtSigned = (v, digits = 1) =>
+               v === null || !Number.isFinite(v)
+                  ? "—"
+                  : (v > 0 ? "+" : "") + v.toFixed(digits);
+            const valColor = (v) =>
+               v === null || !Number.isFinite(v)
+                  ? "var(--text-muted)"
+                  : v > 0
+                    ? "var(--success)"
+                    : v < 0
+                      ? "var(--danger)"
+                      : "var(--text-neutral)";
+            const card = (emoji, label, value, valueColor, sub) => `
+               <div class="stat-card">
+                  <div class="stat-value" style="font-size:1.9rem;color:${valueColor};">${value}</div>
+                  <div class="stat-label">${emoji} ${label}</div>
+                  <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:0.6rem;line-height:1.5;">${sub}</div>
+               </div>`;
+            grid.innerHTML =
+               card(
+                  "👤",
+                  "ELO профиля",
+                  fmt(profileElo),
+                  "var(--accent)",
+                  profileElo !== null
+                     ? "Текущий рейтинг из состава"
+                     : "Нет данных в составе",
+               ) +
+               card(
+                  "∑",
+                  "Расчётный ELO",
+                  fmt(estimateElo),
+                  "var(--accent)",
+                  estimateElo !== null
+                     ? `1000 + сумма elo_delta${profileElo !== null ? `<br>Δ к профилю: <b>${fmtSigned(estimateElo - profileElo)}</b>` : ""}`
+                     : "Нет данных elo_delta",
+               ) +
+               card(
+                  "🏆",
+                  "Ср. ELO турниров",
+                  fmt(avgTourElo),
+                  "var(--accent)",
+                  avgTourElo !== null
+                     ? `по <code>elo_average</code> · <b>${tourElos.length}</b> турниров`
+                     : "Нет данных elo_average",
+               ) +
+               card(
+                  "📊",
+                  "Ср. ELO столов",
+                  fmt(avgTableElo),
+                  "var(--accent)",
+                  avgTableElo !== null
+                     ? `по <code>averageElo</code> · <b>${tableEloCount}</b> игр`
+                     : "Нет данных averageElo",
+               ) +
+               card(
+                  "⚖️",
+                  "Профиль − турниры",
+                  fmtSigned(diff),
+                  valColor(diff),
+                  `${fmt(profileElo)} − ${fmt(avgTourElo)}`,
+               ) +
+               card(
+                  "🧮",
+                  "Δ ELO за период",
+                  fmtSigned(periodDelta),
+                  valColor(periodDelta),
+                  `<b>${entries.length}</b> турниров с elo_delta`,
+               );
+         }
+         function renderEloCompareChart() {
+            if (!state.rawData.length) return;
+            const container = document.getElementById(
+               "eloCompareChartContainer",
+            );
+            if (!container) return;
+            if (state.charts.eloCompare) {
+               state.charts.eloCompare.destroy();
+               state.charts.eloCompare = null;
+            }
+            if (!container.querySelector("canvas"))
+               container.innerHTML =
+                  '<canvas id="eloCompareChart"></canvas>';
+            const entries = getFilteredEloEntries();
+            if (!entries.length) {
+               container.innerHTML =
+                  '<p class="empty-state">Нет данных ELO за выбранный период.</p>';
+               return;
+            }
+            const isDark = document.body.classList.contains("dark-mode");
+            const textColor = isDark ? "#f8fafc" : "#0f172a";
+            const gridColor = isDark ? "#1e293b" : "#f1f5f9";
+            state.charts.eloCompare = new Chart(
+               document.getElementById("eloCompareChart"),
+               {
+                  type: "line",
+                  data: {
+                     labels: entries.map((_, i) => `#${i + 1}`),
+                     datasets: [
+                        {
+                           label: "Личный ELO (накоп.)",
+                           data: entries.map((e) => e.cumulative),
+                           borderColor: "#10b981",
+                           backgroundColor: "rgba(16,185,129,.12)",
+                           fill: true,
+                           tension: 0.3,
+                           borderWidth: 2,
+                           pointRadius: 2,
+                           pointHoverRadius: 6,
+                        },
+                        {
+                           label: "ELO турнира (elo_average)",
+                           data: entries.map((e) => e.eloAverage),
+                           borderColor: "#6366f1",
+                           backgroundColor: "rgba(99,102,241,.12)",
+                           borderDash: [5, 4],
+                           spanGaps: true,
+                           tension: 0.2,
+                           borderWidth: 2,
+                           pointRadius: 2,
+                           pointHoverRadius: 6,
+                        },
+                     ],
+                  },
+                  options: {
+                     responsive: true,
+                     maintainAspectRatio: false,
+                     interaction: { mode: "index", intersect: false },
+                     scales: {
+                        y: {
+                           ticks: {
+                              color: textColor,
+                              font: { family: "Inter" },
+                           },
+                           grid: { color: gridColor },
+                        },
+                        x: {
+                           ticks: {
+                              color: textColor,
+                              maxTicksLimit: 12,
+                              font: { family: "Inter", size: 10 },
+                           },
+                           grid: { display: false },
+                        },
+                     },
+                     plugins: {
+                        legend: {
+                           labels: {
+                              color: textColor,
+                              font: { family: "Inter", weight: 600 },
+                           },
+                        },
+                        tooltip: {
+                           callbacks: {
+                              title: (items) =>
+                                 entries[items[0].dataIndex]?.fullName ||
+                                 "Турнир",
+                              label: (item) => {
+                                 const e = entries[item.dataIndex];
+                                 if (!e) return "";
+                                 if (item.datasetIndex === 1)
+                                    return `ELO турнира (elo_average): ${e.eloAverage !== null ? e.eloAverage.toFixed(1) : "—"}`;
+                                 return [
+                                    `Личный ELO (накоп.): ${e.cumulative.toFixed(1)}`,
+                                    `ELO турнира (elo_average): ${e.eloAverage !== null ? e.eloAverage.toFixed(1) : "—"}`,
+                                    `Δ ELO за турнир: ${fmtSignedDelta(e.delta)}`,
+                                 ];
+                              },
+                           },
+                        },
+                     },
+                  },
+               },
+            );
+         }
+         function fmtSignedDelta(d, digits = 1) {
+            if (d === null || d === undefined || !Number.isFinite(d))
+               return "—";
+            return (d > 0 ? "+" : "") + d.toFixed(digits);
+         }
+         function renderEloGamesChart() {
+            if (!state.rawData.length) return;
+            const container = document.getElementById("eloGamesChartContainer");
+            if (!container) return;
+            if (state.charts.eloGames) {
+               state.charts.eloGames.destroy();
+               state.charts.eloGames = null;
+            }
+            if (!container.querySelector("canvas"))
+               container.innerHTML = '<canvas id="eloGamesChart"></canvas>';
+            const roleFilter =
+               document.getElementById("eloGamesRoleFilter")?.value || "all";
+            let games = getFilteredEloGamesTimeline();
+            if (roleFilter !== "all")
+               games = games.filter((g) => g.roleKey === roleFilter);
+            if (!games.length) {
+               container.innerHTML =
+                  '<p class="empty-state">Нет игр для выбранного фильтра.</p>';
+               return;
+            }
+            const isDark = document.body.classList.contains("dark-mode");
+            const textColor = isDark ? "#f8fafc" : "#0f172a";
+            const gridColor = isDark ? "#1e293b" : "#f1f5f9";
+            const profileElo = getPlayerProfileElo();
+            const datasets = [
+               {
+                  label: "Оценка ELO по играм",
+                  data: games.map((g) => g.cumulative),
+                  borderColor: "#10b981",
+                  backgroundColor: "rgba(16,185,129,.1)",
+                  fill: true,
+                  tension: 0.2,
+                  borderWidth: 2,
+                  pointRadius: games.length > 300 ? 0 : 2,
+                  pointHoverRadius: 6,
+               },
+            ];
+            if (profileElo !== null) {
+               datasets.push({
+                  label: "ELO профиля",
+                  data: games.map(() => profileElo),
+                  borderColor: "#6366f1",
+                  borderDash: [6, 4],
+                  borderWidth: 1.5,
+                  pointRadius: 0,
+                  pointHoverRadius: 0,
+                  fill: false,
+                  tension: 0,
+               });
+            }
+            state.charts.eloGames = new Chart(
+               document.getElementById("eloGamesChart"),
+               {
+                  type: "line",
+                  data: {
+                     labels: games.map((g) => `#${g.gameIndex}`),
+                     datasets,
+                  },
+                  options: {
+                     responsive: true,
+                     maintainAspectRatio: false,
+                     animation: false,
+                     interaction: { mode: "index", intersect: false },
+                     scales: {
+                        y: {
+                           ticks: {
+                              color: textColor,
+                              font: { family: "Inter" },
+                           },
+                           grid: { color: gridColor },
+                        },
+                        x: {
+                           ticks: {
+                              color: textColor,
+                              maxTicksLimit: 12,
+                              autoSkip: true,
+                              font: { family: "Inter", size: 10 },
+                           },
+                           grid: { display: false },
+                        },
+                     },
+                     plugins: {
+                        legend: {
+                           labels: {
+                              color: textColor,
+                              font: { family: "Inter", weight: 600 },
+                           },
+                        },
+                        tooltip: {
+                           callbacks: {
+                              title: (items) => {
+                                 const g = games[items[0].dataIndex];
+                                 return g
+                                    ? `Игра #${g.gameIndex} · ${g.tournamentShort}`
+                                    : "";
+                              },
+                              label: (item) => {
+                                 const g = games[item.dataIndex];
+                                 if (!g) return "";
+                                 if (item.datasetIndex === 1)
+                                    return `ELO профиля: ${profileElo.toFixed(1)}`;
+                                 const lines = [
+                                    `ELO (оценка): ${g.cumulative.toFixed(1)}`,
+                                    `Роль: ${ELO_ROLE_LABELS[g.roleKey] || g.role} · ${g.isWin ? "победа" : "поражение"}`,
+                                    `Турнир: ${g.tournamentName}`,
+                                    `Δ за игру (оценка): ${fmtSignedDelta(g.delta, 2)}`,
+                                 ];
+                                 if (g.tableElo !== null)
+                                    lines.push(
+                                       `ELO стола: ${g.tableElo.toFixed(0)}`,
+                                    );
+                                 return lines;
+                              },
+                           },
+                        },
+                     },
+                  },
+               },
+            );
+         }
+         function computeEloRoleStats(games) {
+            const stats = {};
+            ELO_ROLE_ORDER.forEach((k) => {
+               stats[k] = {
+                  games: 0,
+                  wins: 0,
+                  delta: 0,
+                  tableEloSum: 0,
+                  tableEloCount: 0,
+               };
+            });
+            games.forEach((g) => {
+               const k = stats[g.roleKey] ? g.roleKey : "other";
+               const r = stats[k];
+               r.games++;
+               if (g.isWin) r.wins++;
+               r.delta += g.delta;
+               if (g.tableElo !== null) {
+                  r.tableEloSum += g.tableElo;
+                  r.tableEloCount++;
+               }
+            });
+            return stats;
+         }
+         function renderEloTableStrength() {
+            const grid = document.getElementById("eloTableStrengthGrid");
+            if (!grid) return;
+            const slider = document.getElementById("eloStrengthSlider");
+            const thresholdLabel = document.getElementById(
+               "eloStrengthThresholdLabel",
+            );
+            const rangeLabel = document.getElementById(
+               "eloStrengthRangeLabel",
+            );
+            const roleBody = document.getElementById(
+               "eloTableStrengthRoleBody",
+            );
+            const ROLE_KEYS = ["peaceful", "sheriff", "mafia", "don", "other"];
+            const ROLE_ICONS = {
+               peaceful: "🟥",
+               sheriff: "🕵️",
+               mafia: "⬛",
+               don: "👑",
+               other: "🎭",
+            };
+            const roleLabelOf = (k) =>
+               (typeof ELO_ROLE_LABELS !== "undefined" &&
+                  ELO_ROLE_LABELS[k]) ||
+               k;
+            const fmtWr = (wins, games) =>
+               games > 0 ? ((wins / games) * 100).toFixed(1) + "%" : "—";
+            const fmtAvgPts = (points, games) =>
+               games > 0
+                  ? (points / games > 0 ? "+" : "") +
+                    (points / games).toFixed(2)
+                  : "—";
+            const wrColorOf = (wins, games) => {
+               if (!games) return "var(--text-muted)";
+               const wr = (wins / games) * 100;
+               return wr >= 60
+                  ? "var(--success)"
+                  : wr <= 40
+                    ? "var(--danger)"
+                    : "var(--warning)";
+            };
+            const makeRoleBucket = () => ({
+               games: 0,
+               wins: 0,
+               points: 0,
+               eloSum: 0,
+            });
+            const buckets = [
+               {
+                  key: "low",
+                  label: "< 2000 ELO",
+                  min: -Infinity,
+                  max: 2000,
+                  games: 0,
+                  wins: 0,
+                  points: 0,
+                  eloSum: 0,
+                  byRole: {},
+               },
+               {
+                  key: "mid",
+                  label: "2000–2499 ELO",
+                  min: 2000,
+                  max: 2500,
+                  games: 0,
+                  wins: 0,
+                  points: 0,
+                  eloSum: 0,
+                  byRole: {},
+               },
+               {
+                  key: "high",
+                  label: "2500+ ELO",
+                  min: 2500,
+                  max: Infinity,
+                  games: 0,
+                  wins: 0,
+                  points: 0,
+                  eloSum: 0,
+                  byRole: {},
+               },
+            ];
+            buckets.forEach((b) =>
+               ROLE_KEYS.forEach((k) => (b.byRole[k] = makeRoleBucket())),
+            );
+            const entries = [];
+            getAnalyticsFlatGames().forEach(({ game }) => {
+               const me = Array.isArray(game.composition)
+                  ? game.composition.find((p) => p.isYou)
+                  : null;
+               if (!me) return;
+               const avgElo = parseFloat(game.averageElo);
+               if (!Number.isFinite(avgElo) || avgElo <= 0) return;
+               entries.push({
+                  avgElo,
+                  isWin: !!game.isWin,
+                  points:
+                     typeof me.points === "number" ? me.points : 0,
+                  roleKey: getRoleKey(me.role) || "other",
+               });
+            });
+            if (!entries.length) {
+               if (thresholdLabel) thresholdLabel.textContent = "—";
+               if (rangeLabel) rangeLabel.textContent = "";
+               if (roleBody)
+                  roleBody.innerHTML =
+                     '<tr><td colspan="7" class="empty-state">Нет игр с данными averageElo за выбранный период.</td></tr>';
+               grid.innerHTML =
+                  '<p class="empty-state">Нет игр с данными averageElo за выбранный период.</p>';
+               return;
+            }
+            const dataMin = Math.min(...entries.map((e) => e.avgElo));
+            const dataMax = Math.max(...entries.map((e) => e.avgElo));
+            const sliderMin = Math.floor(dataMin / 10) * 10;
+            const sliderMax = Math.ceil(dataMax / 10) * 10;
+            let threshold = sliderMin;
+            if (slider) {
+               if (slider.dataset.eloConfigured !== "true") {
+                  slider.value = sliderMin;
+                  slider.dataset.eloConfigured = "true";
+               }
+               slider.min = sliderMin;
+               slider.max = sliderMax;
+               slider.step = 10;
+               const raw = parseFloat(slider.value);
+               if (Number.isFinite(raw))
+                  threshold = Math.min(
+                     sliderMax,
+                     Math.max(sliderMin, raw),
+                  );
+               if (String(threshold) !== String(slider.value))
+                  slider.value = threshold;
+            }
+            if (thresholdLabel)
+               thresholdLabel.textContent =
+                  "≥ " +
+                  Math.round(threshold) +
+                  " ELO" +
+                  (threshold <= sliderMin ? " (все игры)" : "");
+            if (rangeLabel)
+               rangeLabel.textContent =
+                  "Диапазон данных: " +
+                  Math.round(dataMin) +
+                  "–" +
+                  Math.round(dataMax);
+            const counted = entries.filter((e) => e.avgElo >= threshold);
+            counted.forEach((e) => {
+               const bucket = buckets.find(
+                  (b) => e.avgElo >= b.min && e.avgElo < b.max,
+               );
+               if (!bucket) return;
+               bucket.games++;
+               if (e.isWin) bucket.wins++;
+               bucket.points += e.points;
+               bucket.eloSum += e.avgElo;
+               const rk = ROLE_KEYS.includes(e.roleKey)
+                  ? e.roleKey
+                  : "other";
+               const rb = bucket.byRole[rk];
+               rb.games++;
+               if (e.isWin) rb.wins++;
+               rb.points += e.points;
+               rb.eloSum += e.avgElo;
+            });
+            const roleLineHtml = (b) =>
+               ROLE_KEYS.filter(
+                  (k) => k !== "other" || b.byRole[k].games > 0,
+               )
+                  .map((k) => {
+                     const r = b.byRole[k];
+                     if (!r.games)
+                        return `<div style="display:flex;justify-content:space-between;gap:.5rem;color:var(--text-muted);"><span>${ROLE_ICONS[k]} ${roleLabelOf(k)}</span><span>—</span></div>`;
+                     return `<div style="display:flex;justify-content:space-between;gap:.5rem;"><span>${ROLE_ICONS[k]} ${roleLabelOf(k)} <span style="color:var(--text-muted)">(${r.games})</span></span><span><b style="color:${wrColorOf(r.wins, r.games)}">${fmtWr(r.wins, r.games)}</b> · ${fmtAvgPts(r.points, r.games)}</span></div>`;
+                  })
+                  .join("");
+            grid.innerHTML = buckets
+               .map((b) => {
+                  if (!b.games)
+                     return `<div class="stat-card">
+                        <div class="stat-value" style="font-size:1.9rem;color:var(--text-muted);">—</div>
+                        <div class="stat-label">${b.label}</div>
+                        <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:0.6rem;">Нет игр при пороге ≥ ${Math.round(threshold)} ELO</div>
+                     </div>`;
+                  const wr = (b.wins / b.games) * 100;
+                  const avgPts = b.points / b.games;
+                  const avgElo = b.eloSum / b.games;
+                  const wrColor =
+                     wr >= 60
+                        ? "var(--success)"
+                        : wr <= 40
+                          ? "var(--danger)"
+                          : "var(--warning)";
+                  return `<div class="stat-card">
+                     <div class="stat-value" style="color:${wrColor};font-size:1.9rem;">${wr.toFixed(1)}%</div>
+                     <div class="stat-label">${b.label}</div>
+                     <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:0.6rem;line-height:1.5;">Игр: <b>${b.games}</b> · Побед: <b>${b.wins}</b><br>Ср. балл: <b>${avgPts > 0 ? "+" : ""}${avgPts.toFixed(2)}</b><br>Ср. ELO стола: <b>${avgElo.toFixed(0)}</b></div>
+                     <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.6rem;padding-top:0.5rem;border-top:1px solid var(--border-subtle);display:grid;gap:0.25rem;">${roleLineHtml(b)}</div>
+                  </div>`;
+               })
+               .join("");
+            if (roleBody) {
+               const rows = [];
+               buckets.forEach((b) => {
+                  ROLE_KEYS.forEach((k) => {
+                     const r = b.byRole[k];
+                     if (!r.games) return;
+                     rows.push(`<tr>
+                        <td style="text-align:left;font-weight:600;">${b.label}</td>
+                        <td style="text-align:left;">${ROLE_ICONS[k]} ${roleLabelOf(k)}</td>
+                        <td>${r.games}</td>
+                        <td>${r.wins}</td>
+                        <td style="color:${wrColorOf(r.wins, r.games)};font-weight:700;">${fmtWr(r.wins, r.games)}</td>
+                        <td>${fmtAvgPts(r.points, r.games)}</td>
+                        <td>${(r.eloSum / r.games).toFixed(0)}</td>
+                     </tr>`);
+                  });
+               });
+               roleBody.innerHTML = rows.length
+                  ? rows.join("")
+                  : '<tr><td colspan="7" class="empty-state">Нет игр при выбранном пороге ELO.</td></tr>';
+            }
+            return counted.length;
+         }
+         function renderEloRoleChart() {
+            const games = getFilteredEloGamesTimeline();
+            const stats = computeEloRoleStats(games);
+            const tbody = document.getElementById("eloRoleTableBody");
+            if (tbody) {
+               const rows = ELO_ROLE_ORDER.filter(
+                  (k) => stats[k].games > 0,
+               ).map((k) => {
+                  const r = stats[k];
+                  const wr = r.games > 0 ? (r.wins / r.games) * 100 : 0;
+                  const avgDelta = r.games > 0 ? r.delta / r.games : 0;
+                  const avgTable =
+                     r.tableEloCount > 0
+                        ? (r.tableEloSum / r.tableEloCount).toFixed(0)
+                        : "—";
+                  const deltaCls =
+                     r.delta > 0.0001
+                        ? "text-success"
+                        : r.delta < -0.0001
+                          ? "text-danger"
+                          : "text-neutral";
+                  return `<tr>
+                     <td style="text-align:left;font-weight:600;">${ELO_ROLE_LABELS[k]}</td>
+                     <td>${r.games}</td>
+                     <td>${r.wins}</td>
+                     <td>${wr.toFixed(1)}%</td>
+                     <td class="${deltaCls}" style="font-weight:700;">${fmtSignedDelta(r.delta)}</td>
+                     <td>${fmtSignedDelta(avgDelta, 2)}</td>
+                     <td>${avgTable}</td>
+                  </tr>`;
+               });
+               tbody.innerHTML = rows.length
+                  ? rows.join("")
+                  : '<tr><td colspan="7" class="empty-state">Нет данных ELO по ролям.</td></tr>';
+            }
+            const container = document.getElementById("eloRoleChartContainer");
+            if (!container) return;
+            if (state.charts.eloRole) {
+               state.charts.eloRole.destroy();
+               state.charts.eloRole = null;
+            }
+            if (!container.querySelector("canvas"))
+               container.innerHTML = '<canvas id="eloRoleChart"></canvas>';
+            const active = ELO_ROLE_ORDER.filter(
+               (k) => stats[k].games > 0,
+            );
+            if (!active.length) {
+               container.innerHTML =
+                  '<p class="empty-state">Нет данных ELO по ролям.</p>';
+               return;
+            }
+            const isDark = document.body.classList.contains("dark-mode");
+            const textColor = isDark ? "#f8fafc" : "#0f172a";
+            const gridColor = isDark ? "#1e293b" : "#f1f5f9";
+            const values = active.map(
+               (k) => Math.round(stats[k].delta * 10) / 10,
+            );
+            state.charts.eloRole = new Chart(
+               document.getElementById("eloRoleChart"),
+               {
+                  type: "bar",
+                  data: {
+                     labels: active.map((k) => ELO_ROLE_LABELS[k]),
+                     datasets: [
+                        {
+                           label: "Вклад ELO (оценка)",
+                           data: values,
+                           backgroundColor: active.map(
+                              (k) => ELO_ROLE_COLORS[k] + "cc",
+                           ),
+                           borderColor: active.map(
+                              (k) => ELO_ROLE_COLORS[k],
+                           ),
+                           borderWidth: 1.5,
+                           borderRadius: 6,
+                        },
+                     ],
+                  },
+                  options: {
+                     responsive: true,
+                     maintainAspectRatio: false,
+                     plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                           callbacks: {
+                              label: (item) => {
+                                 const k = active[item.dataIndex];
+                                 const r = stats[k];
+                                 const wr =
+                                    r.games > 0
+                                       ? ((r.wins / r.games) * 100).toFixed(1)
+                                       : "0.0";
+                                 const avgDelta =
+                                    r.games > 0 ? r.delta / r.games : 0;
+                                 const avgTable =
+                                    r.tableEloCount > 0
+                                       ? (r.tableEloSum / r.tableEloCount).toFixed(0)
+                                       : "—";
+                                 return [
+                                    `Вклад ELO: ${fmtSignedDelta(r.delta)}`,
+                                    `ELO / игра: ${fmtSignedDelta(avgDelta, 2)}`,
+                                    `Игр: ${r.games} · Побед: ${r.wins} (${wr}%)`,
+                                    `Ср. ELO стола: ${avgTable}`,
+                                 ];
+                              },
+                           },
+                        },
+                     },
+                     scales: {
+                        y: {
+                           ticks: {
+                              color: textColor,
+                              font: { family: "Inter" },
+                           },
+                           grid: { color: gridColor },
+                        },
+                        x: {
+                           ticks: {
+                              color: textColor,
+                              font: { family: "Inter", weight: 600 },
+                           },
+                           grid: { display: false },
+                        },
+                     },
+                  },
+               },
+            );
+         }
+         function renderEloAnalytics() {
+            renderEloCompareCards();
+            renderEloCompareChart();
+            renderEloGamesChart();
+            renderEloTableStrength();
+            renderEloRoleChart();
+         }
+
          // ===== GG CHART =====
          function getTournamentYear(t) {
             const dateStr = t.dateStart || t.dateEnd;
@@ -6390,7 +8017,7 @@ s.games.push({
                : null;
          }
          function collectGgData() {
-            const list = [...state.rawData].reverse();
+            const list = [...getAnalyticsTournaments()].reverse();
             return list
                .map((t) => ({
                   tournament: t,
@@ -6713,7 +8340,7 @@ s.games.push({
          // STREAKS (loss / win) — WINRATE BY STREAK LENGTH
          // =====================================================================
          function computeStreakStats(kind) {
-            const games = [...state.flatGames].reverse();
+            const games = [...getAnalyticsFlatGames()].reverse();
             const buckets = {};
             let streak = 0;
             games.forEach(({ game }) => {
@@ -6733,10 +8360,17 @@ s.games.push({
 
          function getMaxDisplayableStreak(buckets, minCount = 10) {
             let max = 0;
-            for (let k = 0; k < 500; k++) {
-               if (buckets[k] && buckets[k].games >= minCount) max = k;
-               else break;
-            }
+            Object.keys(buckets).forEach((key) => {
+               const k = Number(key);
+               if (
+                  Number.isFinite(k) &&
+                  k >= 0 &&
+                  buckets[key] &&
+                  buckets[key].games >= minCount &&
+                  k > max
+               )
+                  max = k;
+            });
             return max;
          }
 
@@ -6919,20 +8553,19 @@ s.games.push({
          // =====================================================================
          function computeSessionFatigue() {
             const positions = {};
-            state.rawData.forEach((t) => {
-               const games = Array.isArray(t.games) ? t.games : [];
-               games.forEach((g, idx) => {
-                  const me = Array.isArray(g.composition)
-                     ? g.composition.find((p) => p.isYou)
-                     : null;
-                  if (!me) return;
-                  const pos = idx + 1;
-                  if (!positions[pos])
-                     positions[pos] = { games: 0, wins: 0, points: 0 };
-                  positions[pos].games++;
-                  if (g.isWin) positions[pos].wins++;
-                  positions[pos].points += me.points || 0;
-               });
+            const tournamentPositions = new Map();
+            getAnalyticsFlatGames().forEach(({ game, tournament }) => {
+               const pos = (tournamentPositions.get(tournament) || 0) + 1;
+               tournamentPositions.set(tournament, pos);
+               const me = Array.isArray(game.composition)
+                  ? game.composition.find((p) => p.isYou)
+                  : null;
+               if (!me) return;
+               if (!positions[pos])
+                  positions[pos] = { games: 0, wins: 0, points: 0 };
+               positions[pos].games++;
+               if (game.isWin) positions[pos].wins++;
+               positions[pos].points += me.points || 0;
             });
             return positions;
          }
@@ -7062,7 +8695,7 @@ s.games.push({
             let totalGames = 0,
                totalLosses = 0;
 
-            state.flatGames.forEach(({ game }) => {
+            getAnalyticsFlatGames().forEach(({ game }) => {
                const me = Array.isArray(game.composition)
                   ? game.composition.find((p) => p.isYou)
                   : null;
@@ -7137,7 +8770,7 @@ s.games.push({
             const final = { games: 0, wins: 0, points: 0 };
             const tournamentsUsed = [];
 
-            state.rawData.forEach((t) => {
+            getAnalyticsTournaments().forEach((t) => {
                if (!t.hasFinalStage) return;
                const games = Array.isArray(t.games) ? t.games : [];
                if (!games.length) return;
@@ -7300,7 +8933,7 @@ s.games.push({
                   : ` (${{ peaceful: "Мирный", sheriff: "Шериф", mafia: "Мафия", don: "Дон" }[roleFilter] || roleFilter})`;
 
             if (mode === "tournament") {
-               const tournaments = state.rawData
+               const tournaments = getAnalyticsTournaments()
                   .map((t) => {
                      const my = (t.games || []).filter(
                         (g) =>
@@ -7401,9 +9034,14 @@ s.games.push({
                return;
             }
 
-            const games = [...state.flatGames]
+            const games = [...getAnalyticsFlatGames()]
                .filter((g) => gameMatchesRoleFilter(g.game, roleFilter))
                .reverse();
+            if (!games.length) {
+               container.innerHTML =
+                  '<p class="empty-state">Нет игр за выбранный период.</p>';
+               return;
+            }
             const points = [];
             let datasetLabel;
             const isCumulative = windowSize === 0;
@@ -7552,30 +9190,40 @@ s.games.push({
          }
 
          function renderHeatmap() {
-            if (!state.partnerStats.length) return;
+            const container = document.getElementById("heatmapContainer");
+            const loadMoreBtn = document.getElementById("loadMoreHeatmap");
+            if (!state.displayedPartnerStats.length) {
+               state.sortedHeatmapData = [];
+               if (container)
+                  container.innerHTML =
+                     '<p class="empty-state">Нет данных за выбранный период.</p>';
+               if (loadMoreBtn) loadMoreBtn.style.display = "none";
+               return;
+            }
             const mode = document.getElementById("heatmapMode").value;
             const sortType = document.getElementById("heatmapSort").value;
+            const heatmapMinRaw = parseInt(document.getElementById("heatmapMinGames")?.value, 10);
+            const minGames = Number.isFinite(heatmapMinRaw) && heatmapMinRaw >= 1 ? heatmapMinRaw : 1;
             state.heatmapDisplayCount = 20;
-            const filtered = state.partnerStats
+            const filtered = state.displayedPartnerStats
                .filter((p) => {
                   if (mode === "all_together")
                      return (
                         p.togetherRed +
                            p.togetherBlack +
                            p.playerRedOtherBlack +
-                           p.playerBlackOtherRed >=
-                        10
+                           p.playerBlackOtherRed >= minGames
                      );
                   if (mode === "same_color_all")
-                     return p.togetherRed + p.togetherBlack >= 10;
-                  if (mode === "together_red") return p.togetherRed >= 5;
-                  if (mode === "together_black") return p.togetherBlack >= 5;
+                     return p.togetherRed + p.togetherBlack >= minGames;
+                  if (mode === "together_red") return p.togetherRed >= minGames;
+                  if (mode === "together_black") return p.togetherBlack >= minGames;
                   if (mode === "opposite_me_red")
-                     return p.playerRedOtherBlack >= 5;
+                     return p.playerRedOtherBlack >= minGames;
                   if (mode === "opposite_me_black")
-                     return p.playerBlackOtherRed >= 5;
+                     return p.playerBlackOtherRed >= minGames;
                   if (mode === "all_opposite")
-                     return p.playerRedOtherBlack + p.playerBlackOtherRed >= 10;
+                     return p.playerRedOtherBlack + p.playerBlackOtherRed >= minGames;
                   return false;
                })
                .map((p) => {
@@ -7828,20 +9476,34 @@ s.games.push({
                "ЯЧ vs Они (WR)",
             ];
             const minGames = state.minPartnerGames || 1;
+            const searchQuery = (
+               document.getElementById("tableSearch")?.value || ""
+            )
+               .toLowerCase()
+               .trim();
+            const fmtWr = (games, wr) =>
+               games > 0 && typeof wr === "number" && wr >= 0
+                  ? (wr * 100).toFixed(1) + "%"
+                  : "—";
             const rows = state.displayedPartnerStats
                .filter((p) => p.total >= minGames)
+               .filter(
+                  (p) =>
+                     !searchQuery ||
+                     p.name.toLowerCase().includes(searchQuery),
+               )
                .map((p) => [
                   p.name,
                   p.total,
                   (p.avgPoints > 0 ? "+" : "") + p.avgPoints.toFixed(2),
                   p.togetherRed,
-                  (p.wrTogetherRed * 100).toFixed(1) + "%",
+                  fmtWr(p.togetherRed, p.wrTogetherRed),
                   p.togetherBlack,
-                  (p.wrTogetherBlack * 100).toFixed(1) + "%",
+                  fmtWr(p.togetherBlack, p.wrTogetherBlack),
                   p.playerRedOtherBlack,
-                  (p.wrPlayerRedOtherBlack * 100).toFixed(1) + "%",
+                  fmtWr(p.playerRedOtherBlack, p.wrPlayerRedOtherBlack),
                   p.playerBlackOtherRed,
-                  (p.wrPlayerBlackOtherRed * 100).toFixed(1) + "%",
+                  fmtWr(p.playerBlackOtherRed, p.wrPlayerBlackOtherRed),
                ]);
             const csv =
                "\uFEFF" + [headers, ...rows].map((r) => r.join(";")).join("\n");
@@ -7943,7 +9605,11 @@ const item = {
                }
             });
             return Object.values(stats)
-               .filter((s) => s.sheriffGames > 0)
+               .filter(
+                  (s) =>
+                     s.sheriffGames > 0 ||
+                     CATEGORIES.some((c) => s.categories[c].games > 0),
+               )
                .map((s) => {
                   const cats = {};
                   CATEGORIES.forEach((c) => {
@@ -7976,6 +9642,18 @@ const item = {
                   return { ...s, categories: cats, pairs };
                })
                .sort((a, b) => b.sheriffGames - a.sheriffGames);
+         }
+         function getSheriffRelevantGames(s) {
+            if (!s) return 0;
+            const c = s.categories || {};
+            const catGames = (key) =>
+               c[key] && typeof c[key].games === "number" ? c[key].games : 0;
+            return (
+               (s.sheriffGames || 0) +
+               catGames("sheriffPlusPeaceful") +
+               catGames("sheriffVsMafia") +
+               catGames("sheriffVsDon")
+            );
          }
          function getSheriffSortValue(s, col) {
             const p = s.pairs,
@@ -8084,7 +9762,7 @@ const item = {
                .toLowerCase();
             const minGames = state.minSheriffGames || 1;
             const filtered = state.sheriffStats.filter((s) => {
-               if (s.sheriffGames < minGames) return false;
+               if (getSheriffRelevantGames(s) < minGames) return false;
                if (searchInput && !s.name.toLowerCase().includes(searchInput))
                   return false;
                return true;
@@ -8115,9 +9793,13 @@ const item = {
                   const p = s.pairs,
                      c = s.categories;
                   const escapedName = s.name.replace(/'/g, "\\'");
+                  const sheriffGamesCell =
+                     s.sheriffGames > 0
+                        ? `<span class="cell-clickable" onclick="openSheriffCategoryModal('${escapedName}', 'sheriffGames', 'Все игры шерифом')">${s.sheriffGames}</span>`
+                        : '<span class="text-neutral">0</span>';
                   return `<tr>
         <td style="font-weight:600;text-align:left;"><span class="player-name-clickable" onclick="openModal('${escapedName}')">${s.name}</span></td>
-        <td style="font-weight:700;"><span class="cell-clickable" onclick="openSheriffCategoryModal('${escapedName}', 'sheriffGames', 'Все игры шерифом')">${s.sheriffGames}</span></td>
+        <td style="font-weight:700;">${sheriffGamesCell}</td>
         ${renderCellPair(s.name, "peacefulPlusSheriff", c.peacefulPlusSheriff, "Я мирный + шериф", false)}${renderCellPair(s.name, "sheriffPlusPeaceful", c.sheriffPlusPeaceful, "Я шериф + мирный", false)}${renderCellPair(s.name, "pair_group1", p.group1, "Мирный + Шериф (Итого)", true)}
         ${renderCellPair(s.name, "sheriffVsMafia", c.sheriffVsMafia, "Я шериф vs мафия", false)}${renderCellPair(s.name, "sheriffVsDon", c.sheriffVsDon, "Я шериф vs дон", false)}${renderCellPair(s.name, "pair_group2", p.group2, "Я шериф vs Чёрные (Итого)", true)}
         ${renderCellPair(s.name, "donVsSheriff", c.donVsSheriff, "Я дон vs шериф", false)}${renderCellPair(s.name, "mafiaVsSheriff", c.mafiaVsSheriff, "Я мафия vs шериф", false)}${renderCellPair(s.name, "pair_group3", p.group3, "Я чёрный vs Шериф (Итого)", true)}
@@ -8594,7 +10276,7 @@ const item = {
                               : getRoleClass(p.role);
                            const youClass = isYou ? "is-you" : "";
                            const playType = p.playType || "n";
-                           const isFk = playType === "lg" || p.isFirstKill;
+                           const isFk = isFirstKillPlayer(p);
                            const lhStatus = isFk
                               ? getPlayerLhStatus(p, g)
                               : null;
@@ -8739,7 +10421,7 @@ return `<div class="modal-game-card ${watched ? "watched" : ""}" data-game-key="
             }
             const tabsNav = document.getElementById("tabsNav");
             if (!tabsNav || tabsNav.classList.contains("hidden")) return;
-            const tabs = ["viz", "analytics", "sheriffs", "judges"];
+            const tabs = ["viz", "analytics", "elo-games", "sheriffs", "judges"];
             const idx = parseInt(e.key, 10) - 1;
             if (
                idx >= 0 &&
@@ -8795,15 +10477,13 @@ return `<div class="modal-game-card ${watched ? "watched" : ""}" data-game-key="
             if (!state.analyticsDateFrom && !state.analyticsDateTo)
                state.displayedPartnerStats = [...state.partnerStats];
             else {
-               const filtered = filterFlatGamesByDate(
-                  state.flatGames,
-                  state.analyticsDateFrom,
-                  state.analyticsDateTo,
+               state.displayedPartnerStats = computePartnerStats(
+                  getAnalyticsFlatGames(),
                );
-               state.displayedPartnerStats = computePartnerStats(filtered);
             }
             state.tableDisplayCount = 50;
-            renderTable();
+            renderAnalytics();
+            renderAnalyticsCharts();
          }
          function clearAnalyticsDateFilter() {
             const from = document.getElementById("tableDateFrom"),
@@ -8814,7 +10494,8 @@ return `<div class="modal-game-card ${watched ? "watched" : ""}" data-game-key="
             state.analyticsDateTo = "";
             state.displayedPartnerStats = [...state.partnerStats];
             state.tableDisplayCount = 50;
-            renderTable();
+            renderAnalytics();
+            renderAnalyticsCharts();
          }
          function onPartnerMinGamesChange() {
             const v = parseInt(

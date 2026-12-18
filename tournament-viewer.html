@@ -231,6 +231,22 @@ body.dark-mode .error-msg code { background: rgba(255,255,255,.12); }
 .standings-table .player-select.is-selected { color: var(--accent); background: var(--accent-soft); border-bottom-color: transparent; border-radius: 4px; padding: 0 .35rem; }
 .standings-table .cell-empty { color: var(--text-muted); }
 
+.tournament-stats { margin: .85rem 0 1rem; background: var(--card-bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; }
+.tournament-stats-toggle { width: 100%; padding: .7rem 1rem; border: 0; background: transparent; color: var(--text-primary); font: inherit; font-size: .9rem; font-weight: 700; text-align: left; cursor: pointer; }
+.tournament-stats-toggle:hover { color: var(--accent); background: var(--card-bg); }
+.tournament-stats-content { padding: .85rem 1rem 1rem; border-top: 1px solid var(--border-color); }
+.tournament-stats-summary { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1rem; }
+.tournament-stats-chip { padding: .35rem .7rem; border: 1px solid var(--border-color); border-radius: 9999px; background: var(--card-bg); color: var(--text-secondary); font-size: .78rem; }
+.tournament-stats-chip b { color: var(--text-primary); }
+.tournament-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: .85rem; }
+.tournament-stats-bottom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: .85rem; margin-top: .85rem; }
+.tournament-stats-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.tournament-stats-table th, .tournament-stats-table td { padding: .4rem .55rem; border-bottom: 1px solid var(--border-color); text-align: center; white-space: nowrap; }
+.tournament-stats-table th { background: var(--card-bg-subtle); color: var(--text-secondary); font-size: .68rem; text-transform: uppercase; }
+.tournament-stats-table td:first-child, .tournament-stats-table th:first-child { text-align: left; }
+.tournament-stats-table td:first-child { font-weight: 600; }
+.tournament-stats-empty { color: var(--text-muted); font-size: .82rem; padding: .5rem 0; }
+
 .table-filter { margin: .75rem 0 1rem; background: var(--card-bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; }
 .table-filter-toggle { width: 100%; text-align: left; padding: .55rem .85rem; background: transparent; border: none; cursor: pointer; font-family: inherit; font-weight: 600; font-size: .82rem; color: var(--text-secondary); display: flex; align-items: center; gap: .5rem; transition: background .15s, color .15s; }
 .table-filter-toggle:hover { background: var(--card-bg); color: var(--accent); }
@@ -1589,6 +1605,95 @@ function buildTableFilterHtml(t) {
   `;
 }
 
+function renderTournamentStats(btn) {
+  const wrapper = btn.closest('.tournament-stats');
+  const content = wrapper && wrapper.querySelector('.tournament-stats-content');
+  if (!wrapper || !content) return;
+  if (content.dataset.rendered === 'true') {
+    content.classList.toggle('hidden');
+    btn.textContent = content.classList.contains('hidden') ? '📊 Показать статистику турнира' : '📊 Скрыть статистику турнира';
+    return;
+  }
+
+  const tournament = state.db.find(t => getTournamentKey(t) === wrapper.dataset.tid);
+  if (!tournament) return;
+
+  const roleStats = new Map();
+  const mvpStats = new Map();
+  const contributionStats = new Map();
+  const participants = new Set();
+  const wins = { city: 0, mafia: 0 };
+  const sheriffless = { total: 0, city: 0, mafia: 0 };
+  const roles = ['peaceful', 'sheriff', 'mafia', 'don'];
+
+  (tournament.games || []).forEach(game => (game.tables || []).forEach(table => {
+    if (table.played === false || !Array.isArray(table.players) || !['city', 'mafia'].includes(table.winner)) return;
+    wins[table.winner]++;
+    const noSheriff = table.players.some(p => getRoleKey(p.role) === 'sheriff' && p.isFirstKill === true);
+    if (noSheriff) {
+      sheriffless.total++;
+      sheriffless[table.winner]++;
+    }
+    table.players.forEach(player => {
+      const login = String(player.login || '').trim();
+      if (!login) return;
+      participants.add(login.toLowerCase());
+      const role = getRoleKey(player.role);
+      if (!roles.includes(role)) return;
+      const points = Number(player.points) || 0;
+      const won = table.winner === 'city' ? isCityPlayer(player.role) : !isCityPlayer(player.role);
+      const score = won ? points - 1 : Math.max(0, points);
+      const bonus = won ? points - 1 : Math.max(0, points);
+      const key = `${role}|${login.toLowerCase()}`;
+      const current = roleStats.get(key) || { role, login, score: 0, games: 0, wins: 0 };
+      current.score += score;
+      current.games++;
+      if (won) current.wins++;
+      roleStats.set(key, current);
+      const mvpKey = login.toLowerCase();
+      const mvp = mvpStats.get(mvpKey) || { login, bonus: 0, wins: 0, games: 0 };
+      mvp.bonus += bonus;
+      mvp.games++;
+      if (won) mvp.wins++;
+      mvpStats.set(mvpKey, mvp);
+      const contribution = contributionStats.get(mvpKey) || { login, score: 0 };
+      contribution.score += Math.min(0, score);
+      contributionStats.set(mvpKey, contribution);
+    });
+  }));
+
+  const topCount = Math.ceil(participants.size * 0.1);
+  const roleTables = roles.map(role => {
+    const rows = [...roleStats.values()].filter(row => row.role === role)
+      .sort((a, b) => b.score - a.score || b.games - a.games || a.login.localeCompare(b.login, 'ru'))
+      .slice(0, topCount);
+    const label = ROLE_META[role].label;
+    return `<section class="standings-block"><div class="standings-block-title">${escapeHtml(label)} <span>(топ ${topCount || 0} из ${participants.size} игроков)</span></div>${rows.length ? `<div class="standings-table-wrap"><table class="tournament-stats-table"><thead><tr><th>Игрок</th><th>Баллы</th><th>Победы</th><th>Игр за роль</th></tr></thead><tbody>${rows.map(row => `<tr><td>${escapeHtml(row.login)}</td><td><b>${Math.round(row.score * 100) / 100}</b></td><td>${row.wins}</td><td>${row.games}</td></tr>`).join('')}</tbody></table></div>` : '<div class="tournament-stats-empty">Нет данных по роли</div>'}</section>`;
+  });
+
+  const mvpRows = [...mvpStats.values()]
+    .sort((a, b) => b.bonus - a.bonus || a.login.localeCompare(b.login, 'ru'))
+    .slice(0, topCount);
+  const mvpTable = mvpRows.length ? `<div class="standings-table-wrap"><table class="tournament-stats-table"><thead><tr><th>Игрок</th><th>Вклад</th><th>Победы</th><th>Игр</th></tr></thead><tbody>${mvpRows.map(row => `<tr><td>${escapeHtml(row.login)}</td><td><b>${Math.round(row.bonus * 100) / 100}</b></td><td>${row.wins}</td><td>${row.games}</td></tr>`).join('')}</tbody></table></div>` : '<div class="tournament-stats-empty">Нет данных по MVP</div>';
+  const negativeRows = [...contributionStats.values()]
+    .filter(row => row.score < 0)
+    .sort((a, b) => a.score - b.score || a.login.localeCompare(b.login, 'ru'))
+    .slice(0, topCount);
+  const negativeTable = negativeRows.length ? `<div class="standings-table-wrap"><table class="tournament-stats-table"><thead><tr><th>Игрок</th><th>Сумма минусов</th></tr></thead><tbody>${negativeRows.map(row => `<tr><td>${escapeHtml(row.login)}</td><td><b>${Math.round(row.score * 100) / 100}</b></td></tr>`).join('')}</tbody></table></div>` : '<div class="tournament-stats-empty">Игроков с отрицательным вкладом нет</div>';
+
+  content.innerHTML = `<div class="tournament-stats-summary">
+    <span class="tournament-stats-chip">Сыграно столов: <b>${wins.city + wins.mafia}</b></span>
+    <span class="tournament-stats-chip">Победы мирных: <b>${wins.city}</b></span>
+    <span class="tournament-stats-chip">Победы мафии: <b>${wins.mafia}</b></span>
+    <span class="tournament-stats-chip">Без шерифа после 1-й ночи: <b>${sheriffless.total}</b> (мирные ${sheriffless.city}, мафия ${sheriffless.mafia})</span>
+  </div>
+  <div class="tournament-stats-grid">${roleTables.slice(0, 3).join('')}</div>
+  <div class="tournament-stats-bottom-grid">${roleTables[3]}<section class="standings-block"><div class="standings-block-title">👑 MVP турнира <span>(баллы с учётом минусов)</span></div>${mvpTable}</section><section class="standings-block"><div class="standings-block-title">📉 Игроки с отрицательным вкладом <span>(топ ${topCount} из ${participants.size})</span></div>${negativeTable}</section></div>`;
+  content.dataset.rendered = 'true';
+  content.classList.remove('hidden');
+  btn.textContent = '📊 Скрыть статистику турнира';
+}
+
 function buildTournamentElement(t, games, filters) {
   const details = document.createElement('details');
   details.className = 'tournament-block';
@@ -1622,6 +1727,10 @@ function buildTournamentElement(t, games, filters) {
   }
 
   const tableFilterHtml = buildTableFilterHtml(t);
+  const tournamentStatsHtml = `<div class="tournament-stats" data-tid="${escapeHtml(getTournamentKey(t))}">
+    <button type="button" class="tournament-stats-toggle" onclick="renderTournamentStats(this)">📊 Показать статистику турнира</button>
+    <div class="tournament-stats-content hidden"></div>
+  </div>`;
 
   const standingsBody = buildStandingsSection(t, filters);
   let standingsHtml = '';
@@ -1651,6 +1760,7 @@ function buildTournamentElement(t, games, filters) {
     </summary>
     <div class="tournament-meta">${chips.join('')}</div>
     ${tableFilterHtml}
+    ${tournamentStatsHtml}
     ${teamHtml}
     ${standingsHtml}
     <div class="tours-container"></div>
