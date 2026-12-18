@@ -2127,7 +2127,8 @@
                <button id="themeToggle" class="theme-btn">
                   🌙 Тёмная тема
                </button>
-               <div class="file-upload">
+               <button id="shareLinkBtn" class="theme-btn" onclick="copyShareLink(this)" title="Скопировать ссылку на текущий анализ (вкладка, файл, фильтры)">🔗 Ссылка на анализ</button>
+                <div class="file-upload">
                   <button class="upload-btn">📁 Загрузить JSON</button>
                   <input type="file" id="jsonInput" accept=".json" />
                </div>
@@ -4176,6 +4177,10 @@
             tableDisplayCount: 50,
             tournamentDisplayCount: 20,
             eloListDisplayCount: 50,
+            currentFile: "",
+            repoManifestFiles: [],
+            urlStateApplied: false,
+            pendingGgYear: null,
             filteredTournaments: [],
             totalFilteredGames: 0,
          };
@@ -4873,10 +4878,11 @@
                showLoading("Парсинг JSON...");
                await delay(30);
                const data = JSON.parse(text);
+               state.currentFile = "";
                await processData(data);
                hideLoading();
                document.getElementById("tabsNav").classList.remove("hidden");
-               switchTab("viz");
+               switchTab(state.currentTab || "viz");
             } catch (err) {
                hideLoading();
                showError("Ошибка: " + err.message);
@@ -4910,6 +4916,7 @@
                   sel.innerHTML = '<option value="">— манифест пуст —</option>';
                   return;
                }
+               state.repoManifestFiles = data.files;
                sel.innerHTML =
                   '<option value="">— выберите из репозитория —</option>' +
                   data.files
@@ -4922,6 +4929,7 @@
                         return `<option value="results/${escapeHtml(f.filename)}">${escapeHtml(label)}</option>`;
                      })
                      .join("");
+               maybeAutoLoadFromUrl(data.files);
             } catch (e) {
                console.warn("Manifest unavailable:", e);
                sel.innerHTML =
@@ -4944,10 +4952,11 @@
                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                showLoading("Парсинг JSON...");
                const data = await res.json();
+               state.currentFile = url;
                await processData(data);
                hideLoading();
                document.getElementById("tabsNav").classList.remove("hidden");
-               switchTab("viz");
+               switchTab(state.currentTab || "viz");
             } catch (err) {
                hideLoading();
                showError("Ошибка загрузки: " + err.message);
@@ -5066,6 +5075,7 @@
             setVal("filterWatched", "all");
             setVal("playerSearch", "");
             setVal("tournamentSearch", "");
+            applyUrlStateFromParams();
 
             renderViz();
             renderAnalytics();
@@ -5074,6 +5084,239 @@
          }
 
          // =====================================================================
+         // URL STATE SHARING (tab, repo file, player, filters, chart settings)
+         // =====================================================================
+         const URL_TAB_NAMES = ["viz", "analytics", "elo-games", "sheriffs", "judges"];
+         function getUrlParams() {
+            try {
+               return new URLSearchParams(location.search);
+            } catch {
+               return new URLSearchParams();
+            }
+         }
+         function urlControlMap() {
+            // [url param, element id, default value]
+            return [
+               ["result", "filterResult", "all"],
+               ["peaceful", "filterPeaceful", "all"],
+               ["sheriff", "filterSheriffRole", "all"],
+               ["mafia", "filterMafia", "all"],
+               ["don", "filterDon", "all"],
+               ["quality", "filterQuality", "all"],
+               ["leave", "filterLeave", "all"],
+               ["sheriffDeath", "filterSheriffDeath", "all"],
+               ["mvp", "filterMvp", "all"],
+               ["losingMvp", "filterLosingMvp", "all"],
+               ["type", "filterTournamentType", "all"],
+               ["final", "filterTournamentFinal", "all"],
+               ["watched", "filterWatched", "all"],
+               ["player", "playerSearch", ""],
+               ["tournament", "tournamentSearch", ""],
+               ["sort", "sortMode", "date"],
+               ["from", "tableDateFrom", ""],
+               ["to", "tableDateTo", ""],
+               ["partnerMin", "tableMinGames", "1"],
+               ["tableSearch", "tableSearch", ""],
+               ["heatmapMode", "heatmapMode", "all_together"],
+               ["heatmapSort", "heatmapSort", "games_desc"],
+               ["heatmapMin", "heatmapMinGames", "10"],
+               ["wrMode", "wrChartMode", "tournament"],
+               ["wrRole", "wrChartRoleFilter", "all"],
+               ["wrWindow", "wrChartWindow", "20"],
+               ["radarRole", "radarRoleSelect", "don"],
+               ["eloMode", "eloChartMode", "cumulative"],
+               ["eloRole", "eloGamesRoleFilter", "all"],
+               ["ggMode", "ggChartMode", "yearly"],
+               ["listResult", "eloListResult", "all"],
+               ["listRole", "eloListRole", "all"],
+               ["listPlayer", "eloListPlayerSearch", ""],
+               ["listTournament", "eloListTournamentSearch", ""],
+               ["listQuality", "eloListQuality", "all"],
+               ["listLeave", "eloListLeave", "all"],
+               ["listSheriffDeath", "eloListSheriffDeath", "all"],
+               ["listMvp", "eloListMvp", "all"],
+               ["listLosingMvp", "eloListLosingMvp", "all"],
+               ["listType", "eloListTournamentType", "all"],
+               ["listFinal", "eloListTournamentFinal", "all"],
+               ["listWatched", "eloListWatched", "all"],
+               ["listFrom", "eloListDateFrom", ""],
+               ["listTo", "eloListDateTo", ""],
+               ["listSort", "eloListSort", "file"],
+               ["listMin", "eloListMinSlider", "2500"],
+               ["sheriffSearch", "sheriffSearch", ""],
+               ["sheriffFrom", "sheriffDateFrom", ""],
+               ["sheriffTo", "sheriffDateTo", ""],
+               ["sheriffMin", "sheriffMinGames", "1"],
+               ["judgeSearch", "judgeSearch", ""],
+               ["judgeFrom", "judgeDateFrom", ""],
+               ["judgeTo", "judgeDateTo", ""],
+               ["judgeMin", "judgeMinGames", "1"],
+            ];
+         }
+         function syncUrlState() {
+            if (!state.flatGames?.length) return;
+            if (!/^https?:$/.test(location.protocol)) return;
+            try {
+               const params = new URLSearchParams();
+               if (state.currentTab && state.currentTab !== "viz")
+                  params.set("tab", state.currentTab);
+               if (state.currentFile && String(state.currentFile).startsWith("results/"))
+                  params.set("file", String(state.currentFile).split("/").pop());
+               urlControlMap().forEach(([param, id, def]) => {
+                  const el = document.getElementById(id);
+                  if (!el) return;
+                  const v = String(el.value ?? "");
+                  if (v !== "" && v !== String(def)) params.set(param, v);
+               });
+               const hideRolesEl = document.getElementById("hideRolesToggle");
+               if (hideRolesEl?.checked) params.set("hideRoles", "1");
+               const ggYearEl = document.getElementById("ggYearSelect");
+               if (ggYearEl?.value) params.set("ggYear", ggYearEl.value);
+               const eloSlider = document.getElementById("eloStrengthSlider");
+               if (
+                  eloSlider?.dataset.eloConfigured === "true" &&
+                  eloSlider.value !== "" &&
+                  eloSlider.value !== eloSlider.min
+               )
+                  params.set("eloMin", eloSlider.value);
+               const qs = params.toString();
+               history.replaceState(
+                  null,
+                  "",
+                  location.pathname + (qs ? "?" + qs : ""),
+               );
+            } catch {}
+         }
+         let urlSyncTimer = null;
+         function scheduleUrlSync() {
+            clearTimeout(urlSyncTimer);
+            urlSyncTimer = setTimeout(syncUrlState, 250);
+         }
+         function copyShareLink(btn) {
+            syncUrlState();
+            copyGameInfo(location.href, btn);
+         }
+         document.addEventListener("change", scheduleUrlSync);
+         document.addEventListener("input", scheduleUrlSync);
+         function setElValueIfValid(el, value) {
+            if (!el || value === null || value === undefined) return;
+            if (el.tagName === "SELECT") {
+               const ok = [...el.options].some((o) => o.value === value);
+               if (ok) el.value = value;
+            } else {
+               el.value = value;
+            }
+         }
+         function applyUrlStateFromParams() {
+            if (state.urlStateApplied) return false;
+            const params = getUrlParams();
+            if (!params.toString()) {
+               state.urlStateApplied = true;
+               return false;
+            }
+            state.urlStateApplied = true;
+            const tab = params.get("tab");
+            if (tab && URL_TAB_NAMES.includes(tab)) state.currentTab = tab;
+            urlControlMap().forEach(([param, id]) => {
+               if (!params.has(param)) return;
+               setElValueIfValid(document.getElementById(id), params.get(param));
+            });
+            if (params.has("hideRoles")) {
+               const hide = params.get("hideRoles") === "1";
+               state.hideRoles = hide;
+               const el = document.getElementById("hideRolesToggle");
+               if (el) el.checked = hide;
+            }
+            if (params.has("ggYear")) state.pendingGgYear = params.get("ggYear");
+            const eloMinParam = params.get("eloMin");
+            if (eloMinParam !== null && eloMinParam !== "") {
+               const el = document.getElementById("eloStrengthSlider");
+               if (el) {
+                  el.value = eloMinParam;
+                  el.dataset.eloConfigured = "true";
+               }
+            }
+            const listMinParam = params.get("listMin");
+            if (listMinParam !== null && listMinParam !== "") {
+               const slider = document.getElementById("eloListMinSlider");
+               const input = document.getElementById("eloListMinInput");
+               if (slider) slider.value = listMinParam;
+               if (input) input.value = listMinParam;
+            }
+            const dateFrom = document.getElementById("tableDateFrom")?.value || "";
+            const dateTo = document.getElementById("tableDateTo")?.value || "";
+            state.analyticsDateFrom = dateFrom;
+            state.analyticsDateTo = dateTo;
+            if (dateFrom || dateTo)
+               state.displayedPartnerStats = computePartnerStats(getAnalyticsFlatGames());
+            const partnerMinRaw = parseInt(
+               document.getElementById("tableMinGames")?.value,
+               10,
+            );
+            if (Number.isFinite(partnerMinRaw) && partnerMinRaw >= 1)
+               state.minPartnerGames = partnerMinRaw;
+            state.sheriffDateFrom =
+               document.getElementById("sheriffDateFrom")?.value || "";
+            state.sheriffDateTo =
+               document.getElementById("sheriffDateTo")?.value || "";
+            const sheriffMinRaw = parseInt(
+               document.getElementById("sheriffMinGames")?.value,
+               10,
+            );
+            if (Number.isFinite(sheriffMinRaw) && sheriffMinRaw >= 1)
+               state.minSheriffGames = sheriffMinRaw;
+            state.judgeDateFrom =
+               document.getElementById("judgeDateFrom")?.value || "";
+            state.judgeDateTo =
+               document.getElementById("judgeDateTo")?.value || "";
+            const judgeMinRaw = parseInt(
+               document.getElementById("judgeMinGames")?.value,
+               10,
+            );
+            if (Number.isFinite(judgeMinRaw) && judgeMinRaw >= 1)
+               state.minJudgeGames = judgeMinRaw;
+            const sortEl = document.getElementById("sortMode");
+            if (sortEl) state.sortMode = sortEl.value;
+            return true;
+         }
+         function maybeAutoLoadFromUrl(files) {
+            if (state.urlStateApplied || !Array.isArray(files) || !files.length)
+               return;
+            const params = getUrlParams();
+            const fileParam = params.get("file");
+            const playerParam = params.get("player");
+            let match = null;
+            if (fileParam) {
+               match =
+                  files.find(
+                     (f) =>
+                        f.filename === fileParam ||
+                        `results/${f.filename}` === fileParam,
+                  ) ||
+                  files.find((f) =>
+                     String(f.filename || "").endsWith("/" + fileParam),
+                  );
+            }
+            if (!match && playerParam) {
+               const needle = playerParam.trim().toLowerCase();
+               match =
+                  files.find(
+                     (f) => String(f.playerName || "").toLowerCase() === needle,
+                  ) ||
+                  files.find((f) =>
+                     String(f.playerName || "").toLowerCase().includes(needle),
+                  );
+            }
+            if (!match) return;
+            const sel = document.getElementById("repoFileSelect");
+            if (sel) sel.value = `results/${match.filename}`;
+            const btn = document.getElementById("repoLoadBtn");
+            if (btn && sel?.value) btn.disabled = false;
+            if (sel?.value) loadFromRepo();
+         }
+
+
+          // =====================================================================
          // TAB SWITCHING
          // =====================================================================
          document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -5097,6 +5340,7 @@
             if (name === "elo-games") setTimeout(() => renderEloGamesList(), 50);
             if (name === "sheriffs") setTimeout(() => renderSheriffs(), 50);
             if (name === "judges") setTimeout(() => renderJudges(), 50);
+            scheduleUrlSync();
          }
 
          // =====================================================================
@@ -8041,7 +8285,10 @@ s.games.push({
             yearSelect.innerHTML = years
                .map((y) => `<option value="${y}">${y}</option>`)
                .join("");
-            if (current && years.includes(+current))
+            if (state.pendingGgYear && years.includes(+state.pendingGgYear)) {
+               yearSelect.value = String(state.pendingGgYear);
+               state.pendingGgYear = null;
+            } else if (current && years.includes(+current))
                yearSelect.value = String(current);
             else if (years.length)
                yearSelect.value = String(years[years.length - 1]);
