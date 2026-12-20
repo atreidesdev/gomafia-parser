@@ -2804,7 +2804,7 @@
                />
                                <div class="extra-points-control">
                    <label class="filter-label" for="filterExtraPoints">⭐ Доп. балл: <span id="filterExtraPointsLabel">0.0</span></label>
-                   <input type="range" id="filterExtraPoints" min="0" max="1" step="0.1" value="0" oninput="onExtraPointsFilterInput(this)" onchange="onExtraPointsFilterInput(this)" />
+                   <input type="range" id="filterExtraPoints" min="0" max="2" step="0.1" value="0" oninput="onExtraPointsFilterInput(this)" onchange="onExtraPointsFilterInput(this)" />
                 </div><select
                   id="sortMode"
                   class="filter-select"
@@ -5711,6 +5711,7 @@
                tournamentFinal: document.getElementById("filterTournamentFinal")
                   .value,
                watched: document.getElementById("filterWatched").value,
+                extraPoints: Number(document.getElementById("filterExtraPoints").value || 0),
             };
          }
 
@@ -5776,6 +5777,7 @@
                : null;
             if (f.result === "win" && !game.isWin) return false;
             if (f.result === "loss" && game.isWin) return false;
+             if (getGameExtraPoints(game) < (f.extraPoints || 0)) return false;
             const hasRoleYes =
                f.peaceful === "yes" ||
                f.sheriff === "yes" ||
