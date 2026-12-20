@@ -1714,8 +1714,29 @@
          .viz-toolbar .search-input {
             flex: 1;
             min-width: 220px;
-            max-width: 380px;
+            max-width: 320px;
             cursor: text;
+         }
+         .extra-points-control {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.4rem;
+            padding: 0.55rem 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--card-bg-subtle);
+         }
+         .extra-points-control .filter-label {
+            white-space: nowrap;
+         }
+         .extra-points-control input[type="range"] {
+            display: block;
+            width: 140px;
+            min-width: 120px;
+            margin: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
          }
          .toggle-label {
             display: inline-flex;
@@ -1731,8 +1752,7 @@
             accent-color: var(--accent);
             cursor: pointer;
          }
-
-         .legend {
+          .legend {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 0.85rem;
@@ -2782,7 +2802,10 @@
                   placeholder="🏆 Поиск турнира по названию"
                   oninput="onTournamentSearchInput()"
                />
-               <select
+                               <div class="extra-points-control">
+                   <label class="filter-label" for="filterExtraPoints">⭐ Доп. балл: <span id="filterExtraPointsLabel">0.0</span></label>
+                   <input type="range" id="filterExtraPoints" min="0" max="1" step="0.1" value="0" oninput="onExtraPointsFilterInput(this)" onchange="onExtraPointsFilterInput(this)" />
+                </div><select
                   id="sortMode"
                   class="filter-select"
                   onchange="applyVizFilters()"
@@ -5733,7 +5756,20 @@
             return true;
          }
 
-         function gamePassesFilters(game, f, tournamentUrl) {
+         function getGameExtraPoints(game) {
+             const me = Array.isArray(game.composition) ? game.composition.find((p) => p.isYou) : null;
+             const points = Number(me?.points);
+             if (!Number.isFinite(points)) return 0;
+             return Math.max(0, points - (game.isWin ? 1 : 0));
+          }
+
+          function onExtraPointsFilterInput(slider) {
+             const label = document.getElementById("filterExtraPointsLabel");
+             if (label) label.textContent = Number(slider.value || 0).toFixed(1);
+             applyVizFilters();
+          }
+
+          function gamePassesFilters(game, f, tournamentUrl) {
             const roleLower = game.role ? game.role.toLowerCase() : "";
             const me = Array.isArray(game.composition)
                ? game.composition.find((p) => p.isYou)
