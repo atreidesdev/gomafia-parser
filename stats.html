@@ -1958,10 +1958,14 @@
             cursor: wait;
          }
 
-         .tq-item.has-tooltip {
+         .tq-item.has-tooltip,
+         .player-tag.has-tooltip,
+         .composition-player.has-tooltip {
             cursor: help;
          }
-         .tq-item.has-tooltip > .tq-tooltip-body {
+         .tq-item.has-tooltip > .tq-tooltip-body,
+         .player-tag.has-tooltip > .tq-tooltip-body,
+         .composition-player.has-tooltip > .tq-tooltip-body {
             display: none;
          }
          .custom-tooltip {
@@ -6060,7 +6064,13 @@
                let winsCount = 0,
                   gamesWithMe = 0,
                   extraSum = 0,
-                  minusSum = 0;
+                  minusSum = 0,
+                   compensationSum = 0,
+                   bestMoveSum = 0,
+                   extraBreakdownSum = 0,
+                   fineSum = 0,
+                   disciplineSum = 0,
+                   breakdownCount = 0;
                const roleAgg = {
                   peaceful: {
                      label: "Мирный",
@@ -6116,23 +6126,48 @@
                      bucket.wins++;
                   } else {
                      bucket.losses++;
-                  }
-                  if (typeof me.points === "number") {
-                     const baseline = g.isWin ? 1 : 0;
-                     const diff = me.points - baseline;
-                     bucket.points += g.isWin
-                        ? diff
-                        : Math.max(0, me.points);
-                     if (diff > 0) {
-                        extraSum += diff;
-                        bucket.extra += diff;
-                     } else if (diff < 0) {
-                        minusSum -= diff;
-                        bucket.minus -= diff;
-                     }
-                  }
-               });
-               const fmtPts = (v) => (Math.round(v * 100) / 100).toString();
+                  }                   const breakdown = me.scoreBreakdown || {};
+                   const breakdownValue = (key) => {
+                      const item = Array.isArray(breakdown.items)
+                         ? breakdown.items.find((entry) => entry && entry.key === key)
+                         : null;
+                      const value = me[`${key}Points`] ?? breakdown[key] ?? item?.value;
+                      const number = Number(value);
+                      return Number.isFinite(number) ? number : null;
+                   };
+                   const winPoints = breakdownValue("win");
+                   const bestMovePoints = breakdownValue("bestMove");
+                   const extraPoints = breakdownValue("extra");
+                   const finePoints = breakdownValue("fine");
+                   const disciplinePoints = breakdownValue("discipline");
+                   const compensationPoints = breakdownValue("compensation");
+                   const hasBreakdown = [winPoints, bestMovePoints, extraPoints, finePoints, disciplinePoints, compensationPoints]
+                      .some((value) => value !== null);
+                   if (hasBreakdown) {
+                      const gameExtra = (bestMovePoints || 0) + (extraPoints || 0);
+                      const gameMinus = Math.abs(finePoints || 0) + Math.abs(disciplinePoints || 0);
+                      extraSum += gameExtra;
+                      minusSum += gameMinus;
+                      compensationSum += compensationPoints || 0;
+                      bucket.extra += gameExtra;
+                      bucket.minus += gameMinus;
+                   }
+                   if (typeof me.points === "number") {
+                      const baseline = g.isWin ? 1 : 0;
+                      const diff = me.points - baseline;
+                      bucket.points += g.isWin ? diff : Math.max(0, me.points);
+                      if (!hasBreakdown) {
+                         if (diff > 0) {
+                            extraSum += diff;
+                            bucket.extra += diff;
+                         } else if (diff < 0) {
+                            minusSum -= diff;
+                            bucket.minus -= diff;
+                         }
+                      }
+                   }
+                });
+                const fmtPts = (v) => (Math.round(v * 100) / 100).toString();
                const extraColor =
                   extraSum > 0.001 ? "var(--success)" : "var(--text-muted)";
                const minusColor =
@@ -6193,10 +6228,15 @@
                   }
                } else
                   quickHtml += `<span class="tq-item"><span class="tq-lbl">Место</span><b>${rank}</b></span>`;
-               quickHtml += `<span class="tq-item"><span class="tq-lbl">Баллы</span><b>${totalPoints}</b></span>`;
+                const totalWinPoints = allTourGames.reduce((sum, g) => { const player = Array.isArray(g.composition) ? g.composition.find((p) => p.isYou) : null; const item = Array.isArray(player?.scoreBreakdown?.items) ? player.scoreBreakdown.items.find((entry) => entry && entry.key === "win") : null; return sum + (Number(player?.winPoints ?? player?.scoreBreakdown?.win ?? item?.value) || 0); }, 0);
+                const pointsTotal = totalWinPoints + extraSum + compensationSum - minusSum;
+                const pointsTooltipHtml = `<div class="tq-tooltip-body"><div class="custom-tooltip-row"><span class="tt-role">За победы</span><span class="tt-val tt-positive">+${fmtPts(totalWinPoints)}</span></div><div class="custom-tooltip-row"><span class="tt-role">Доп баллы + ЛХ</span><span class="tt-val tt-positive">+${fmtPts(extraSum)}</span></div><div class="custom-tooltip-row"><span class="tt-role">Компенсация</span><span class="tt-val tt-positive">+${fmtPts(compensationSum)}</span></div><div class="custom-tooltip-row"><span class="tt-role">Штраф и дисциплинарный минус</span><span class="tt-val tt-negative">-${fmtPts(minusSum)}</span></div><div class="custom-tooltip-row"><span class="tt-role">Итого</span><span class="tt-val">${fmtPts(pointsTotal)}</span></div></div>`;
+                quickHtml += `<span class="tq-item has-tooltip" data-tooltip-title="Расшифровка турнирных баллов"><span class="tq-lbl">Баллы</span><b>${totalPoints}</b>${pointsTooltipHtml}</span>`;
                quickHtml += `<span class="tq-item has-tooltip" data-tooltip-title="Победы / Все игры турнира (без учёта фильтров)"><span class="tq-lbl">Победы</span><b>${winsCount}/${gamesWithMe}</b><div class="tq-tooltip-body">${winsTooltipHtml}</div></span>`;
-               quickHtml += `<span class="tq-item has-tooltip" data-tooltip-title="Сумма доп. баллов сверх базы (1 за победу, 0 за поражение)"><span class="tq-lbl">Доп</span><b style="color:${extraColor}">${extraSum > 0.001 ? "+" + fmtPts(extraSum) : "0"}</b><div class="tq-tooltip-body">${extraTooltipHtml}</div></span>`;
-               quickHtml += `<span class="tq-item has-tooltip" data-tooltip-title="Сумма штрафных баллов ниже базы"><span class="tq-lbl">Минус</span><b style="color:${minusColor}">${minusSum > 0.001 ? "-" + fmtPts(minusSum) : "0"}</b><div class="tq-tooltip-body">${minusTooltipHtml}</div></span>`;
+               quickHtml += `<span class="tq-item has-tooltip" data-tooltip-title="Сумма доп. баллов и ЛХ"><span class="tq-lbl">Доп</span><b style="color:${extraColor}">${extraSum > 0.001 ? "+" + fmtPts(extraSum) : "0"}</b><div class="tq-tooltip-body">${extraTooltipHtml}</div></span>`;
+                quickHtml += `<span class="tq-item has-tooltip" data-tooltip-title="Сумма штрафов и дисциплинарного минуса"><span class="tq-lbl">Минус</span><b style="color:${minusColor}">${minusSum > 0.001 ? "-" + fmtPts(minusSum) : "0"}</b><div class="tq-tooltip-body">${minusTooltipHtml}</div></span>`;
+                const compensationColor = compensationSum > 0.001 ? "var(--success)" : "var(--text-muted)";
+                quickHtml += `<span class="tq-item has-tooltip" data-tooltip-title="Компенсация за смерть в первую ночь"><span class="tq-lbl">Компенсация</span><b style="color:${compensationColor}">${compensationSum > 0.001 ? "+" + fmtPts(compensationSum) : "0"}</b><div class="tq-tooltip-body"><div class="custom-tooltip-row"><span class="tt-role">За турнир</span><span class="tt-val tt-positive">+${fmtPts(compensationSum)}</span></div></div></span>`;
                if (gg)
                   quickHtml += `<span class="tq-item"><span class="tq-lbl">GG</span><b>${gg}</b></span>`;
                if (team)
@@ -6660,9 +6700,25 @@ ${judgeHtml}
                const icon = hidePlayInfo ? "" : getPlayIcon(playType);
                const points = p.points !== undefined ? p.points : 0;
                const pointsStr = points > 0 ? `+${points}` : `${points}`;
-               let titleText = `Роль: ${p.role}`;
-               if (isFk && lhStatus) titleText += ` | ЛХ: ${lhStatus}`;
-               const title = hideThis ? "" : `title="${titleText}"`;
+               const roleTooltip = `Роль: ${p.role || "—"}${isFk && lhStatus ? ` | ЛХ: ${lhStatus}` : ""}`;
+                const breakdown = p.scoreBreakdown || {};
+                const breakdownValue = (key) => {
+                   const value = p[`${key}Points`] ?? breakdown[key];
+                   const number = Number(value);
+                   return Number.isFinite(number) ? number : null;
+                };
+                const breakdownRows = [
+                   ["Победа", breakdownValue("win")],
+                   ["Лучший ход", breakdownValue("bestMove")],
+                   ["Доп. балл", breakdownValue("extra")],
+                   ["Штраф", breakdownValue("fine")],
+                   ["Дисциплина", breakdownValue("discipline")],
+                   ["Компенсация", breakdownValue("compensation")],
+                ].filter(([, value]) => value !== null);
+                const scoreTooltip = breakdownRows.length
+                   ? `<div class="tq-tooltip-body">${breakdownRows.map(([label, value]) => `<div class="custom-tooltip-row"><span class="tt-role">${label}</span><span class="tt-val ${value > 0 ? "tt-positive" : value < 0 ? "tt-negative" : ""}">${value > 0 ? "+" : ""}${value}</span></div>`).join("")}</div>`
+                   : "";
+                const title = "";
                const pointsHtml = hidePlayInfo
                   ? ""
                   : `<span class="player-points">${pointsStr}</span>`;
@@ -6675,7 +6731,7 @@ ${judgeHtml}
                   mvpBadgeHtml = `<span class="mvp-badge-inline" title="MVP игры">👑 MVP</span>`;
                else if (isLosingMvp)
                   mvpBadgeHtml = `<span class="losing-mvp-badge-inline" title="MVP проигравшей команды">🥈 MVP</span>`;
-               html += `<li class="player-item"><span class="player-tag ${roleClass} ${youClass} ${lgClass}" ${title}><span class="player-name-wrapper">${p.name}${mvpBadgeHtml}${icon ? `<span class="play-icon">${icon}</span>` : ""}</span>${pointsHtml}</span></li>`;
+               html += `<li class="player-item"><span class="player-tag ${roleClass} ${youClass} ${lgClass}${scoreTooltip ? " has-tooltip" : ""}" ${title} data-tooltip-title="${roleTooltip}">${scoreTooltip}<span class="player-name-wrapper">${p.name}${mvpBadgeHtml}${icon ? `<span class="play-icon">${icon}</span>` : ""}</span>${pointsHtml}</span></li>`;
             });
             html += "</ol>";
             return html;
@@ -10815,22 +10871,21 @@ return `<div class="modal-game-card ${watched ? "watched" : ""}" data-game-key="
                   html += `<div class="custom-tooltip-title">${title}</div>`;
                if (body) html += body.innerHTML;
                return html;
-            }
-
-            function position(e) {
-               const rect = tooltip.getBoundingClientRect();
-               const offset = 14;
-               let x = e.clientX + offset;
-               let y = e.clientY + offset;
-               if (x + rect.width > window.innerWidth - 8)
-                  x = e.clientX - rect.width - offset;
-               if (y + rect.height > window.innerHeight - 8)
-                  y = e.clientY - rect.height - offset;
-               x = Math.max(8, x);
-               y = Math.max(8, y);
-               tooltip.style.left = x + "px";
-               tooltip.style.top = y + "px";
-            }
+            }             function position(el) {
+                const rect = el.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const offset = 10;
+                let x = rect.left + (rect.width - tooltipRect.width) / 2;
+                let y = rect.bottom + offset;
+                if (x + tooltipRect.width > window.innerWidth - 8)
+                   x = window.innerWidth - tooltipRect.width - 8;
+                if (x < 8) x = 8;
+                if (y + tooltipRect.height > window.innerHeight - 8)
+                   y = rect.top - tooltipRect.height - offset;
+                if (y < 8) y = 8;
+                tooltip.style.left = x + "px";
+                tooltip.style.top = y + "px";
+             }
 
             function show(el, e) {
                clearTimeout(hideTimer);
@@ -10839,7 +10894,7 @@ return `<div class="modal-game-card ${watched ? "watched" : ""}" data-game-key="
                tooltip.innerHTML = html;
                tooltip.classList.add("visible");
                currentTarget = el;
-               position(e);
+               position(el);
             }
 
             function hide() {
@@ -10853,14 +10908,14 @@ return `<div class="modal-game-card ${watched ? "watched" : ""}" data-game-key="
             }
 
             document.addEventListener("mouseover", (e) => {
-               const el = e.target.closest(".tq-item.has-tooltip");
+               const el = e.target.closest(".has-tooltip");
                if (!el) return;
                const from = e.relatedTarget;
                if (from && el.contains(from)) return;
                show(el, e);
             });
             document.addEventListener("mouseout", (e) => {
-               const el = e.target.closest(".tq-item.has-tooltip");
+               const el = e.target.closest(".has-tooltip");
                if (!el) return;
                const to = e.relatedTarget;
                if (to && el.contains(to)) return;
@@ -10872,7 +10927,7 @@ return `<div class="modal-game-card ${watched ? "watched" : ""}" data-game-key="
                   hide();
                   return;
                }
-               position(e);
+               position(el);
             });
             document.addEventListener(
                "scroll",

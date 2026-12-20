@@ -48,6 +48,27 @@ function num(v) {
     return isNaN(n) ? null : n;
 }
 
+function extractScoreBreakdown(player) {
+    const values = {};
+    const items = player?.scoreBreakdown?.items;
+    if (Array.isArray(items)) {
+        for (const item of items) {
+            if (!item || !item.key) continue;
+            values[item.key] = num(item.value);
+        }
+    }
+
+    return {
+        win: values.win ?? null,
+        bestMove: values.bestMove ?? null,
+        compensation: values.compensation ?? null,
+        extra: values.extra ?? null,
+        fine: values.fine ?? null,
+        discipline: values.discipline ?? null,
+        total: num(player?.scoreBreakdown?.total)
+    };
+}
+
 function int(v) {
     if (v === null || v === undefined || v === '') return null;
     const n = parseInt(String(v), 10);
@@ -419,11 +440,19 @@ await tournamentPage.goto(tournamentUrl, { waitUntil: 'networkidle', timeout: 30
 
                 const composition = table.table.map(p => {
                     const lhStatus = getLhStatus(p, lhKey, snapshot.lhMap);
+                    const scoreBreakdown = extractScoreBreakdown(p);
                     const base = {
                         name: p.login, role: ROLE_NAMES[p.role] || p.role,
                         isYou: p.login.toLowerCase() === playerName.toLowerCase(),
                         playType: p.type || 'n',
-                        points: typeof p.points === 'number' ? p.points : 0
+                        points: typeof p.points === 'number' ? p.points : 0,
+                        scoreBreakdown,
+                        winPoints: scoreBreakdown.win,
+                        bestMovePoints: scoreBreakdown.bestMove,
+                        compensationPoints: scoreBreakdown.compensation,
+                        extraPoints: scoreBreakdown.extra,
+                        finePoints: scoreBreakdown.fine,
+                        disciplinePoints: scoreBreakdown.discipline
                     };
                     if (lhStatus !== null) { base.isFirstKill = true; base.lhStatus = lhStatus; }
                     return base;
