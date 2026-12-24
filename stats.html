@@ -1752,6 +1752,79 @@
             accent-color: var(--accent);
             cursor: pointer;
          }
+         .player-mode-switch {
+            position: relative;
+            gap: 0;
+            padding: 3px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background: var(--card-bg-subtle);
+            box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.06);
+            transition:
+               border-color 0.2s,
+               box-shadow 0.2s;
+         }
+         .player-mode-switch:hover {
+            border-color: var(--accent);
+         }
+         .player-mode-switch:has(input:focus-visible) {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+         }
+         .player-mode-switch input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+         }
+         .player-mode-switch .switch-slider {
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            left: 3px;
+            width: calc((100% - 6px) / 2);
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            box-shadow: 0 2px 8px rgb(59 130 246 / 0.35);
+            transition: transform 0.24s cubic-bezier(0.34, 1.4, 0.64, 1);
+         }
+         .player-mode-switch input:checked ~ .switch-slider {
+            transform: translateX(100%);
+         }
+         .player-mode-switch .switch-option {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 0;
+            min-width: 6.2em;
+            padding: 0.42rem 0.7rem;
+            border-radius: 999px;
+            text-align: center;
+            white-space: nowrap;
+            transition: color 0.2s;
+         }
+         .player-mode-switch .switch-option-all {
+            color: #fff;
+            font-weight: 700;
+         }
+         .player-mode-switch .switch-option-any {
+            color: var(--text-secondary);
+            font-weight: 600;
+         }
+         .player-mode-switch input:checked ~ .switch-option-all {
+            color: var(--text-secondary);
+            font-weight: 600;
+         }
+         .player-mode-switch input:checked ~ .switch-option-any {
+            color: #fff;
+            font-weight: 700;
+         }
+         @media (prefers-reduced-motion: reduce) {
+            .player-mode-switch .switch-slider,
+            .player-mode-switch .switch-option {
+               transition: none;
+            }
+         }
           .legend {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -2799,6 +2872,15 @@
                   placeholder="🔍 Игрок или несколько через запятую"
                   oninput="onPlayerSearchInput()"
                />
+               <label
+                  class="toggle-label player-mode-switch"
+                  title="По умолчанию все перечисленные игроки должны быть в игре. Включите, чтобы хватило хотя бы одного."
+                  ><input
+                     type="checkbox"
+                     id="playerSearchAnyToggle"
+                     onchange="onPlayerSearchModeChange()"
+                  /><span class="switch-slider" aria-hidden="true"></span><span class="switch-option switch-option-all">Все игроки</span><span class="switch-option switch-option-any">Хотя бы 1</span></label
+               >
                <input
                   type="text"
                   id="tournamentSearch"
@@ -5363,6 +5445,8 @@
             setVal("filterTournamentFinal", "all");
             setVal("filterWatched", "all");
             setVal("playerSearch", "");
+            const playerAnyEl = document.getElementById("playerSearchAnyToggle");
+            if (playerAnyEl) playerAnyEl.checked = false;
             setVal("tournamentSearch", "");
             applyUrlStateFromParams();
 
@@ -5459,6 +5543,8 @@
                });
                const hideRolesEl = document.getElementById("hideRolesToggle");
                if (hideRolesEl?.checked) params.set("hideRoles", "1");
+               const playerAnyEl = document.getElementById("playerSearchAnyToggle");
+               if (playerAnyEl?.checked) params.set("playerAny", "1");
                const ggYearEl = document.getElementById("ggYearSelect");
                if (ggYearEl?.value) params.set("ggYear", ggYearEl.value);
                const eloSlider = document.getElementById("eloStrengthSlider");
@@ -5515,6 +5601,10 @@
                state.hideRoles = hide;
                const el = document.getElementById("hideRolesToggle");
                if (el) el.checked = hide;
+            }
+            if (params.has("playerAny")) {
+               const el = document.getElementById("playerSearchAnyToggle");
+               if (el) el.checked = params.get("playerAny") === "1";
             }
             if (params.has("ggYear")) state.pendingGgYear = params.get("ggYear");
             const eloMinParam = params.get("eloMin");
@@ -6206,7 +6296,9 @@
                     .map((t) => t.trim())
                     .filter(Boolean)
                : [];
-            const isMultiSearch = searchTerms.length > 1;
+            const playerSearchAny = Boolean(
+               document.getElementById("playerSearchAnyToggle")?.checked,
+            );
             const filteredTournaments = [];
 
             state.rawData.forEach((tournament) => {
@@ -6222,14 +6314,7 @@
                   if (!gamePassesFilters(g, filters, tournament.url))
                      return false;
                   if (searchTerms.length) {
-                     if (!Array.isArray(g.composition)) return false;
-                     const names = g.composition.map((p) =>
-                        (p.name || "").toLowerCase(),
-                     );
-                     for (const term of searchTerms) {
-                        if (!names.some((n) => n.includes(term))) return false;
-                     }
-                     if (isMultiSearch && !g.composition.some((p) => p.isYou))
+                     if (!gameMatchesPlayerSearch(g, searchTerms, playerSearchAny))
                         return false;
                   }
                   return true;
@@ -6572,7 +6657,7 @@
                   infoEl.textContent = "По выбранным фильтрам игр не найдено";
                } else {
                   const playerSearchHint = searchTerms.length
-                     ? ` · игрок: <b>${escapeHtml(searchTerms.join(" + "))}</b>`
+                     ? ` · игрок${playerSearchAny && searchTerms.length > 1 ? " (хотя бы один)" : ""}: <b>${escapeHtml(searchTerms.join(playerSearchAny ? " | " : " + "))}</b>`
                      : "";
                   const tournamentSearchHint = tournamentSearch
                      ? ` · турнир: <b>${escapeHtml(tournamentSearch)}</b>`
@@ -7011,6 +7096,35 @@ ${judgeHtml}
                applyGameFilter();
          }
 
+         function normalizePlayerSearchText(value) {
+            return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
+         }
+         function gameMatchesPlayerSearch(game, searchTerms, matchAny) {
+            if (!Array.isArray(game?.composition) || !searchTerms?.length) return false;
+            const names = game.composition.map((p) => normalizePlayerSearchText(p.name));
+            const terms = searchTerms.map(normalizePlayerSearchText).filter(Boolean);
+            if (!terms.length) return false;
+            if (matchAny) {
+               return terms.some((term) => names.some((name) => name.includes(term)));
+            }
+            // В режиме «все» каждый запрос должен совпасть с отдельным игроком состава.
+            const used = new Array(names.length).fill(false);
+            const matchFrom = (termIndex) => {
+               if (termIndex >= terms.length) return true;
+               const term = terms[termIndex];
+               for (let i = 0; i < names.length; i++) {
+                  if (used[i] || !names[i].includes(term)) continue;
+                  used[i] = true;
+                  if (matchFrom(termIndex + 1)) return true;
+                  used[i] = false;
+               }
+               return false;
+            };
+            return matchFrom(0);
+         }
+         function onPlayerSearchModeChange() {
+            applyVizFilters();
+         }
          let searchDebounceTimer = null;
          function onPlayerSearchInput() {
             clearTimeout(searchDebounceTimer);
