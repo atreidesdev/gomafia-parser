@@ -10,7 +10,7 @@
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       <link
-         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
          rel="stylesheet"
       />
       <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
@@ -26,8 +26,8 @@
             --border-color: #e2e8f0;
             --border-subtle: #edf2f7;
             --text-primary: #0f172a;
-            --text-secondary: #64748b;
-            --text-muted: #94a3b8;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
             --accent: #3b82f6;
             --accent-hover: #2563eb;
             --accent-soft: rgba(59, 130, 246, 0.1);
@@ -71,6 +71,35 @@
             --focus-ring: 0 0 0 3px var(--accent-soft);
             --bg-aura-1: rgb(59 130 246 / 0.1);
             --bg-aura-2: rgb(16 185 129 / 0.08);
+            --accent-50: #eff6ff;
+            --accent-100: #dbeafe;
+            --accent-200: #bfdbfe;
+            --accent-300: #93c5fd;
+            --accent-400: #60a5fa;
+            --accent-500: #3b82f6;
+            --accent-600: #2563eb;
+            --accent-700: #1d4ed8;
+            --accent-800: #1e40af;
+            --accent-900: #1e3a8a;
+            --surface-0: #eef2f7;
+            --surface-1: #ffffff;
+            --surface-2: #f8fafc;
+            --role-peaceful: #ef4444;
+            --role-sheriff: #f59e0b;
+            --role-mafia: #64748b;
+            --role-don: #8b5cf6;
+            --font-display: "Manrope", var(--font-sans);
+            --text-xs: 0.75rem;
+            --text-sm: 0.85rem;
+            --text-base: 1rem;
+            --text-lg: 1.15rem;
+            --text-xl: 1.5rem;
+            --text-2xl: 2rem;
+            --dur-fast: 120ms;
+            --dur-base: 220ms;
+            --dur-slow: 340ms;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
             --wr-light: 40%;
             color-scheme: light;
          }
@@ -109,6 +138,14 @@
             --focus-ring: 0 0 0 3px var(--accent-soft);
             --bg-aura-1: rgb(59 130 246 / 0.16);
             --bg-aura-2: rgb(16 185 129 / 0.12);
+            --surface-0: #070b13;
+            --surface-1: #0d1424;
+            --surface-2: #162136;
+            --role-peaceful: #f87171;
+            --role-sheriff: #fbbf24;
+            --role-mafia: #94a3b8;
+            --role-don: #a78bfa;
+            --text-muted: #8296b1;
             --wr-light: 65%;
             color-scheme: dark;
          }
@@ -2626,24 +2663,708 @@
                padding-right: max(0.75rem, env(safe-area-inset-right));
             }
          }
-</style>
+
+          /* ========== VISUAL UPGRADE ========== */
+         body {
+            font-feature-settings: "cv11", "ss01";
+         }
+         body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, var(--border-color) 1px, transparent 1px);
+            background-size: 26px 26px;
+            opacity: 0.35;
+            mask-image: linear-gradient(to bottom, black, transparent 55%);
+         }
+         .container {
+            position: relative;
+            z-index: 1;
+         }
+         h1,
+         h2,
+         h3,
+         .section-title {
+            font-family: var(--font-display);
+            text-wrap: balance;
+         }
+         .tab-btn,
+         .theme-btn,
+         .upload-btn,
+         .chart-export-btn,
+         .export-btn,
+         .load-more-btn,
+         .tournament-title,
+         .modal-header h2 {
+            font-family: var(--font-display);
+         }
+         .stat-value,
+         .summary-value,
+         .iv-val,
+         .role-card-wr,
+         .role-stat-wr {
+            font-family: var(--font-display);
+         }
+         .filter-label {
+            font-size: var(--text-xs);
+         }
+         .section-title {
+            font-size: var(--text-lg);
+         }
+         svg.ic {
+            width: 1.05em;
+            height: 1.05em;
+            vertical-align: -0.18em;
+            flex: 0 0 auto;
+         }
+         h1 svg.ic {
+            color: var(--accent);
+         }
+         .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+         }
+         .copy-btn svg.ic,
+         .watched-btn svg.ic {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+         }
+         .badge svg.ic {
+            width: 13px;
+            height: 13px;
+            vertical-align: -0.16em;
+         }
+         .tab-btn {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+         }
+         .tab-btn.active {
+            background: transparent;
+            box-shadow: none;
+         }
+         .tab-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 24px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            box-shadow: var(--accent-shadow);
+            transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out), opacity 0.15s ease;
+            opacity: 0;
+            will-change: transform;
+         }
+         .theme-btn:active,
+         .upload-btn:active,
+         .chart-export-btn:active,
+         .export-btn:active,
+         .load-more-btn:active,
+         .pill-btn:active,
+         .tab-btn:active,
+         .watched-btn:active,
+         .copy-btn:active {
+            transform: scale(0.97);
+         }
+         .modal-content {
+            background: var(--surface-1);
+         }
+         .custom-tooltip {
+            background: var(--surface-2);
+         }
+         .tournament-block[open] > .tournament-details-body,
+         .tournament-block[open] > .games-grid {
+            animation: stepIn var(--dur-base) var(--ease-out) both;
+         }
+         @keyframes stepIn {
+            from {
+               opacity: 0;
+               transform: translateY(-4px);
+            }
+            to {
+               opacity: 1;
+               transform: none;
+            }
+         }
+         .games-grid .game-card {
+            animation: cardIn var(--dur-slow) var(--ease-out) both;
+         }
+         .games-grid .game-card:nth-child(2) { animation-delay: 40ms; }
+         .games-grid .game-card:nth-child(3) { animation-delay: 80ms; }
+         .games-grid .game-card:nth-child(4) { animation-delay: 120ms; }
+         .games-grid .game-card:nth-child(5) { animation-delay: 160ms; }
+         .games-grid .game-card:nth-child(6) { animation-delay: 200ms; }
+         .games-grid .game-card:nth-child(n + 7) { animation-delay: 240ms; }
+         @keyframes cardIn {
+            from {
+               opacity: 0;
+               transform: translateY(6px);
+            }
+            to {
+               opacity: 1;
+               transform: none;
+            }
+         }
+         .skeleton-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            background: var(--surface-1);
+            padding: 1.4rem;
+            margin-bottom: 1.25rem;
+         }
+         .skel-line {
+            height: 14px;
+            border-radius: 6px;
+            margin-bottom: 0.7rem;
+            background: linear-gradient(90deg, var(--card-bg-subtle), var(--border-subtle), var(--card-bg-subtle));
+            background-size: 200% 100%;
+            animation: shimmer 1.2s linear infinite;
+         }
+         .skel-line.short {
+            width: 45%;
+         }
+         @keyframes shimmer {
+            from { background-position: 200% 0; }
+            to { background-position: -200% 0; }
+         }
+
+         svg.ic {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+         }
+          /* ========== UI FIXES: titles, scrollbar, cards, selects ========== */
+         .section-title {
+            justify-content: flex-start;
+            gap: 0.55rem;
+         }
+         .section-title > div,
+         .section-title > button {
+            margin-left: auto;
+         }
+         .section-title > svg.ic {
+            flex: 0 0 auto;
+         }
+         * {
+            scrollbar-color: var(--text-muted) transparent;
+         }
+         ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            background-clip: padding-box;
+         }
+         ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+            background-clip: padding-box;
+         }
+         ::-webkit-scrollbar-track {
+            background: var(--card-bg-subtle);
+         }
+         .game-card.is-win,
+         .modal-game-card.is-win {
+            border-left-color: color-mix(in srgb, var(--success) 45%, var(--border-color));
+         }
+         .game-card.is-loss,
+         .modal-game-card.is-loss {
+            border-left-color: color-mix(in srgb, var(--danger) 45%, var(--border-color));
+         }
+         .game-card.is-win:hover,
+         .modal-game-card.is-win:hover {
+            border-color: color-mix(in srgb, var(--success) 45%, var(--border-color));
+         }
+         .game-card.is-loss:hover,
+         .modal-game-card.is-loss:hover {
+            border-color: color-mix(in srgb, var(--danger) 45%, var(--border-color));
+         }
+         .game-card.is-win:focus-within,
+         .modal-game-card.is-win:focus-within {
+            border-color: color-mix(in srgb, var(--success) 60%, var(--border-color));
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 22%, transparent), var(--shadow-md);
+         }
+         .game-card.is-loss:focus-within,
+         .modal-game-card.is-loss:focus-within {
+            border-color: color-mix(in srgb, var(--danger) 60%, var(--border-color));
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent), var(--shadow-md);
+         }
+         select.filter-select {
+            appearance: none;
+            -webkit-appearance: none;
+            padding-right: 2.1rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.65rem center;
+            background-size: 16px;
+            cursor: pointer;
+         }
+         select:hover {
+            border-color: var(--accent);
+         }
+         body.dark-mode select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+         }
+       
+          /* ========== DROPDOWNS & TOOLTIPS ========== */
+         select.filter-select {
+            font-family: var(--font-display);
+            font-weight: 600;
+            border-radius: 999px;
+            background-color: var(--surface-2);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease;
+         }
+         select.filter-select:hover {
+            border-color: var(--accent);
+         }
+         select.filter-select:focus {
+            border-color: var(--accent);
+            box-shadow: var(--focus-ring);
+            outline: none;
+         }
+         select option {
+            background: var(--surface-1);
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            font-weight: 600;
+         }
+         @supports (appearance: base-select) {
+            select.filter-select {
+               appearance: base-select;
+               background-image: none;
+               padding-right: 0.9rem;
+            }
+            select::picker(select) {
+               appearance: base-select;
+               background: var(--surface-1);
+               color: var(--text-primary);
+               border: 1px solid var(--border-color);
+               border-radius: 16px;
+               box-shadow: var(--shadow-lg);
+               padding: 0.35rem;
+               margin-top: 0.35rem;
+               position-area: block-end span-inline-end;
+               justify-self: start;
+               align-self: start;
+               position-try-fallbacks: none;
+               font-family: var(--font-display);
+               font-weight: 600;
+            }
+            select option {
+               display: flex;
+               align-items: center;
+               gap: 0.5rem;
+               border-radius: 10px;
+               padding: 0.5rem 0.65rem;
+               cursor: pointer;
+            }
+            select option:hover,
+            select option:focus {
+               background: var(--accent-soft);
+            }
+            select option:checked {
+               background: var(--accent);
+               color: #fff;
+               font-weight: 700;
+            }
+            select option::checkmark {
+               color: #fff;
+               order: 2;
+               margin-inline-start: 0.4rem;
+            }
+            select::picker-icon {
+               color: var(--text-secondary);
+               order: 2;
+               margin-inline-start: 0.55rem;
+               transition: transform var(--dur-fast) var(--ease-out);
+            }
+            select.filter-select selectedcontent {
+               order: 1;
+               margin-inline-start: 0;
+               margin-inline-end: 0;
+               text-align: left;
+            }
+            select.filter-select option {
+               display: flex;
+               align-items: center;
+               justify-content: flex-start;
+               text-align: left;
+            }
+            select:open::picker-icon {
+               transform: rotate(180deg);
+            }
+         }
+         .custom-tooltip {
+            border-radius: 14px;
+            background: linear-gradient(160deg, var(--surface-2), var(--surface-1));
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg), 0 0 0 1px var(--border-subtle);
+            padding: 0.8rem 0.95rem;
+         }
+         .custom-tooltip.visible {
+            transform: none;
+         }
+         .custom-tooltip-title {
+            color: var(--accent);
+            font-family: var(--font-display);
+         }
+         .custom-tooltip-text {
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.45;
+         }
+         .custom-tooltip::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            width: 12px;
+            height: 12px;
+            margin-left: -6px;
+            background: var(--surface-1);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            transform: rotate(45deg);
+         }
+         .custom-tooltip.above::after {
+            bottom: auto;
+            top: -6px;
+            transform: rotate(225deg);
+         }
+          /* ========== DROPDOWN TEXT ALIGN ========== */
+         select.filter-select {
+            text-align: left;
+            justify-content: flex-start;
+         }
+         select.filter-select selectedcontent {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: left;
+         }
+         select option {
+            text-align: left;
+            justify-content: flex-start;
+         }
+                 /* ========== DROPDOWN ALIGN FIX ========== */
+         .filter-panel .filter-group,
+         .filter-panel .filter-label {
+            text-align: left;
+         }
+         .filter-panel select.filter-select {
+            width: 100%;
+            text-align: left;
+            direction: ltr;
+            justify-content: flex-start;
+         }
+         .filter-panel select.filter-select selectedcontent {
+            flex: 1 1 auto;
+            justify-content: flex-start;
+            text-align: left;
+         }
+       
+         .role-picker { position: relative; }
+         .role-picker-trigger { width: 100%; text-align: left; cursor: pointer; }
+         .role-picker-menu { display: none; position: absolute; z-index: 20; top: calc(100% + 0.35rem); left: 0; right: auto; width: max-content; min-width: 100%; max-width: calc(100vw - 1rem); box-sizing: border-box; padding: 0.35rem; border: 1px solid var(--border-color); border-radius: 16px; background: var(--surface-1); box-shadow: var(--shadow-lg); transform-origin: left top; }
+         .role-picker-option { white-space: nowrap; }
+         .role-picker.is-open .role-picker-menu { display: grid; gap: 0.15rem; }
+         .role-picker-option { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.5rem 0.65rem; border: 0; border-radius: 10px; background: transparent; color: var(--text-primary); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+         .role-picker-option:hover { background: var(--accent-soft); }
+         .role-picker-option.is-selected { background: var(--accent); color: #fff; }
+         .role-picker-check { width: 1rem; visibility: hidden; font-weight: 800; }
+         .role-picker-option.is-selected .role-picker-check { visibility: visible; }
+         .role-picker-hidden { display: none !important; }
+       </style>
    </head>
    <body>
       <a class="skip-link" href="#mainContent">Перейти к содержимому</a>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <symbol id="i-archive" viewBox="0 0 24 24">
+      <rect width="20" height="5" x="2" y="3" rx="1" />
+      <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+      <path d="M10 12h4" />
+    </symbol>
+        <symbol id="i-armchair" viewBox="0 0 24 24">
+      <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" />
+      <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" />
+      <path d="M5 18v2" />
+      <path d="M19 18v2" />
+    </symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </symbol>
+        <symbol id="i-biceps-flexed" viewBox="0 0 24 24">
+      <path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1" />
+      <path d="M15 14a5 5 0 0 0-7.584 2" />
+      <path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" />
+    </symbol>
+        <symbol id="i-calculator" viewBox="0 0 24 24">
+      <rect width="16" height="20" x="4" y="2" rx="2" />
+      <line x1="8" x2="16" y1="6" y2="6" />
+      <line x1="16" x2="16" y1="14" y2="18" />
+      <path d="M16 10h.01" />
+      <path d="M12 10h.01" />
+      <path d="M8 10h.01" />
+      <path d="M12 14h.01" />
+      <path d="M8 14h.01" />
+      <path d="M12 18h.01" />
+      <path d="M8 18h.01" />
+    </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+      <path d="M8 2v3" />
+      <path d="M16 2v3" />
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18" />
+    </symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+      <circle cx="12" cy="13" r="3" />
+    </symbol>
+        <symbol id="i-chart-column" viewBox="0 0 24 24">
+      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+      <path d="M18 17V9" />
+      <path d="M13 17V5" />
+      <path d="M8 17v-3" />
+    </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5" />
+    </symbol>
+        <symbol id="i-circle-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16 9-5.5 5.5L8 12" />
+    </symbol>
+        <symbol id="i-circle-x" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <path d="m15 9-6 6" />
+      <path d="m9 9 6 6" />
+    </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </symbol>
+        <symbol id="i-crown" viewBox="0 0 24 24">
+      <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
+      <path d="M5 21h14" />
+    </symbol>
+        <symbol id="i-door-open" viewBox="0 0 24 24">
+      <path d="M10 21H2" />
+      <path d="M10 3H7a2 2 0 0 0-2 2v16" />
+      <path d="M14 12h.01" />
+      <path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" />
+      <path d="M22 21h-3" />
+    </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 15V3" />
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <path d="m7 10 5 5 5-5" />
+    </symbol>
+        <symbol id="i-drama" viewBox="0 0 24 24">
+      <path d="M10 11h.01" />
+      <path d="M14 6h.01" />
+      <path d="M18 6h.01" />
+      <path d="M6.5 13.1h.01" />
+      <path d="M22 5c0 9-4 12-6 12s-6-3-6-12q0-3 6-3c6 0 6 1 6 3" />
+      <path d="M17.4 9.9c-.8.8-2 .8-2.8 0" />
+      <path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7" />
+      <path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4" />
+    </symbol>
+        <symbol id="i-eraser" viewBox="0 0 24 24">
+      <path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" />
+      <path d="m5.082 11.09 8.828 8.828" />
+    </symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
+    </symbol>
+        <symbol id="i-folder-open" viewBox="0 0 24 24">
+      <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+    </symbol>
+        <symbol id="i-gamepad-2" viewBox="0 0 24 24">
+      <line x1="6" x2="10" y1="11" y2="11" />
+      <line x1="8" x2="8" y1="9" y2="13" />
+      <line x1="15" x2="15.01" y1="12" y2="12" />
+      <line x1="18" x2="18.01" y1="10" y2="10" />
+      <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" />
+    </symbol>
+        <symbol id="i-gavel" viewBox="0 0 24 24">
+      <path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381" />
+      <path d="m16 16 6-6" />
+      <path d="m21.5 10.5-8-8" />
+      <path d="m8 8 6-6" />
+      <path d="m8.5 7.5 8 8" />
+    </symbol>
+        <symbol id="i-handshake" viewBox="0 0 24 24">
+      <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+      <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+      <path d="m21 3 1 11h-2" />
+      <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+      <path d="M3 4h8" />
+    </symbol>
+        <symbol id="i-hat-glasses" viewBox="0 0 24 24">
+      <path d="M14 18a2 2 0 0 0-4 0" />
+      <path d="m19 11-2.11-6.657a2 2 0 0 0-2.752-1.148l-1.276.61A2 2 0 0 1 12 4H8.5a2 2 0 0 0-1.925 1.456L5 11" />
+      <path d="M2 11h20" />
+      <circle cx="17" cy="18" r="3" />
+      <circle cx="7" cy="18" r="3" />
+    </symbol>
+        <symbol id="i-hourglass" viewBox="0 0 24 24">
+      <path d="M5 22h14" />
+      <path d="M5 2h14" />
+      <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+      <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
+    </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+      <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+      <path d="m9 15 6-6" />
+    </symbol>
+        <symbol id="i-medal" viewBox="0 0 24 24">
+      <path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" />
+      <path d="M11 12 5.12 2.2" />
+      <path d="m13 12 5.88-9.8" />
+      <path d="M8 7h8" />
+      <circle cx="12" cy="17" r="5" />
+      <path d="M12 18v-2h-.5" />
+    </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+    </symbol>
+        <symbol id="i-radar" viewBox="0 0 24 24">
+      <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" />
+      <path d="M4 6h.01" />
+      <path d="M2.29 9.62a10 10 0 1 0 19.02-1.27" />
+      <path d="M16.24 7.76a6 6 0 1 0-8.01 8.91" />
+      <path d="M12 18h.01" />
+      <path d="M17.99 11.66a6 6 0 0 1-2.22 5.01" />
+      <circle cx="12" cy="12" r="2" />
+      <path d="m13.41 10.59 5.66-5.66" />
+    </symbol>
+        <symbol id="i-roller-coaster" viewBox="0 0 24 24">
+      <path d="M6 19V5" />
+      <path d="M10 19V6.8" />
+      <path d="M14 19v-7.8" />
+      <path d="M18 5v4" />
+      <path d="M18 19v-6" />
+      <path d="M22 19V9" />
+      <path d="M2 19V9a4 4 0 0 1 4-4c2 0 4 1.33 6 4s4 4 6 4a4 4 0 1 0-3-6.65" />
+    </symbol>
+        <symbol id="i-rotate-ccw" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
+    </symbol>
+        <symbol id="i-scale" viewBox="0 0 24 24">
+      <path d="M12 3v18" />
+      <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
+      <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
+      <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
+      <path d="M7 21h10" />
+    </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+      <path d="m21 21-4.34-4.34" />
+      <circle cx="11" cy="11" r="8" />
+    </symbol>
+        <symbol id="i-skull" viewBox="0 0 24 24">
+      <path d="m12.5 17-.5-1-.5 1z" />
+      <path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" />
+      <circle cx="15" cy="12" r="1" />
+      <circle cx="9" cy="12" r="1" />
+    </symbol>
+        <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+      <path d="M20 2v4" />
+      <path d="M22 4h-4" />
+      <circle cx="4" cy="20" r="2" />
+    </symbol>
+        <symbol id="i-square" viewBox="0 0 24 24">
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+    </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+    </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" />
+    </symbol>
+        <symbol id="i-thumbs-down" viewBox="0 0 24 24">
+      <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88" />
+      <path d="M17 14V2" />
+    </symbol>
+        <symbol id="i-timer" viewBox="0 0 24 24">
+      <line x1="10" x2="14" y1="2" y2="2" />
+      <line x1="12" x2="15" y1="14" y2="11" />
+      <circle cx="12" cy="14" r="8" />
+    </symbol>
+        <symbol id="i-trending-down" viewBox="0 0 24 24">
+      <path d="M16 17h6v-6" />
+      <path d="m22 17-8.5-8.5-5 5L2 7" />
+    </symbol>
+        <symbol id="i-trending-up" viewBox="0 0 24 24">
+      <path d="M16 7h6v6" />
+      <path d="m22 7-8.5 8.5-5-5L2 17" />
+    </symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+      <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+      <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+      <path d="M4 22h16" />
+      <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+      <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+    </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 3v12" />
+      <path d="m17 8-5-5-5 5" />
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </symbol>
+        <symbol id="i-video" viewBox="0 0 24 24">
+      <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+      <rect x="2" y="6" width="14" height="12" rx="2" />
+    </symbol>
+        <symbol id="i-weight" viewBox="0 0 24 24">
+      <circle cx="12" cy="5" r="3" />
+      <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" />
+    </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </symbol>
+      </defs></svg>
       <div class="container" id="mainContent" tabindex="-1">
          <header>
-            <h1>🕵️ Mafia Stats</h1>
+            <h1><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-hat-glasses"></use></svg> Mafia Stats</h1>
             <p class="header-sub">
                Загрузите JSON-файл — визуализация, дуэли с шерифами и
                расширенная аналитика
             </p>
             <div class="header-controls">
-               <button id="themeToggle" class="theme-btn">
-                  🌙 Тёмная тема
-               </button>
-               <button id="shareLinkBtn" class="theme-btn" onclick="copyShareLink(this)" title="Скопировать ссылку на текущий анализ (вкладка, файл, фильтры)">🔗 Ссылка на анализ</button>
+               <button id="themeToggle" class="theme-btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><span id="themeToggleLabel">Тёмная тема</span></button>
+               <button id="shareLinkBtn" class="theme-btn" onclick="copyShareLink(this)" data-tooltip="Скопировать ссылку на текущий анализ (вкладка, файл, фильтры)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-link"></use></svg> Ссылка на анализ</button>
                 <div class="file-upload">
-                  <button class="upload-btn">📁 Загрузить JSON</button>
+                  <button class="upload-btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-folder-open"></use></svg> Загрузить JSON</button>
                   <input type="file" id="jsonInput" accept=".json" />
                </div>
                <select
@@ -2660,7 +3381,7 @@
                   onclick="loadFromRepo()"
                   disabled
                >
-                  📥 Из репозитория
+                  <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg> Из репозитория
                </button>
             </div>
             <div id="loadingIndicator" class="loading hidden" role="status" aria-live="polite">
@@ -2671,18 +3392,23 @@
          </header>
 
          <nav class="tabs hidden" id="tabsNav">
+            <span class="tab-indicator" aria-hidden="true"></span>
             <button class="tab-btn active" data-tab="viz">
-               🎮 Визуализация
+               <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gamepad-2"></use></svg> Визуализация
             </button>
-            <button class="tab-btn" data-tab="analytics">📊 Аналитика</button>
-            <button class="tab-btn" data-tab="elo-games">🏋️ Игры по ELO стола</button>
-            <button class="tab-btn" data-tab="sheriffs">🕵️ Шерифы</button>
-            <button class="tab-btn" data-tab="judges">🧑‍⚖️ Судьи</button>
+            <button class="tab-btn" data-tab="analytics"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart-column"></use></svg> Аналитика</button>
+            <button class="tab-btn" data-tab="elo-games"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-weight"></use></svg> Игры по ELO стола</button>
+            <button class="tab-btn" data-tab="sheriffs"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-hat-glasses"></use></svg> Шерифы</button>
+            <button class="tab-btn" data-tab="judges"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gavel"></use></svg> Судьи</button>
          </nav>
 
          <!-- VIZ TAB -->
          <section id="tab-viz" class="tab-panel">
             <div class="stats-grid">
+               <div class="stat-card">
+                  <div class="stat-value" id="statPlayer">-</div>
+                  <div class="stat-label">Игрок</div>
+               </div>
                <div class="stat-card">
                   <div class="stat-value" id="statTournaments">0</div>
                   <div class="stat-label">Всего турниров</div>
@@ -2691,15 +3417,11 @@
                   <div class="stat-value" id="statGames">0</div>
                   <div class="stat-label">Всего игр</div>
                </div>
-               <div class="stat-card">
-                  <div class="stat-value" id="statPlayer">-</div>
-                  <div class="stat-label">Игрок</div>
-               </div>
             </div>
 
             <div class="insights-grid">
                <div class="insight-card">
-                  <div class="insight-title">💀 Смерть шерифа в 1 ночь</div>
+                  <div class="insight-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-skull"></use></svg> Смерть шерифа в 1 ночь</div>
                   <div class="insight-values" style="margin-bottom: 0.9rem">
                      <div>
                         <span class="iv-val" id="sheriffDeathTotal">0</span
@@ -2784,7 +3506,7 @@
                </div>
 
                <div class="insight-card">
-                  <div class="insight-title">🚪 Уход в первую ночь</div>
+                  <div class="insight-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-door-open"></use></svg> Уход в первую ночь</div>
                   <div class="insight-values" style="margin-bottom: 0.9rem">
                      <div>
                         <span class="iv-val" id="firstLeaveCount">0</span
@@ -2895,7 +3617,7 @@
                </div>
             </div>
             <div class="section">
-               <h2 class="section-title">🔥 Серии</h2>               <div class="table-container">
+               <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-flame"></use></svg> Серии</h2>               <div class="table-container">
                   <table class="streaks-table">
                      <thead>
                         <tr>
@@ -2940,12 +3662,12 @@
             </div>
 
             <div class="section">
-               <h2 class="section-title">🎭 Статистика по ролям</h2>               <div class="role-stats-grid" id="roleStatsGridViz"></div>
+               <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-drama"></use></svg> Статистика по ролям</h2>               <div class="role-stats-grid" id="roleStatsGridViz"></div>
             </div>
 
             <div class="section">
                <h2 class="section-title">
-                  🪑 Винрейт по позиции за столом (1–10)
+                  <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-armchair"></use></svg> Винрейт по позиции за столом (1–10)
                </h2>               <div
                   style="
                      font-size: 0.85rem;
@@ -2987,54 +3709,16 @@
                      onchange="applyVizFilters()"
                   >
                      <option value="all">Все результаты</option>
-                     <option value="win">✅ Победы</option>
-                     <option value="loss">❌ Поражения</option>
+                     <option value="win">Победы ✅</option>
+                     <option value="loss">Поражения ❌</option>
                   </select>
                </div>
-               <div class="filter-group">
-                  <label class="filter-label" for="filterPeaceful">Мирный</label><select
-                     id="filterPeaceful"
-                     class="filter-select"
-                     onchange="applyVizFilters()"
-                  >
-                     <option value="all">Любой</option>
-                     <option value="yes">Да</option>
-                     <option value="no">Нет</option>
-                  </select>
-               </div>
-               <div class="filter-group">
-                  <label class="filter-label" for="filterSheriffRole">Шериф</label><select
-                     id="filterSheriffRole"
-                     class="filter-select"
-                     onchange="applyVizFilters()"
-                  >
-                     <option value="all">Любой</option>
-                     <option value="yes">Да</option>
-                     <option value="no">Нет</option>
-                  </select>
-               </div>
-               <div class="filter-group">
-                  <label class="filter-label" for="filterMafia">Мафия</label><select
-                     id="filterMafia"
-                     class="filter-select"
-                     onchange="applyVizFilters()"
-                  >
-                     <option value="all">Любая</option>
-                     <option value="yes">Да</option>
-                     <option value="no">Нет</option>
-                  </select>
-               </div>
-               <div class="filter-group">
-                  <label class="filter-label" for="filterDon">Дон</label><select
-                     id="filterDon"
-                     class="filter-select"
-                     onchange="applyVizFilters()"
-                  >
-                     <option value="all">Любой</option>
-                     <option value="yes">Да</option>
-                     <option value="no">Нет</option>
-                  </select>
-               </div>
+               <div class="filter-group role-picker" data-role-picker="viz" data-role-picker-callback="applyVizFilters">
+  <span class="filter-label">Роли</span>
+  <button type="button" class="filter-select role-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleRolePicker(this)">Роли: Все</button>
+  <div class="role-picker-menu" role="listbox" aria-label="Выбор ролей"><button type="button" class="role-picker-option is-selected" data-role="all" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Все роли</button><button type="button" class="role-picker-option" data-role="peaceful" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Мирный</button><button type="button" class="role-picker-option" data-role="sheriff" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Шериф</button><button type="button" class="role-picker-option" data-role="mafia" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Мафия</button><button type="button" class="role-picker-option" data-role="don" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Дон</button></div>
+  <select id="filterPeaceful" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="filterSheriffRole" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="filterMafia" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="filterDon" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select>
+</div>
                <div class="filter-group">
                   <label class="filter-label" for="filterQuality">Качество игры</label><select
                      id="filterQuality"
@@ -3042,8 +3726,8 @@
                      onchange="applyVizFilters()"
                   >
                      <option value="all">Любое</option>
-                     <option value="y">🌟 Хорошо</option>
-                     <option value="r">🔻 Плохо</option>
+                     <option value="y">Хорошо 🌟</option>
+                     <option value="r">Плохо 🔻</option>
                   </select>
                </div>
                <div class="filter-group">
@@ -3064,8 +3748,8 @@
                      onchange="applyVizFilters()"
                   >
                      <option value="all">Любой</option>
-                     <option value="yes">💀 Убит в 1 ночь</option>
-                     <option value="no">🛡️ Жив в 1 ночь</option>
+                     <option value="yes">Убит в 1 ночь 💀</option>
+                     <option value="no">Жив в 1 ночь 🛡️</option>
                   </select>
                </div>
                <div class="filter-group">
@@ -3075,7 +3759,7 @@
                      onchange="applyVizFilters()"
                   >
                      <option value="all">Любой</option>
-                     <option value="yes">🌟 Я MVP</option>
+                     <option value="yes">Я MVP 🌟</option>
                      <option value="no">Не MVP</option>
                   </select>
                </div>
@@ -3086,7 +3770,7 @@
                      onchange="applyVizFilters()"
                   >
                      <option value="all">Любой</option>
-                     <option value="yes">🥈 Я MVP проигравших</option>
+                     <option value="yes">Я MVP проигравших 🥈</option>
                      <option value="no">Не MVP проигравших</option>
                   </select>
                </div>
@@ -3097,8 +3781,8 @@
                      onchange="applyVizFilters()"
                   >
                      <option value="all">Все типы</option>
-                     <option value="team">👥 Командные</option>
-                     <option value="individual">👤 Личные</option>
+                     <option value="team">Командные 👥</option>
+                     <option value="individual">Личные 👤</option>
                   </select>
                </div>
                <div class="filter-group">
@@ -3108,10 +3792,10 @@
                      onchange="applyVizFilters()"
                   >
                      <option value="all">Любой</option>
-                     <option value="has_final">🏁 С финалами</option>
+                     <option value="has_final">С финалами 🏁</option>
                      <option value="no_final">Без финалов</option>
-                     <option value="in_final">✅ Прошёл в финал</option>
-                     <option value="not_in_final">❌ Не прошёл в финал</option>
+                     <option value="in_final">Прошёл в финал ✅</option>
+                     <option value="not_in_final">Не прошёл в финал ❌</option>
                   </select>
                </div>
                <div class="filter-group">
@@ -3121,8 +3805,8 @@
                      onchange="applyVizFilters()"
                   >
                      <option value="all">Все игры</option>
-                     <option value="yes">✅ Просмотрено</option>
-                     <option value="no">☐ Не просмотрено</option>
+                     <option value="yes">Просмотрено ✅</option>
+                     <option value="no">Не просмотрено ☐</option>
                   </select>
                </div>
             </div>
@@ -3130,7 +3814,7 @@
             <div class="legend">
                <div class="legend-group">
                   <div class="legend-group-title">
-                     🎭 Роли<span class="lg-count">4</span>
+                     <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-drama"></use></svg> Роли<span class="lg-count">4</span>
                   </div>
                   <div class="legend-items">
                      <div class="legend-item">
@@ -3177,7 +3861,7 @@
                </div>
                <div class="legend-group">
                   <div class="legend-group-title">
-                     💀 Статусы ПУ / ЛХ<span class="lg-count">3</span>
+                     <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-skull"></use></svg> Статусы ПУ / ЛХ<span class="lg-count">3</span>
                   </div>
                   <div class="legend-items">
                      <div class="legend-item">
@@ -3217,37 +3901,37 @@
                </div>
                <div class="legend-group">
                   <div class="legend-group-title">
-                     ⭐ Качество игры<span class="lg-count">2</span>
+                     <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Качество игры<span class="lg-count">2</span>
                   </div>
                   <div class="legend-items">
                      <div class="legend-item">
-                        <span class="play-icon" style="font-size: 1rem">🌟</span
+                        <span class="play-icon" style="font-size: 1rem"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sparkles"></use></svg></span
                         ><span class="lg-label">Хорошо</span>
                      </div>
                      <div class="legend-item">
-                        <span class="play-icon" style="font-size: 1rem">🔻</span
+                        <span class="play-icon" style="font-size: 1rem"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-thumbs-down"></use></svg></span
                         ><span class="lg-label">Плохо</span>
                      </div>
                   </div>
                </div>
                <div class="legend-group">
                   <div class="legend-group-title">
-                     🏆 Награды<span class="lg-count">2</span>
+                     <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg> Награды<span class="lg-count">2</span>
                   </div>
                   <div class="legend-items">
                      <div class="legend-item">
-                        <span class="mvp-badge-inline">👑 MVP</span
+                        <span class="mvp-badge-inline"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crown"></use></svg> MVP</span
                         ><span class="lg-label">Лучший в игре</span>
                      </div>
                      <div class="legend-item">
-                        <span class="losing-mvp-badge-inline">🥈 MVP</span
+                        <span class="losing-mvp-badge-inline"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-medal"></use></svg> MVP</span
                         ><span class="lg-label">Лучший среди проигравших</span>
                      </div>
                   </div>
                </div>
                <div class="legend-group">
                   <div class="legend-group-title">
-                     🎯 Выделение<span class="lg-count">1</span>
+                     <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Выделение<span class="lg-count">1</span>
                   </div>
                   <div class="legend-items">
                      <div class="legend-item">
@@ -3270,12 +3954,12 @@
                   type="text"
                   id="playerSearch"
                   class="search-input"
-                  placeholder="🔍 Игроки через запятую: Игрок1, Игрок2…"
+                  placeholder="Игроки через запятую: Игрок1, Игрок2…"
                   oninput="onPlayerSearchInput()"
                 name="playerSearch" autocomplete="off" spellcheck="false" aria-label="Поиск игроков через запятую"/>
                <label
                   class="toggle-label player-mode-switch"
-                  title="По умолчанию все перечисленные игроки должны быть в игре. Включите, чтобы хватило хотя бы одного."
+                  data-tooltip="По умолчанию все перечисленные игроки должны быть в игре. Включите, чтобы хватило хотя бы одного."
                   ><input
                      type="checkbox"
                      id="playerSearchAnyToggle"
@@ -3286,43 +3970,43 @@
                   type="text"
                   id="tournamentSearch"
                   class="search-input"
-                  placeholder="🏆 Поиск турнира по названию…"
+                  placeholder="Поиск турнира по названию…"
                   oninput="onTournamentSearchInput()"
                 name="tournamentSearch" autocomplete="off" spellcheck="false" aria-label="Поиск турнира по названию"/>
                                <div class="extra-points-control">
-                   <label class="filter-label" for="filterExtraPoints">⭐ Доп. балл: <span id="filterExtraPointsLabel">0.0</span></label>
+                   <label class="filter-label" for="filterExtraPoints"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Доп. балл: <span id="filterExtraPointsLabel">0.0</span></label>
                    <input type="range" id="filterExtraPoints" min="0" max="2" step="0.1" value="0" oninput="onExtraPointsFilterInput(this)" onchange="onExtraPointsFilterInput(this)" />
                 </div><select
                   id="sortMode"
                   class="filter-select"
                   onchange="applyVizFilters()"
                >
-                  <option value="date">📅 По порядку (файл)</option>
-                  <option value="result">✅ По результату</option>
-                  <option value="role">🎭 По роли</option>
-                  <option value="points">⭐ По моим очкам</option>
+                  <option value="date">По порядку (файл) 📅</option>
+                  <option value="result">По результату ✅</option>
+                  <option value="role">По роли 🎭</option>
+                  <option value="points">По моим очкам ⭐</option>
                </select>
-               <label class="toggle-label"
+               <label
+                  class="toggle-label player-mode-switch"
+                  data-tooltip="Показать все роли или скрыть чужие, оставив только свою"
                   ><input
                      type="checkbox"
                      id="hideRolesToggle"
                      onchange="toggleHideRoles()"
-                  />Скрыть чужие роли</label
+                  /><span class="switch-slider" aria-hidden="true"></span><span class="switch-option switch-option-all">Все роли</span><span class="switch-option switch-option-any">Скрыть чужие</span></label
                >
                <button
                   class="chart-export-btn"
-                  onclick="exportWatchedGames()"
-                  title="Скачать отметки о просмотренных играх в JSON"
+                  onclick="exportWatchedGames()" data-tooltip="Скачать отметки о просмотренных играх в JSON"
                >
-                  📤 Экспорт просмотров
+                  <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-upload"></use></svg> Экспорт просмотров
                </button>
                <div class="file-upload">
                   <button
                      class="chart-export-btn"
-                     type="button"
-                     title="Загрузить отметки о просмотренных играх из JSON"
+                     type="button" data-tooltip="Загрузить отметки о просмотренных играх из JSON"
                   >
-                     📥 Импорт просмотров
+                     <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg> Импорт просмотров
                   </button>
                   <input
                      type="file"
@@ -3333,10 +4017,9 @@
                </div>
                <button
                   class="chart-export-btn"
-                  onclick="clearAllWatched()"
-                  title="Снять все отметки о просмотренных играх"
+                  onclick="clearAllWatched()" data-tooltip="Снять все отметки о просмотренных играх"
                >
-                  🧹 Сбросить просмотры
+                  <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-eraser"></use></svg> Сбросить просмотры
                </button>
             </div>
 
@@ -3368,13 +4051,12 @@
             <div class="charts-split-container">
                <div class="section" style="margin-bottom: 0">
                   <h2 class="section-title">
-                     <span>🎭 Распределение ролей</span>
+                     <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-drama"></use></svg> Распределение ролей</span>
                      <button
                         class="chart-export-btn"
-                        onclick="exportChartAsPng('roles', 'roles_distribution')"
-                        title="Скачать PNG"
+                        onclick="exportChartAsPng('roles', 'roles_distribution')" data-tooltip="Скачать PNG"
                      >
-                        📷 Скачать
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg> Скачать
                      </button>
                   </h2>                  <div class="chart-container-split">
                      <canvas id="rolesChart"></canvas>
@@ -3382,7 +4064,7 @@
                </div>
                <div class="section" style="margin-bottom: 0">
                   <h2 class="section-title">
-                     <span>🕸️ Радар стиля игры</span>
+                     <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-radar"></use></svg> Радар стиля игры</span>
                      <div
                         style="
                            display: flex;
@@ -3396,17 +4078,16 @@
                            class="filter-select"
                            onchange="renderRadarChart()"
                         >
-                           <option value="don" selected>👑 Дон</option>
-                           <option value="sheriff">🕵️ Шериф</option>
-                           <option value="mafia">⬛ Мафия</option>
-                           <option value="peaceful">🟥 Мирный</option>
+                           <option value="don" selected>Дон 👑</option>
+                           <option value="sheriff">Шериф 🕵️</option>
+                           <option value="mafia">Мафия ⬛</option>
+                           <option value="peaceful">Мирный 🟥</option>
                         </select>
                         <button
                            class="chart-export-btn"
-                           onclick="exportChartAsPng('radar', 'radar_style')"
-                           title="Скачать PNG"
+                           onclick="exportChartAsPng('radar', 'radar_style')" data-tooltip="Скачать PNG"
                         >
-                           📷 Скачать
+                           <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg> Скачать
                         </button>
                      </div>
                   </h2>                  <div class="chart-container-split">
@@ -3416,7 +4097,7 @@
             </div>
             <div class="section">
                <h2 class="section-title">
-                  <span>📈 Винрейт</span>
+                  <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trending-up"></use></svg> Винрейт</span>
                   <div
                      style="
                         display: flex;
@@ -3430,11 +4111,11 @@
                         class="filter-select"
                         onchange="renderWinrateChart()"
                      >
-                        <option value="all">🎭 Все роли</option>
-                        <option value="peaceful">🟥 Мирный</option>
-                        <option value="sheriff">🕵️ Шериф</option>
-                        <option value="mafia">⬛ Мафия</option>
-                        <option value="don">👑 Дон</option>
+                        <option value="all">Все роли 🎭</option>
+                        <option value="peaceful">Мирный 🟥</option>
+                        <option value="sheriff">Шериф 🕵️</option>
+                        <option value="mafia">Мафия ⬛</option>
+                        <option value="don">Дон 👑</option>
                      </select>
                      <select
                         id="wrChartMode" aria-label="Режим графика винрейта"
@@ -3457,17 +4138,15 @@
                      </select>
                      <button
                         class="pill-btn"
-                        onclick="resetWrZoom()"
-                        title="Сбросить масштаб"
+                        onclick="resetWrZoom()" data-tooltip="Сбросить масштаб"
                      >
-                        ↺ Сброс
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg> Сброс
                      </button>
                      <button
                         class="chart-export-btn"
-                        onclick="exportChartAsPng('wr', 'winrate_chart')"
-                        title="Скачать PNG"
+                        onclick="exportChartAsPng('wr', 'winrate_chart')" data-tooltip="Скачать PNG"
                      >
-                        📷 Скачать
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg> Скачать
                      </button>
                   </div>
                </h2>               <div class="chart-container" id="wrChartContainer">
@@ -3475,7 +4154,7 @@
                </div>
             </div>
             <div class="section">
-               <h2 class="section-title">🔥 Тепловая карта взаимодействий</h2>               <div
+               <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-flame"></use></svg> Тепловая карта взаимодействий</h2>               <div
                   style="
                      font-size: 0.9rem;
                      color: var(--text-secondary);
@@ -3501,19 +4180,11 @@
                      <option value="all_together" selected>
                         Все игры за столом
                      </option>
-                     <option value="together_red">
-                        🟥 Вместе Красные
-                     </option>
-                     <option value="together_black">
-                        ⬛ Вместе Черные
-                     </option>
+                     <option value="together_red">Вместе Красные 🟥</option>
+                     <option value="together_black">Вместе Черные ⬛</option>
                      <option value="same_color_all">Одноцвет</option>
-                     <option value="opposite_me_red">
-                        🟥 Я vs ⬛ Они
-                     </option>
-                     <option value="opposite_me_black">
-                        ⬛ Я vs 🟥 Они
-                     </option>
+                     <option value="opposite_me_red">Я vs ⬛ Они 🟥</option>
+                     <option value="opposite_me_black">Я vs 🟥 Они ⬛</option>
                      <option value="all_opposite">Разноцвет</option>
                   </select>
                   <label style="font-weight:600;font-size:0.85rem;color:var(--text-secondary);" for="heatmapMinGames">МИН. ИГР:</label>
@@ -3548,16 +4219,16 @@
             </div>
             <div class="section">
                <h2 class="section-title">
-                  📋 Детальная статистика партнёров
+                  <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg> Детальная статистика партнёров
                   <button class="export-btn" onclick="exportToCSV()">
-                     📥 Экспорт CSV
+                     <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg> Экспорт CSV
                   </button>
                </h2>               <div class="table-toolbar" style="flex-wrap: wrap">
                   <input
                      type="text"
                      id="tableSearch"
                      class="search-input"
-                     placeholder="🔍 Поиск игрока…"
+                     placeholder="Поиск игрока…"
                      oninput="onTableSearchInput()"
                    name="tableSearch" autocomplete="off" spellcheck="false" aria-label="Поиск игрока"/>
                   <div class="date-filter-box">
@@ -3567,7 +4238,7 @@
                            color: var(--text-secondary);
                            font-weight: 600;
                         "
-                        >📅</span
+                        ><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg></span
                      >
                      <input
                         type="date"
@@ -3588,10 +4259,9 @@
                      />
                      <button
                         class="pill-btn" aria-label="Сбросить даты"
-                        onclick="clearAnalyticsDateFilter()"
-                        title="Сбросить даты"
+                        onclick="clearAnalyticsDateFilter()" data-tooltip="Сбросить даты"
                      >
-                        ✕
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
                      </button>
                   </div>
                   <div class="date-filter-box">
@@ -3676,7 +4346,7 @@
             </div>
             <div class="section">
                <h2 class="section-title">
-                  <span>📈 График ELO</span>
+                  <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trending-up"></use></svg> График ELO</span>
                   <div
                      style="
                         display: flex;
@@ -3705,10 +4375,9 @@
                      </select>
                      <button
                         class="chart-export-btn"
-                        onclick="exportChartAsPng('elo', 'elo_chart')"
-                        title="Скачать PNG"
+                        onclick="exportChartAsPng('elo', 'elo_chart')" data-tooltip="Скачать PNG"
                      >
-                        📷 Скачать
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg> Скачать
                      </button>
                   </div>
                </h2>               <div class="chart-container" id="eloChartContainer">
@@ -3717,13 +4386,12 @@
             </div>
             <div class="section">
                <h2 class="section-title">
-                  <span>📊 ELO: профиль и турниры</span>
+                  <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart-column"></use></svg> ELO: профиль и турниры</span>
                   <button
                      class="chart-export-btn"
-                     onclick="exportChartAsPng('eloCompare', 'elo_compare')"
-                     title="Скачать PNG"
+                     onclick="exportChartAsPng('eloCompare', 'elo_compare')" data-tooltip="Скачать PNG"
                   >
-                     📷 Скачать
+                     <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg> Скачать
                   </button>
                </h2>               <div class="section-desc">
                   Сравнение личного ELO с турнирным
@@ -3741,7 +4409,7 @@
             </div>
             <div class="section">
                <h2 class="section-title">
-                  <span>🎮 Персональный ELO по играм</span>
+                  <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gamepad-2"></use></svg> Персональный ELO по играм</span>
                   <div
                      style="
                         display: flex;
@@ -3755,18 +4423,17 @@
                         class="filter-select"
                         onchange="renderEloGamesChart()"
                      >
-                        <option value="all">🎭 Все роли</option>
-                        <option value="peaceful">🟥 Мирный</option>
-                        <option value="sheriff">🕵️ Шериф</option>
-                        <option value="mafia">⬛ Мафия</option>
-                        <option value="don">👑 Дон</option>
+                        <option value="all">Все роли 🎭</option>
+                        <option value="peaceful">Мирный 🟥</option>
+                        <option value="sheriff">Шериф 🕵️</option>
+                        <option value="mafia">Мафия ⬛</option>
+                        <option value="don">Дон 👑</option>
                      </select>
                      <button
                         class="chart-export-btn"
-                        onclick="exportChartAsPng('eloGames', 'elo_by_games')"
-                        title="Скачать PNG"
+                        onclick="exportChartAsPng('eloGames', 'elo_by_games')" data-tooltip="Скачать PNG"
                      >
-                        📷 Скачать
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg> Скачать
                      </button>
                   </div>
                </h2>               <div class="section-desc">
@@ -3780,7 +4447,7 @@
             </div>
             <div class="section">
                <h2 class="section-title">
-                  🏋️ Винрейт и средний балл по силе стола
+                  <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-weight"></use></svg> Винрейт и средний балл по силе стола
                </h2>               <div class="section-desc">
                   Разбивка по среднему ELO стола (<code>averageElo</code>) — общее и по ролям.
                    Слайдер задаёт минимальный порог ELO: игры со средним ELO
@@ -3811,13 +4478,12 @@
             </div>
             <div class="section">
                <h2 class="section-title">
-                  <span>🎭 ELO по ролям</span>
+                  <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-drama"></use></svg> ELO по ролям</span>
                   <button
                      class="chart-export-btn"
-                     onclick="exportChartAsPng('eloRole', 'elo_by_role')"
-                     title="Скачать PNG"
+                     onclick="exportChartAsPng('eloRole', 'elo_by_role')" data-tooltip="Скачать PNG"
                   >
-                     📷 Скачать
+                     <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg> Скачать
                   </button>
                </h2>               <div class="section-desc">
                   Вклад ролей в ELO рассчитан той же оценкой: дельта турнира
@@ -3845,7 +4511,7 @@
             </div>
             <div class="section">
                <h2 class="section-title">
-                  <span>🎯 GG по годам</span>
+                  <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> GG по годам</span>
                   <div
                      style="
                         display: flex;
@@ -3874,10 +4540,9 @@
                      ></select>
                      <button
                         class="chart-export-btn"
-                        onclick="exportChartAsPng('gg', 'gg_chart')"
-                        title="Скачать PNG"
+                        onclick="exportChartAsPng('gg', 'gg_chart')" data-tooltip="Скачать PNG"
                      >
-                        📷 Скачать
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg> Скачать
                      </button>
                   </div>
                </h2>               <div class="chart-container" id="ggChartContainer">
@@ -3888,7 +4553,7 @@
             <!-- ===== СЕРИИ (победы / поражения) ===== -->
             <div class="section">
                <h2 class="section-title">
-                  <span>🎢 Влияние серий на винрейт</span>
+                  <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-roller-coaster"></use></svg> Влияние серий на винрейт</span>
                </h2>               <div class="section-desc">
                   Винрейт в игре в зависимости от текущей серии побед или
                   поражений. Серии показываются, пока ситуация встречалась хотя
@@ -3910,7 +4575,7 @@
                            margin-bottom: 0.5rem;
                         "
                      >
-                        📉 После серии поражений
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trending-down"></use></svg> После серии поражений
                      </div>
                      <div
                         id="lossStreakInsight"
@@ -3931,7 +4596,7 @@
                            margin-bottom: 0.5rem;
                         "
                      >
-                        📈 После серии побед
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trending-up"></use></svg> После серии побед
                      </div>
                      <div
                         id="winStreakInsight"
@@ -3950,7 +4615,7 @@
             <!-- ===== УСТАЛОСТЬ ===== -->
             <div class="section">
                <h2 class="section-title">
-                  <span>⏱️ Винрейт по номеру игры в турнире</span>
+                  <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-timer"></use></svg> Винрейт по номеру игры в турнире</span>
                </h2>               <div class="section-desc">
                   Винрейт в зависимости от порядкового номера игры внутри
                   турнира (1 — первая игра турнира).
@@ -3966,7 +4631,7 @@
 
             <!-- ===== РАСПРЕДЕЛЕНИЕ MVP ===== -->
             <div class="section">
-               <h2 class="section-title">💪 Распределение наград MVP</h2>               <div class="section-desc">
+               <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-biceps-flexed"></use></svg> Распределение наград MVP</h2>               <div class="section-desc">
                   Сколько раз игрок получал MVP или MVP проигравших, и какую
                   долю это составляет от общего числа игр и побед.
                </div>
@@ -3976,7 +4641,7 @@
             <!-- ===== ОТБОР vs ФИНАЛ ===== -->
             <div class="section">
                <h2 class="section-title">
-                  🔥 Эффективность в отборе и финале
+                  <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-flame"></use></svg> Эффективность в отборе и финале
                </h2>               <div class="section-desc">
                   Сравнение винрейта и среднего балла в отборе и финале.
                   <b>Учитываются только турниры, где есть финальная стадия</b>
@@ -3997,11 +4662,11 @@
          <section id="tab-elo-games" class="tab-panel hidden">
             <div class="section">
                <h2 class="section-title">
-                  🏋️ Игры по минимальному ELO стола
+                  <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-weight"></use></svg> Игры по минимальному ELO стола
                </h2>               <div class="section-desc">
                   Все найденные игры выводятся одним списком — как будто они в
                   одном турнире. При этом каждая карточка сохраняет свой
-                  турнир: кнопки 📹 VK, 🔍, 📋 и 🔗 в карточке ищут видео и
+                  турнир: кнопки <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-video"></use></svg> VK, <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>, <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg> и <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-link"></use></svg> в карточке ищут видео и
                   копируют запрос именно с турниром, столом и днём этой
                   конкретной игры.
                </div>
@@ -4063,31 +4728,23 @@
                         onchange="onEloListFilterChange()"
                      >
                         <option value="all">Все результаты</option>
-                        <option value="win">✅ Победы</option>
-                        <option value="loss">❌ Поражения</option>
+                        <option value="win">Победы ✅</option>
+                        <option value="loss">Поражения ❌</option>
                      </select>
                   </div>
-                  <div class="filter-group">
-                     <label class="filter-label" for="eloListRole">Моя роль</label>
-                     <select
-                        id="eloListRole"
-                        class="filter-select"
-                        onchange="onEloListFilterChange()"
-                     >
-                        <option value="all">🎭 Любая роль</option>
-                        <option value="peaceful">🟥 Мирный</option>
-                        <option value="sheriff">🕵️ Шериф</option>
-                        <option value="mafia">⬛ Мафия</option>
-                        <option value="don">👑 Дон</option>
-                     </select>
-                  </div>
+                  <div class="filter-group role-picker" data-role-picker="elo" data-role-picker-callback="onEloListFilterChange">
+  <span class="filter-label">Роли</span>
+  <button type="button" class="filter-select role-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleRolePicker(this)">Роли: Все</button>
+  <div class="role-picker-menu" role="listbox" aria-label="Выбор ролей"><button type="button" class="role-picker-option is-selected" data-role="all" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Все роли</button><button type="button" class="role-picker-option" data-role="peaceful" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Мирный</button><button type="button" class="role-picker-option" data-role="sheriff" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Шериф</button><button type="button" class="role-picker-option" data-role="mafia" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Мафия</button><button type="button" class="role-picker-option" data-role="don" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Дон</button></div>
+  <select id="eloListPeaceful" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="eloListSheriff" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="eloListMafia" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="eloListDon" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select>
+</div>
                   <div class="filter-group">
                      <label class="filter-label">Игрок за столом</label>
                      <input
                         type="text"
                         id="eloListPlayerSearch"
                         class="search-input"
-                        placeholder="🔍 Игроки через запятую: Игрок1, Игрок2…"
+                        placeholder="Игроки через запятую: Игрок1, Игрок2…"
                         oninput="onEloListSearchInput()"
                       name="eloListPlayerSearch" autocomplete="off" spellcheck="false"/>
                   </div>
@@ -4097,7 +4754,7 @@
                         type="text"
                         id="eloListTournamentSearch"
                         class="search-input"
-                        placeholder="🏆 Поиск турнира по названию…"
+                        placeholder="Поиск турнира по названию…"
                         oninput="onEloListSearchInput()"
                       name="eloListTournamentSearch" autocomplete="off" spellcheck="false"/>
                   </div>
@@ -4109,8 +4766,8 @@
                         onchange="onEloListFilterChange()"
                      >
                         <option value="all">Любое</option>
-                        <option value="y">🌟 Хорошо</option>
-                        <option value="r">🔻 Плохо</option>
+                        <option value="y">Хорошо 🌟</option>
+                        <option value="r">Плохо 🔻</option>
                      </select>
                   </div>
                   <div class="filter-group">
@@ -4133,8 +4790,8 @@
                         onchange="onEloListFilterChange()"
                      >
                         <option value="all">Любой</option>
-                        <option value="yes">💀 Убит в 1 ночь</option>
-                        <option value="no">🛡️ Жив в 1 ночь</option>
+                        <option value="yes">Убит в 1 ночь 💀</option>
+                        <option value="no">Жив в 1 ночь 🛡️</option>
                      </select>
                   </div>
                   <div class="filter-group">
@@ -4145,7 +4802,7 @@
                         onchange="onEloListFilterChange()"
                      >
                         <option value="all">Любой</option>
-                        <option value="yes">🌟 Я MVP</option>
+                        <option value="yes">Я MVP 🌟</option>
                         <option value="no">Не MVP</option>
                      </select>
                   </div>
@@ -4157,7 +4814,7 @@
                         onchange="onEloListFilterChange()"
                      >
                         <option value="all">Любой</option>
-                        <option value="yes">🥈 Я MVP проигравших</option>
+                        <option value="yes">Я MVP проигравших 🥈</option>
                         <option value="no">Не MVP проигравших</option>
                      </select>
                   </div>
@@ -4169,8 +4826,8 @@
                         onchange="onEloListFilterChange()"
                      >
                         <option value="all">Все типы</option>
-                        <option value="team">👥 Командные</option>
-                        <option value="individual">👤 Личные</option>
+                        <option value="team">Командные 👥</option>
+                        <option value="individual">Личные 👤</option>
                      </select>
                   </div>
                   <div class="filter-group">
@@ -4181,10 +4838,10 @@
                         onchange="onEloListFilterChange()"
                      >
                         <option value="all">Любой</option>
-                        <option value="has_final">🏁 С финалами</option>
+                        <option value="has_final">С финалами 🏁</option>
                         <option value="no_final">Без финалов</option>
-                        <option value="in_final">✅ Прошёл в финал</option>
-                        <option value="not_in_final">❌ Не прошёл в финал</option>
+                        <option value="in_final">Прошёл в финал ✅</option>
+                        <option value="not_in_final">Не прошёл в финал ❌</option>
                      </select>
                   </div>
                   <div class="filter-group">
@@ -4195,8 +4852,8 @@
                         onchange="onEloListFilterChange()"
                      >
                         <option value="all">Все игры</option>
-                        <option value="yes">✅ Просмотрено</option>
-                        <option value="no">☐ Не просмотрено</option>
+                        <option value="yes">Просмотрено ✅</option>
+                        <option value="no">Не просмотрено ☐</option>
                      </select>
                   </div>
                   <div class="filter-group">
@@ -4226,22 +4883,21 @@
                         class="filter-select"
                         onchange="onEloListFilterChange()"
                      >
-                        <option value="file">📅 По порядку (файл)</option>
-                        <option value="elo_desc">📊 ELO стола ↓</option>
-                        <option value="elo_asc">📊 ELO стола ↑</option>
-                        <option value="points_desc">⭐ По моим очкам ↓</option>
-                        <option value="date_new">🆕 Сначала новые</option>
-                        <option value="date_old">📜 Сначала старые</option>
+                        <option value="file">По порядку (файл) 📅</option>
+                        <option value="elo_desc">ELO стола ↓ 📊</option>
+                        <option value="elo_asc">ELO стола ↑ 📊</option>
+                        <option value="points_desc">По моим очкам ↓ ⭐</option>
+                        <option value="date_new">Сначала новые 🆕</option>
+                        <option value="date_old">Сначала старые 📜</option>
                      </select>
                   </div>
                   <div class="filter-group">
                      <label class="filter-label">&nbsp;</label>
                      <button
                         class="pill-btn"
-                        onclick="clearEloListFilters()"
-                        title="Сбросить все фильтры списка"
+                        onclick="clearEloListFilters()" data-tooltip="Сбросить все фильтры списка"
                      >
-                        ✕ Сбросить
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg> Сбросить
                      </button>
                   </div>
                </div>
@@ -4251,7 +4907,7 @@
                      <span class="tournament-header-inner">
                         <span class="tournament-title-group">
                            <span class="tournament-title" id="eloListTitle">
-                              🏆 Все игры
+                              <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg> Все игры
                            </span>
                         </span>
                         <span class="tournament-quick" id="eloListQuick"></span>
@@ -4269,7 +4925,7 @@
 <!-- SHERIFFS TAB -->
          <section id="tab-sheriffs" class="tab-panel hidden">
             <div class="section">
-               <h2 class="section-title">🕵️ Аналитика по шерифам</h2>               <div
+               <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-hat-glasses"></use></svg> Аналитика по шерифам</h2>               <div
                   style="
                      font-size: 0.9rem;
                      color: var(--text-secondary);
@@ -4285,7 +4941,7 @@
                      type="text"
                      id="sheriffSearch"
                      class="search-input"
-                     placeholder="🔍 Поиск игрока…"
+                     placeholder="Поиск игрока…"
                      oninput="onSheriffSearchInput()"
                    name="sheriffSearch" autocomplete="off" spellcheck="false" aria-label="Поиск игрока"/>
                   <div class="date-filter-box">
@@ -4295,7 +4951,7 @@
                            color: var(--text-secondary);
                            font-weight: 600;
                         "
-                        >📅</span
+                        ><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg></span
                      >
                      <input
                         type="date"
@@ -4317,10 +4973,9 @@
                      />
                      <button
                         class="pill-btn" aria-label="Сбросить даты"
-                        onclick="clearSheriffDateFilter()"
-                        title="Сбросить даты"
+                        onclick="clearSheriffDateFilter()" data-tooltip="Сбросить даты"
                      >
-                        ✕
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
                      </button>
                   </div>
                   <div class="date-filter-box">
@@ -4375,13 +5030,13 @@
                               colspan="6"
                               class="header-sheriff-vs-black no-sort"
                            >
-                              🕵️ Я шериф vs Чёрные ⬛
+                              <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-hat-glasses"></use></svg> Я шериф vs Чёрные ⬛
                            </th>
                            <th
                               colspan="6"
                               class="header-black-vs-sheriff no-sort"
                            >
-                              ⬛ Я чёрный vs Шериф 🕵️
+                              ⬛ Я чёрный vs Шериф <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-hat-glasses"></use></svg>
                            </th>
                         </tr>
                         <tr>
@@ -4467,7 +5122,7 @@
          <!-- JUDGES TAB -->
          <section id="tab-judges" class="tab-panel hidden">
             <div class="section">
-               <h2 class="section-title">🧑‍⚖️ Статистика по судьям</h2>               <div
+               <h2 class="section-title"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gavel"></use></svg> Статистика по судьям</h2>               <div
                   style="
                      font-size: 0.9rem;
                      color: var(--text-secondary);
@@ -4484,7 +5139,7 @@
                      type="text"
                      id="judgeSearch"
                      class="search-input"
-                     placeholder="🔍 Поиск судьи…"
+                     placeholder="Поиск судьи…"
                      oninput="onJudgeSearchInput()"
                    name="judgeSearch" autocomplete="off" spellcheck="false" aria-label="Поиск судьи"/>
                   <div class="date-filter-box">
@@ -4494,7 +5149,7 @@
                            color: var(--text-secondary);
                            font-weight: 600;
                         "
-                        >📅</span
+                        ><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg></span
                      >
                      <input
                         type="date"
@@ -4516,10 +5171,9 @@
                      />
                      <button
                         class="pill-btn" aria-label="Сбросить даты"
-                        onclick="clearJudgeDateFilter()"
-                        title="Сбросить даты"
+                        onclick="clearJudgeDateFilter()" data-tooltip="Сбросить даты"
                      >
-                        ✕
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
                      </button>
                   </div>
                   <div class="date-filter-box">
@@ -4712,6 +5366,16 @@
          const fmtScore = (v) => scoreFormatter.format(v);
          const fmt1 = (v) => oneDecimalFormatter.format(v);
          const shortDateFormatter = new Intl.DateTimeFormat("ru-RU", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
+         const icon = (n) => '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-' + n + '"></use></svg>';
+         const ICON_CHECK = icon("circle-check");
+         const ICON_SQUARE = icon("square");
+         function cssVar(name) {
+            return getComputedStyle(document.body).getPropertyValue(name).trim();
+         }
+         function roleChartColors(key) {
+            const solid = cssVar("--role-" + key) || "#3b82f6";
+            return { solid, soft: solid + "2e" };
+         }
          function showLoading(text) {
             document.getElementById("loadingText").textContent = text;
             document
@@ -4721,6 +5385,32 @@
          function hideLoading() {
             document.getElementById("loadingIndicator").classList.add("hidden");
          }
+         function animateCount(el, value) {
+            if (!el) return;
+            const target = Number(value) || 0;
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduce || !target) {
+               el.textContent = fmtInt(target);
+               return;
+            }
+            const start = performance.now();
+            const duration = 650;
+            const tick = (now) => {
+               const p = Math.min(1, (now - start) / duration);
+               const eased = 1 - Math.pow(1 - p, 3);
+               el.textContent = fmtInt(Math.round(target * eased));
+               if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+         }
+         function showVizSkeleton() {
+            const container = document.getElementById("tournamentsContainer");
+            if (!container) return;
+            container.setAttribute("aria-busy", "true");
+            container.innerHTML = Array.from({ length: 4 }, () =>
+               '<div class="skeleton-card" aria-hidden="true"><div class="skel-line short"></div><div class="skel-line"></div><div class="skel-line"></div><div class="skel-line short"></div></div>',
+            ).join("");
+         }
          function showError(msg) {
             document.getElementById("errorContainer").innerHTML =
                `<div class="error-msg" role="alert">${msg}</div>`;
@@ -4728,7 +5418,7 @@
          function renderPlayerNameLink(el, name, url) {
             if (!el) return;
             if (url) {
-               el.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="player-link">${escapeHtml(name)}<span class="ext-icon">↗</span></a>`;
+               el.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="player-link">${escapeHtml(name)}<span class="ext-icon">${icon("arrow-up-right")}</span></a>`;
             } else {
                el.textContent = name;
             }
@@ -4776,9 +5466,9 @@
             );
          }
          function getPlayIcon(t) {
-            if (t === "y") return "🌟";
-            if (t === "r") return "🔻";
-            if (FIRST_KILL_PLAY_TYPES.includes(t)) return "💀";
+            if (t === "y") return icon("sparkles");
+            if (t === "r") return icon("thumbs-down");
+            if (FIRST_KILL_PLAY_TYPES.includes(t)) return icon("skull");
             return "";
          }
          function isRed(role) {
@@ -4948,13 +5638,14 @@
             );
          }
          function copyTournamentName(text, btn) {
+            const originalHtml = btn ? btn.innerHTML : "";
             const done = () => {
                if (!btn) return;
                btn.classList.add("copied");
-               btn.textContent = "✓";
+               btn.innerHTML = '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>';
                setTimeout(() => {
                   btn.classList.remove("copied");
-                  btn.textContent = "📋";
+                  btn.innerHTML = originalHtml;
                }, 1200);
             };
             if (navigator.clipboard && navigator.clipboard.writeText)
@@ -5149,11 +5840,11 @@
          }
          function watchedBtnHtml(gameKey, isWatched) {
             const label = isWatched ? "Просмотрено" : "Отметить";
-            const icon = isWatched ? "✅" : "☐";
+            const icon = isWatched ? ICON_CHECK : ICON_SQUARE;
             const title = isWatched
                ? "Снять отметку о просмотре"
                : "Отметить как просмотренную";
-            return `<button class="watched-btn ${isWatched ? "is-watched" : ""}" type="button" title="${title}" data-game-key="${escapeHtml(gameKey)}" onclick="event.preventDefault();event.stopPropagation();toggleGameWatched(this.dataset.gameKey,this);return false;"><span class="watch-icon">${icon}</span><span class="watch-label">${label}</span></button>`;
+            return `<button class="watched-btn ${isWatched ? "is-watched" : ""}" type="button" data-tooltip="${title}" data-game-key="${escapeHtml(gameKey)}" onclick="event.preventDefault();event.stopPropagation();toggleGameWatched(this.dataset.gameKey,this);return false;"><span class="watch-icon">${icon}</span><span class="watch-label">${label}</span></button>`;
          }
          function toggleGameWatched(gameKey, btn) {
             if (!state.watchedGames) state.watchedGames = {};
@@ -5167,7 +5858,7 @@
                if (el.classList.contains("watched-btn")) {
                   el.classList.toggle("is-watched", isWatched);
                   const icon = el.querySelector(".watch-icon");
-                  if (icon) icon.textContent = isWatched ? "✅" : "☐";
+                  if (icon) icon.innerHTML = isWatched ? ICON_CHECK : ICON_SQUARE;
                   const label = el.querySelector(".watch-label");
                   if (label)
                      label.textContent = isWatched
@@ -5279,7 +5970,7 @@
                if (el.classList.contains("watched-btn")) {
                   el.classList.toggle("is-watched", isWatched);
                   const icon = el.querySelector(".watch-icon");
-                  if (icon) icon.textContent = isWatched ? "✅" : "☐";
+                  if (icon) icon.innerHTML = isWatched ? ICON_CHECK : ICON_SQUARE;
                   const label = el.querySelector(".watch-label");
                   if (label)
                      label.textContent = isWatched ? "Просмотрено" : "Отметить";
@@ -5311,7 +6002,7 @@
                   .forEach((b) => {
                      b.classList.remove("is-watched");
                      const icon = b.querySelector(".watch-icon");
-                     if (icon) icon.textContent = "☐";
+                     if (icon) icon.innerHTML = ICON_SQUARE;
                      const label = b.querySelector(".watch-label");
                      if (label) label.textContent = "Отметить";
                   });
@@ -5412,7 +6103,7 @@
             const done = () => {
                if (!btn) return;
                btn.classList.add("copied");
-               btn.innerHTML = btn.dataset.originalHtml.replace(/^(\S+)/, "✓");
+               btn.innerHTML = '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>';
                setTimeout(() => {
                   btn.classList.remove("copied");
                   btn.innerHTML = btn.dataset.originalHtml;
@@ -5534,7 +6225,7 @@
                   btn.style.visibility = "hidden";
                });
             const isDark = document.body.classList.contains("dark-mode");
-            const bgColor = isDark ? "#090d16" : "#f1f5f9";
+            const bgColor = cssVar("--bg-color") || (isDark ? "#090d16" : "#f1f5f9");
             try {
                await new Promise((r) => setTimeout(r, 60));
                const canvas = await html2canvas(detailsEl, {
@@ -5571,7 +6262,7 @@
             const canvasEl = chart.canvas;
             const container = canvasEl.parentElement || canvasEl;
             const isDark = document.body.classList.contains("dark-mode");
-            const bg = isDark ? "#0d1424" : "#ffffff";
+            const bg = cssVar("--surface-1") || (isDark ? "#0d1424" : "#ffffff");
             const safePlayer =
                (state.targetPlayer || "player")
                   .replace(/[^\wа-яА-ЯёЁ]/g, "_")
@@ -5581,10 +6272,10 @@
             const btn = document.querySelector(
                `.chart-export-btn[onclick*="'${chartKey}'"]`,
             );
-            const originalText = btn ? btn.textContent : null;
+            const originalHtml = btn ? btn.innerHTML : null;
             if (btn) {
                btn.disabled = true;
-               btn.textContent = "⏳ Готовим...";
+               btn.innerHTML = '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-hourglass"></use></svg> Готовим…';
             }
 
             try {
@@ -5612,9 +6303,9 @@
                console.error("Chart PNG export error:", err);
                alert("Ошибка экспорта: " + err.message);
             } finally {
-               if (btn && originalText !== null) {
+               if (btn && originalHtml !== null) {
                   btn.disabled = false;
-                  btn.textContent = originalText;
+                  btn.innerHTML = originalHtml;
                }
             }
          }
@@ -5743,6 +6434,7 @@
                if (Array.isArray(t.games)) total += t.games.length;
             });
             showLoading(`Обработка 0/${total} игр…`);
+            showVizSkeleton();
             const flatGames = [];
             let processed = 0;
             for (const t of data) {
@@ -5891,7 +6583,10 @@
                ["eloRole", "eloGamesRoleFilter", "all"],
                ["ggMode", "ggChartMode", "yearly"],
                ["listResult", "eloListResult", "all"],
-               ["listRole", "eloListRole", "all"],
+               ["listPeaceful", "eloListPeaceful", "all"],
+                ["listSheriff", "eloListSheriff", "all"],
+                ["listMafia", "eloListMafia", "all"],
+                ["listDon", "eloListDon", "all"],
                ["listPlayer", "eloListPlayerSearch", ""],
                ["listTournament", "eloListTournamentSearch", ""],
                ["listQuality", "eloListQuality", "all"],
@@ -6092,6 +6787,19 @@
             btn.addEventListener("click", () => switchTab(btn.dataset.tab));
          });
 
+         function moveTabIndicator() {
+            const nav = document.getElementById("tabsNav");
+            const active = nav?.querySelector(".tab-btn.active");
+            const indicator = nav?.querySelector(".tab-indicator");
+            if (!nav || !active || !indicator || nav.classList.contains("hidden"))
+               return;
+            indicator.style.width = active.offsetWidth + "px";
+            indicator.style.height = active.offsetHeight + "px";
+            indicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+            indicator.style.opacity = "1";
+         }
+         window.addEventListener("resize", () => requestAnimationFrame(moveTabIndicator));
+         document.fonts?.ready.then(() => requestAnimationFrame(moveTabIndicator));
          function switchTab(name) {
             state.currentTab = name;
             document
@@ -6104,6 +6812,7 @@
                .forEach((p) =>
                   p.classList.toggle("hidden", p.id !== "tab-" + name),
                );
+            requestAnimationFrame(moveTabIndicator);
             if (name === "analytics")
                setTimeout(() => renderAnalyticsCharts(), 50);
             if (name === "elo-games") setTimeout(() => renderEloGamesList(), 50);
@@ -6120,10 +6829,14 @@
             const totalTournaments = state.rawData.filter(
                (t) => Array.isArray(t.games) && t.games.length > 0,
             ).length;
-            document.getElementById("statTournaments").textContent =
-               totalTournaments;
-            document.getElementById("statGames").textContent =
-               state.flatGames.length;
+            animateCount(
+               document.getElementById("statTournaments"),
+               totalTournaments,
+            );
+            animateCount(
+               document.getElementById("statGames"),
+               state.flatGames.length,
+            );
             renderPlayerNameLink(
                document.getElementById("statPlayer"),
                state.targetPlayer,
@@ -6665,6 +7378,7 @@
          // =====================================================================
          function renderTournaments() {
             const container = document.getElementById("tournamentsContainer");
+            container.removeAttribute("aria-busy");
             container.innerHTML = "";
             if (!state.rawData.length) return;
 
@@ -7020,9 +7734,9 @@
       <summary>
         <span class="tournament-header-inner">
           <span class="tournament-title-group">
-            <a href="${tournamentUrl}" target="_blank" class="tournament-title" title="${escapeHtml(tournamentFullName)}" onclick="event.stopPropagation()">🏆 ${tournamentFullName} ↗</a>
-            <button class="copy-btn" type="button" title="Скопировать: ${tournamentNameEsc}" aria-label="Скопировать название турнира" data-tournament-name="${tournamentNameEsc}" onclick="event.preventDefault();event.stopPropagation();copyTournamentName(this.dataset.tournamentName,this);return false;">📋</button>
-            <button class="copy-btn" type="button" title="Экспорт PNG" aria-label="Экспорт турнира в PNG" onclick="event.preventDefault();event.stopPropagation();exportTournamentToPng(this.closest('details'));return false;">📷</button>
+            <a href="${tournamentUrl}" target="_blank" class="tournament-title" title="${escapeHtml(tournamentFullName)}" onclick="event.stopPropagation()">${icon("trophy")} ${tournamentFullName} ${icon("arrow-up-right")}</a>
+            <button class="copy-btn" type="button" data-tooltip="Скопировать: ${tournamentNameEsc}" aria-label="Скопировать название турнира" data-tournament-name="${tournamentNameEsc}" onclick="event.preventDefault();event.stopPropagation();copyTournamentName(this.dataset.tournamentName,this);return false;">${icon("copy")}</button>
+            <button class="copy-btn" type="button" data-tooltip="Экспорт PNG" aria-label="Экспорт турнира в PNG" onclick="event.preventDefault();event.stopPropagation();exportTournamentToPng(this.closest('details'));return false;">${icon("camera")}</button>
           </span>
           <span class="tournament-quick">${quickHtml}</span>
         </span>
@@ -7070,7 +7784,7 @@
                   );
                   const watchedInfo =
                      watchedCount > 0
-                        ? ` · ✅ просмотрено: <b>${watchedCount}</b> из ${totalGames}`
+                        ? ` · ${icon("circle-check")} просмотрено: <b>${watchedCount}</b> из ${totalGames}`
                         : "";
                   infoEl.innerHTML = `Найдено: <b>${totalGames}</b> ${pluralize(totalGames, "игра", "игры", "игр")} · <b>${totalTournaments}</b> ${pluralize(totalTournaments, "турнир", "турнира", "турниров")}${renderedInfo}${watchedInfo}${searchHint}`;
                }
@@ -7142,7 +7856,10 @@
                if (el) el.value = v;
             };
             setVal("eloListResult", "all");
-            setVal("eloListRole", "all");
+            setVal("eloListPeaceful", "all");
+             setVal("eloListSheriff", "all");
+             setVal("eloListMafia", "all");
+             setVal("eloListDon", "all");
             setVal("eloListPlayerSearch", "");
             setVal("eloListTournamentSearch", "");
             setVal("eloListQuality", "all");
@@ -7164,13 +7881,12 @@
          function readEloListFilters() {
             const val = (id, fallback = "all") =>
                document.getElementById(id)?.value || fallback;
-            const role = val("eloListRole");
             const filters = {
                result: val("eloListResult"),
-               peaceful: role === "peaceful" ? "yes" : "all",
-               sheriff: role === "sheriff" ? "yes" : "all",
-               mafia: role === "mafia" ? "yes" : "all",
-               don: role === "don" ? "yes" : "all",
+               peaceful: val("eloListPeaceful"),
+               sheriff: val("eloListSheriff"),
+               mafia: val("eloListMafia"),
+               don: val("eloListDon"),
                quality: val("eloListQuality"),
                leave: val("eloListLeave"),
                sheriffDeath: val("eloListSheriffDeath"),
@@ -7356,8 +8072,8 @@ function renderGameCard(game, tournament) {
    const myRoleKey = getRoleKey(myRole);
    const winnerTitle = getWinnerName(game, myRoleKey);
    const resultBadge = isWin
-      ? `<span class="badge" style="background:#d1fae5;color:#065f46;margin-left:auto;">✅ ${winnerTitle}</span>`
-      : `<span class="badge" style="background:#fee2e2;color:#991b1b;margin-left:auto;">❌ ${winnerTitle}</span>`;
+      ? `<span class="badge" style="background:#d1fae5;color:#065f46;margin-left:auto;">${icon("circle-check")} ${winnerTitle}</span>`
+      : `<span class="badge" style="background:#fee2e2;color:#991b1b;margin-left:auto;">${icon("circle-x")} ${winnerTitle}</span>`;
 
    const tableEloBadge = game.averageElo
       ? `<span class="badge" style="background:var(--accent-soft);color:var(--accent);font-size:0.7rem;padding:0.2rem 0.5rem;letter-spacing:0.03em;margin-left:0.15rem;" title="Среднее ELO стола">📊 ${game.averageElo}</span>`
@@ -7377,13 +8093,13 @@ function renderGameCard(game, tournament) {
       hasFinalStage,
    );
    const copyBtn = copyText
-      ? `<button class="copy-btn game-copy-btn" type="button" title="Скопировать: ${escapeHtml(copyText)}" aria-label="Скопировать информацию об игре" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();copyGameInfo(this.dataset.copyText,this);return false;">📋</button>`
+      ? `<button class="copy-btn game-copy-btn" type="button" data-tooltip="Скопировать: ${escapeHtml(copyText)}" aria-label="Скопировать информацию об игре" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();copyGameInfo(this.dataset.copyText,this);return false;">${icon("copy")}</button>`
       : "";
    const searchBtn = copyText
-      ? `<button class="copy-btn game-copy-btn" type="button" title="Найти в браузере" aria-label="Найти игру в браузере" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();searchGameInBrowser(this.dataset.copyText,this);return false;">🔍</button>`
+      ? `<button class="copy-btn game-copy-btn" type="button" data-tooltip="Найти в браузере" aria-label="Найти игру в браузере" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();searchGameInBrowser(this.dataset.copyText,this);return false;">${icon("search")}</button>`
       : "";
    const linkBtn = tournament.url
-      ? `<button class="copy-btn game-copy-btn" type="button" title="Открыть турнир" aria-label="Открыть турнир" data-tourn-url="${escapeHtml(tournament.url)}" data-game-num="${escapeHtml(String(game.gameNumber || ""))}" onclick="event.preventDefault();event.stopPropagation();openGameInTournament(this.dataset.tournUrl, this.dataset.gameNum);return false;">🔗</button>`
+      ? `<button class="copy-btn game-copy-btn" type="button" data-tooltip="Открыть турнир" aria-label="Открыть турнир" data-tourn-url="${escapeHtml(tournament.url)}" data-game-num="${escapeHtml(String(game.gameNumber || ""))}" onclick="event.preventDefault();event.stopPropagation();openGameInTournament(this.dataset.tournUrl, this.dataset.gameNum);return false;">${icon("link")}</button>`
       : "";
    const vkQuery = buildVkSearchQuery(
       tournament.tournament,
@@ -7395,7 +8111,7 @@ function renderGameCard(game, tournament) {
       hasFinalStage,
    );
    const vkBtn = vkQuery
-      ? `<button class="copy-btn game-copy-btn" type="button" title="Найти в VK: ${escapeHtml(vkQuery)}" aria-label="Найти видео игры во VK" data-vk-query="${escapeHtml(vkQuery)}" onclick="event.preventDefault();event.stopPropagation();searchVkVideo(this.dataset.vkQuery,this);return false;">📹</button>`
+      ? `<button class="copy-btn game-copy-btn" type="button" data-tooltip="Найти в VK: ${escapeHtml(vkQuery)}" aria-label="Найти видео игры во VK" data-vk-query="${escapeHtml(vkQuery)}" onclick="event.preventDefault();event.stopPropagation();searchVkVideo(this.dataset.vkQuery,this);return false;">${icon("video")}</button>`
       : "";
    const judgeHtml = game.tableJudge
       ? `<div class="game-judge-centered">👨‍⚖️ Судья: ${escapeHtml(game.tableJudge)}</div>`
@@ -7434,7 +8150,7 @@ ${judgeHtml}
                const lhStatus = isFk ? getPlayerLhStatus(p, game) : null;
                const lgClass =
                   !hidePlayInfo && isFk ? getLhClass(lhStatus) : "";
-               const icon = hidePlayInfo ? "" : getPlayIcon(playType);
+               const playIcon = hidePlayInfo ? "" : getPlayIcon(playType);
                const points = p.points !== undefined ? p.points : 0;
                const pointsStr = points > 0 ? `+${points}` : `${points}`;
                const roleTooltip = `Роль: ${p.role || "—"}${isFk && lhStatus ? ` | ЛХ: ${lhStatus}` : ""}`;
@@ -7465,10 +8181,10 @@ ${judgeHtml}
                   !hideThis && game && isGivenPlayerLosingMvp(game, p);
                let mvpBadgeHtml = "";
                if (isMvp)
-                  mvpBadgeHtml = `<span class="mvp-badge-inline" title="MVP игры">👑 MVP</span>`;
+                  mvpBadgeHtml = `<span class="mvp-badge-inline" title="MVP игры">${icon("crown")} MVP</span>`;
                else if (isLosingMvp)
-                  mvpBadgeHtml = `<span class="losing-mvp-badge-inline" title="MVP проигравшей команды">🥈 MVP</span>`;
-               html += `<li class="player-item"><span class="player-tag ${roleClass} ${youClass} ${lgClass}${scoreTooltip ? " has-tooltip" : ""}" ${title} data-tooltip-title="${roleTooltip}">${scoreTooltip}<span class="player-name-wrapper">${p.name}${mvpBadgeHtml}${icon ? `<span class="play-icon">${icon}</span>` : ""}</span>${pointsHtml}</span></li>`;
+                  mvpBadgeHtml = `<span class="losing-mvp-badge-inline" title="MVP проигравшей команды">${icon("medal")} MVP</span>`;
+               html += `<li class="player-item"><span class="player-tag ${roleClass} ${youClass} ${lgClass}${scoreTooltip ? " has-tooltip" : ""}" ${title} data-tooltip-title="${roleTooltip}">${scoreTooltip}<span class="player-name-wrapper">${p.name}${mvpBadgeHtml}${playIcon ? `<span class="play-icon">${playIcon}</span>` : ""}</span>${pointsHtml}</span></li>`;
             });
             html += "</ol>";
             return html;
@@ -7709,7 +8425,7 @@ s.games.push({
                state.targetPlayer,
                state.playerUrl,
             );
-            document.getElementById("anTotalGames").textContent = totalGames;
+            animateCount(document.getElementById("anTotalGames"), totalGames);
             document.getElementById("anWinrate").textContent =
                totalGames > 0
                   ? fmtPct(totalWins / totalGames)
@@ -7812,18 +8528,8 @@ s.games.push({
                               counts.mafia,
                               counts.don,
                            ],
-                           backgroundColor: [
-                              "#fee2e2",
-                              "#fef3c7",
-                              "#e2e8f0",
-                              "#ede9fe",
-                           ],
-                           borderColor: [
-                              "#fca5a5",
-                              "#fdba74",
-                              "#94a3b8",
-                              "#c4b5fd",
-                           ],
+                           backgroundColor: ["peaceful", "sheriff", "mafia", "don"].map((k) => roleChartColors(k).soft),
+                           borderColor: ["peaceful", "sheriff", "mafia", "don"].map((k) => roleChartColors(k).solid),
                            borderWidth: 1.5,
                         },
                      ],
@@ -7940,28 +8646,28 @@ s.games.push({
             const roleCfg = {
                don: {
                   label: "Дон",
-                  color: "#8b5cf6",
-                  bg: "rgba(139, 92, 246, 0.25)",
+                  color: cssVar('--role-don'),
+                  bg: cssVar('--role-don') + '40',
                },
                sheriff: {
                   label: "Шериф",
-                  color: "#f59e0b",
-                  bg: "rgba(245, 158, 11, 0.25)",
+                  color: cssVar('--role-sheriff'),
+                  bg: cssVar('--role-sheriff') + '40',
                },
                mafia: {
                   label: "Мафия",
-                  color: "#64748b",
-                  bg: "rgba(100, 116, 139, 0.25)",
+                  color: cssVar('--role-mafia'),
+                  bg: cssVar('--role-mafia') + '40',
                },
                peaceful: {
                   label: "Мирный",
-                  color: "#ef4444",
-                  bg: "rgba(239, 68, 68, 0.25)",
+                  color: cssVar('--role-peaceful'),
+                  bg: cssVar('--role-peaceful') + '40',
                },
             }[selectedRole] || {
                label: "Роль",
-               color: "#8b5cf6",
-               bg: "rgba(139, 92, 246, 0.25)",
+               color: cssVar('--role-don'),
+               bg: cssVar('--role-don') + '40',
             };
             const analyticsGames = getAnalyticsFlatGames();
             const allMetrics = computeRadarMetrics(analyticsGames);
@@ -8001,8 +8707,8 @@ s.games.push({
                            allMetrics.firstKillRate,
                            allMetrics.goodRate,
                         ],
-                        borderColor: "#3b82f6",
-                        backgroundColor: "rgba(59, 130, 246, 0.15)",
+                        borderColor: cssVar('--accent'),
+                        backgroundColor: cssVar('--accent') + '26',
                         pointBackgroundColor: "#3b82f6",
                         borderWidth: 2,
                         _metrics: allMetrics,
@@ -8285,9 +8991,9 @@ s.games.push({
                            : "Изменение ELO по турнирам",
                         data: dataValues,
                         borderColor: isCumulative
-                           ? "#10b981"
+                           ? cssVar('--success')
                            : allPoints.map((p) =>
-                                p.delta >= 0 ? "#10b981" : "#ef4444",
+                                p.delta >= 0 ? cssVar('--success') : cssVar('--danger'),
                              ),
                         backgroundColor: isCumulative
                            ? "rgba(16, 185, 129, 0.12)"
@@ -8359,13 +9065,15 @@ s.games.push({
             don: "Дон",
             other: "Другое",
          };
-         const ELO_ROLE_COLORS = {
-            peaceful: "#ef4444",
-            sheriff: "#f59e0b",
-            mafia: "#64748b",
-            don: "#8b5cf6",
-            other: "#94a3b8",
-         };
+         function getEloRoleColors() {
+            return {
+               peaceful: cssVar("--role-peaceful"),
+               sheriff: cssVar("--role-sheriff"),
+               mafia: cssVar("--role-mafia"),
+               don: cssVar("--role-don"),
+               other: cssVar("--text-muted"),
+            };
+         }
          function renderEloCompareCards() {
             const grid = document.getElementById("eloCompareGrid");
             if (!grid) return;
@@ -8423,7 +9131,7 @@ s.games.push({
                </div>`;
             grid.innerHTML =
                card(
-                  "👤",
+                  icon("user"),
                   "ELO профиля",
                   fmt(profileElo),
                   "var(--accent)",
@@ -8441,7 +9149,7 @@ s.games.push({
                      : "Нет данных elo_delta",
                ) +
                card(
-                  "🏆",
+                  icon("trophy"),
                   "Ср. ELO турниров",
                   fmt(avgTourElo),
                   "var(--accent)",
@@ -8450,7 +9158,7 @@ s.games.push({
                      : "Нет данных elo_average",
                ) +
                card(
-                  "📊",
+                  icon("chart-column"),
                   "Ср. ELO столов",
                   fmt(avgTableElo),
                   "var(--accent)",
@@ -8459,14 +9167,14 @@ s.games.push({
                      : "Нет данных averageElo",
                ) +
                card(
-                  "⚖️",
+                  icon("scale"),
                   "Профиль − турниры",
                   fmtSigned(diff),
                   valColor(diff),
                   `${fmt(profileElo)} − ${fmt(avgTourElo)}`,
                ) +
                card(
-                  "🧮",
+                  icon("calculator"),
                   "Δ ELO за период",
                   fmtSigned(periodDelta),
                   valColor(periodDelta),
@@ -8505,8 +9213,8 @@ s.games.push({
                         {
                            label: "Личный ELO (накоп.)",
                            data: entries.map((e) => e.cumulative),
-                           borderColor: "#10b981",
-                           backgroundColor: "rgba(16,185,129,.12)",
+                           borderColor: cssVar('--success'),
+                           backgroundColor: cssVar('--success') + '1f',
                            fill: true,
                            tension: 0.3,
                            borderWidth: 2,
@@ -8516,8 +9224,8 @@ s.games.push({
                         {
                            label: "ELO турнира (elo_average)",
                            data: entries.map((e) => e.eloAverage),
-                           borderColor: "#6366f1",
-                           backgroundColor: "rgba(99,102,241,.12)",
+                           borderColor: cssVar('--accent'),
+                           backgroundColor: cssVar('--accent') + '1f',
                            borderDash: [5, 4],
                            spanGaps: true,
                            tension: 0.2,
@@ -8611,8 +9319,8 @@ s.games.push({
                {
                   label: "Оценка ELO по играм",
                   data: games.map((g) => g.cumulative),
-                  borderColor: "#10b981",
-                  backgroundColor: "rgba(16,185,129,.1)",
+                  borderColor: cssVar('--success'),
+                  backgroundColor: cssVar('--success') + '1a',
                   fill: true,
                   tension: 0.2,
                   borderWidth: 2,
@@ -8624,7 +9332,7 @@ s.games.push({
                datasets.push({
                   label: "ELO профиля",
                   data: games.map(() => profileElo),
-                  borderColor: "#6366f1",
+                  borderColor: cssVar('--accent'),
                   borderDash: [6, 4],
                   borderWidth: 1.5,
                   pointRadius: 0,
@@ -8745,7 +9453,7 @@ s.games.push({
                peaceful: "🟥",
                sheriff: "🕵️",
                mafia: "⬛",
-               don: "👑",
+               don: icon("crown"),
                other: "🎭",
             };
             const roleLabelOf = (k) =>
@@ -9018,10 +9726,10 @@ s.games.push({
                            label: "Вклад ELO (оценка)",
                            data: values,
                            backgroundColor: active.map(
-                              (k) => ELO_ROLE_COLORS[k] + "cc",
+                              (k) => getEloRoleColors()[k] + "cc",
                            ),
                            borderColor: active.map(
-                              (k) => ELO_ROLE_COLORS[k],
+                              (k) => getEloRoleColors()[k],
                            ),
                            borderWidth: 1.5,
                            borderRadius: 6,
@@ -9219,7 +9927,7 @@ s.games.push({
                         const yLine = yScale.getPixelForValue(top12),
                            halfW = bar.width / 2;
 
-                        ctx.strokeStyle = "#f59e0b";
+                        ctx.strokeStyle = cssVar('--warning');
                         ctx.lineWidth = 2.5;
                         ctx.setLineDash([5, 3]);
                         ctx.beginPath();
@@ -9231,7 +9939,7 @@ s.games.push({
                         const diff = total - top12;
                         if (Math.abs(diff) > 0.01) {
                            ctx.font = "700 10px Inter, sans-serif";
-                           ctx.fillStyle = "#d97706";
+                           ctx.fillStyle = cssVar('--warning');
                            const label =
                               "★12: " + (top12 > 0 ? "+" : "") + top12;
                            const textWidth = ctx.measureText(label).width;
@@ -9273,11 +9981,11 @@ s.games.push({
                            data: values,
                            backgroundColor: values.map((v) =>
                               v >= 0
-                                 ? "rgba(16,185,129,.65)"
-                                 : "rgba(239,68,68,.65)",
+                                 ? cssVar('--success') + 'a6'
+                                 : cssVar('--danger') + 'a6',
                            ),
                            borderColor: values.map((v) =>
-                              v >= 0 ? "#10b981" : "#ef4444",
+                              v >= 0 ? cssVar('--success') : cssVar('--danger'),
                            ),
                            borderWidth: 1.5,
                            borderRadius: 6,
@@ -9391,16 +10099,16 @@ s.games.push({
                            const top = isTop12Arr[i];
                            if (v >= 0)
                               return top
-                                 ? "rgba(245,158,11,.9)"
-                                 : "rgba(16,185,129,.3)";
+                                 ? cssVar('--warning') + 'e6'
+                                 : cssVar('--success') + '4d';
                            return top
-                              ? "rgba(239,68,68,.9)"
-                              : "rgba(239,68,68,.28)";
+                              ? cssVar('--danger') + 'e6'
+                              : cssVar('--danger') + '47';
                         }),
                         borderColor: values.map((v, i) => {
                            const top = isTop12Arr[i];
-                           if (v >= 0) return top ? "#d97706" : "#10b981";
-                           return top ? "#dc2626" : "#f87171";
+                           if (v >= 0) return top ? cssVar('--warning') : cssVar('--success');
+                           return top ? cssVar('--danger') : cssVar('--danger');
                         }),
                         borderWidth: values.map((_, i) =>
                            isTop12Arr[i] ? 2.5 : 1,
@@ -9531,19 +10239,19 @@ s.games.push({
                            v === null
                               ? "rgba(148,163,184,.25)"
                               : v >= 60
-                                ? "rgba(16,185,129,.75)"
+                                ? cssVar('--success') + 'bf'
                                 : v <= 40
-                                  ? "rgba(239,68,68,.75)"
-                                  : "rgba(245,158,11,.75)",
+                                  ? cssVar('--danger') + 'bf'
+                                  : cssVar('--warning') + 'bf',
                         ),
                         borderColor: values.map((v) =>
                            v === null
                               ? "#94a3b8"
                               : v >= 60
-                                ? "#10b981"
+                                ? cssVar('--success')
                                 : v <= 40
-                                  ? "#ef4444"
-                                  : "#f59e0b",
+                                  ? cssVar('--danger')
+                                  : cssVar('--warning'),
                         ),
                         borderWidth: 1.5,
                         borderRadius: 6,
@@ -9714,8 +10422,8 @@ s.games.push({
                      {
                         label: "Винрейт %",
                         data: values,
-                        borderColor: "#3b82f6",
-                        backgroundColor: "rgba(59,130,246,.12)",
+                        borderColor: cssVar('--accent'),
+                        backgroundColor: cssVar('--accent') + '1f',
                         fill: true,
                         tension: 0.3,
                         pointRadius: 4,
@@ -9843,28 +10551,28 @@ s.games.push({
 
             grid.innerHTML =
                card(
-                  "👑",
+                  icon("crown"),
                   "MVP игры",
                   `${mvpGames}`,
                   `<b>${pct(mvpGames, totalGames)}%</b> от ${totalGames} игр<br>побед в них: <b>${mvpWins}</b>`,
                   "var(--success)",
                ) +
                card(
-                  "🤝",
+                  icon("handshake"),
                   "Обычные игры (не MVP)",
                   `${normalGames}`,
                   `<b>${pct(normalGames, totalGames)}%</b> от ${totalGames} игр<br>побед в них: <b>${normalWins}</b>`,
                   "var(--accent)",
                ) +
                card(
-                  "💪",
+                  icon("biceps-flexed"),
                   "MVP проигравших",
                   `${losingMvpGames}`,
                   `<b>${pct(losingMvpGames, totalGames)}%</b> от ${totalGames} игр<br><b>${pct(losingMvpGames, totalLosses)}%</b> от ${totalLosses} поражений`,
                   "var(--danger)",
                ) +
                card(
-                  "🎯",
+                  icon("target"),
                   "MVP в победах",
                   `${mvpWins}`,
                   `<b>${pct(mvpWins, totalWins)}%</b> от ${totalWins} побед`,
@@ -9962,31 +10670,31 @@ s.games.push({
 
             grid.innerHTML =
                card(
-                  "📋",
+                  icon("copy"),
                   "Отбор",
                   `${qual.games} игр`,
                   `Винрейт: <b>${qualWR.toFixed(1)}%</b><br>Ср. балл: <b>${qualAvg.toFixed(2)}</b>`,
                ) +
                card(
-                  "🏆",
+                  icon("trophy"),
                   "Финал",
                   `${final.games} игр`,
                   `Винрейт: <b>${finalWR.toFixed(1)}%</b><br>Ср. балл: <b>${finalAvg.toFixed(2)}</b>`,
                ) +
                card(
-                  "📊",
+                  icon("chart-column"),
                   "Δ Винрейт (п.п.)",
                   fmtDelta(wrDelta),
                   `${qualWR.toFixed(1)}% → ${finalWR.toFixed(1)}%<br><span style="font-size:0.7rem;color:var(--text-muted);">разница в процентных пунктах</span>`,
                ) +
                card(
-                  "⭐",
+                  icon("star"),
                   "Δ Ср. балл",
                   fmtDelta(avgDelta),
                   `${qualAvg.toFixed(2)} → ${finalAvg.toFixed(2)}`,
                ) +
                card(
-                  "🗂",
+                  icon("archive"),
                   "Турниров с финалом",
                   `${tournamentsCount}`,
                   `из них <b>${inFinalCount}</b> в финале<br><span style="font-size:0.7rem;color:var(--text-muted);">${qual.games + final.games} игр суммарно</span>`,
@@ -10076,17 +10784,17 @@ s.games.push({
                            data: tournaments.map((t) => t.wr.toFixed(1)),
                            backgroundColor: tournaments.map((t) =>
                               t.wr >= 60
-                                 ? "rgba(16,185,129,.75)"
+                                 ? cssVar('--success') + 'bf'
                                  : t.wr <= 40
-                                   ? "rgba(239,68,68,.75)"
-                                   : "rgba(245,158,11,.75)",
+                                   ? cssVar('--danger') + 'bf'
+                                   : cssVar('--warning') + 'bf',
                            ),
                            borderColor: tournaments.map((t) =>
                               t.wr >= 60
-                                 ? "#10b981"
+                                 ? cssVar('--success')
                                  : t.wr <= 40
-                                   ? "#ef4444"
-                                   : "#f59e0b",
+                                   ? cssVar('--danger')
+                                   : cssVar('--warning'),
                            ),
                            borderWidth: 1.5,
                            borderRadius: 6,
@@ -10211,8 +10919,8 @@ s.games.push({
                      {
                         label: datasetLabel,
                         data: points.map((p) => p.wr.toFixed(1)),
-                        borderColor: "#3b82f6",
-                        backgroundColor: "rgba(59,130,246,.12)",
+                        borderColor: cssVar('--accent'),
+                        backgroundColor: cssVar('--accent') + '1f',
                         fill: true,
                         tension: 0.35,
                         pointRadius: isCumulative ? 1.5 : 0,
@@ -10984,7 +11692,7 @@ const item = {
       <input type="date" id="dateFromFilter" class="filter-select" onchange="applyGameFilter()">
       <input type="date" id="dateToFilter" class="filter-select" onchange="applyGameFilter()">
       <select id="typeFilter" class="filter-select" style="display:none;"><option value="all">Все типы</option></select>
-      <select id="resultFilter" class="filter-select" onchange="applyGameFilter()"><option value="all">Все результаты</option><option value="win">✅ Победы</option><option value="loss">❌ Поражения</option></select>
+      <select id="resultFilter" class="filter-select" onchange="applyGameFilter()"><option value="all">Все результаты</option><option value="win">Победы ✅</option><option value="loss">Поражения ❌</option></select>
     </div>
     <div id="modalGamesContainer"></div>`;
             applyGameFilter();
@@ -11238,7 +11946,7 @@ const item = {
                   const roleCells = (r, roleKey, roleLabel) =>
                      `<td>${gamesInner(r.games, maxes[roleKey], j.name, roleKey, roleLabel)}</td><td>${wrInner(r.wr, r.wins, r.games)}</td><td>${avgSpan(r.avgPoints)}</td>`;
                   return `<tr>
-        <td style="font-weight:600;text-align:left;">🧑‍⚖️ ${j.name}</td>
+        <td style="font-weight:600;text-align:left;">${icon("gavel")} ${j.name}</td>
         <td style="font-weight:700;">${gamesInner(j.total, maxes.total, j.name, "total", "Все игры")}</td>
         ${roleCells(j.roleStats.peaceful, "peaceful", "Мирный")}
         ${roleCells(j.roleStats.sheriff, "sheriff", "Шериф")}
@@ -11305,7 +12013,7 @@ const item = {
       <input type="date" id="dateFromFilter" class="filter-select" onchange="applyGameFilter()">
       <input type="date" id="dateToFilter" class="filter-select" onchange="applyGameFilter()">
       <select id="typeFilter" class="filter-select" style="display:none;"><option value="all">Все типы</option></select>
-      <select id="resultFilter" class="filter-select" onchange="applyGameFilter()"><option value="all">Все результаты</option><option value="win">✅ Победы</option><option value="loss">❌ Поражения</option></select>
+      <select id="resultFilter" class="filter-select" onchange="applyGameFilter()"><option value="all">Все результаты</option><option value="win">Победы ✅</option><option value="loss">Поражения ❌</option></select>
     </div>
     <div id="modalGamesContainer"></div>`;
             applyGameFilter();
@@ -11334,12 +12042,12 @@ const item = {
       <input type="date" id="dateToFilter" class="filter-select" onchange="applyGameFilter()">
       <select id="typeFilter" class="filter-select" onchange="applyGameFilter()">
         <option value="all" ${typeFilterValue === "all" ? "selected" : ""}>Все типы</option>
-        <option value="togetherRed" ${typeFilterValue === "togetherRed" ? "selected" : ""}>🟥 Вместе</option>
-        <option value="togetherBlack" ${typeFilterValue === "togetherBlack" ? "selected" : ""}>⬛ Вместе</option>
+        <option value="togetherRed" ${typeFilterValue === "togetherRed" ? "selected" : ""}>Вместе 🟥</option>
+        <option value="togetherBlack" ${typeFilterValue === "togetherBlack" ? "selected" : ""}>Вместе ⬛</option>
         <option value="oppositeTargetRed" ${typeFilterValue === "oppositeTargetRed" ? "selected" : ""}>Я 🟥 vs ⬛</option>
         <option value="oppositeTargetBlack" ${typeFilterValue === "oppositeTargetBlack" ? "selected" : ""}>Я ⬛ vs 🟥</option>
       </select>
-      <select id="resultFilter" class="filter-select" onchange="applyGameFilter()"><option value="all">Все результаты</option><option value="win">✅ Победы</option><option value="loss">❌ Поражения</option></select>
+      <select id="resultFilter" class="filter-select" onchange="applyGameFilter()"><option value="all">Все результаты</option><option value="win">Победы ✅</option><option value="loss">Поражения ❌</option></select>
     </div>
     <div id="modalGamesContainer"></div>`;
             applyGameFilter();
@@ -11405,7 +12113,7 @@ const item = {
                               : null;
                            const lgClass =
                               !hidePlayInfo && isFk ? getLhClass(lhStatus) : "";
-                           const icon = hidePlayInfo
+                           const playIcon = hidePlayInfo
                               ? ""
                               : getPlayIcon(playType);
                            const pts = p.points !== undefined ? p.points : 0;
@@ -11425,13 +12133,13 @@ const item = {
                               !hideThis && isGivenPlayerLosingMvp(g, p);
                            let mvpBadgeHtml = "";
                            if (isMvp)
-                              mvpBadgeHtml = `<span class="mvp-badge-inline" title="MVP игры">👑 MVP</span>`;
+                              mvpBadgeHtml = `<span class="mvp-badge-inline" title="MVP игры">${icon("crown")} MVP</span>`;
                            else if (isLosingMvp)
-                              mvpBadgeHtml = `<span class="losing-mvp-badge-inline" title="MVP проигравшей команды">🥈 MVP</span>`;
+                              mvpBadgeHtml = `<span class="losing-mvp-badge-inline" title="MVP проигравшей команды">${icon("medal")} MVP</span>`;
                            let titleText = `${p.name}${isYou ? " (Вы)" : ""}`;
                            if (isFk && lhStatus)
                               titleText += ` | ЛХ: ${lhStatus}`;
-                           return `<div class="composition-player ${roleClass} ${youClass} ${lgClass}"><div class="player-info" style="display:flex;align-items:center;gap:.4rem;flex:1;min-width:0;"><span class="player-num">${i + 1}.</span><span class="player-name-text" title="${titleText}">${p.name}${isYou ? " (Вы)" : ""}${mvpBadgeHtml}${icon ? " " + icon : ""}</span></div>${pointsHtml}</div>`;
+                           return `<div class="composition-player ${roleClass} ${youClass} ${lgClass}"><div class="player-info" style="display:flex;align-items:center;gap:.4rem;flex:1;min-width:0;"><span class="player-num">${i + 1}.</span><span class="player-name-text" title="${titleText}">${p.name}${isYou ? " (Вы)" : ""}${mvpBadgeHtml}${playIcon ? " " + playIcon : ""}</span></div>${pointsHtml}</div>`;
                         })
                         .join("") +
                      "</div>";
@@ -11442,8 +12150,8 @@ const item = {
                   const myRoleKey = getRoleKey(myRole);
                   const winnerTitle = getWinnerName(g, myRoleKey);
                   const winnerBadge = g.isWin
-                     ? `<span class="badge" style="background:#d1fae5;color:#065f46;">✅ ${winnerTitle}</span>`
-                     : `<span class="badge" style="background:#fee2e2;color:#991b1b;">❌ ${winnerTitle}</span>`;
+                     ? `<span class="badge" style="background:#d1fae5;color:#065f46;">${icon("circle-check")} ${winnerTitle}</span>`
+                     : `<span class="badge" style="background:#fee2e2;color:#991b1b;">${icon("circle-x")} ${winnerTitle}</span>`;
                   const myRoleBadge = myRole
                      ? `<span class="badge ${getRoleBadgeClass(myRole)}">${myRole}</span>`
                      : "";
@@ -11463,13 +12171,13 @@ const tableEloBadge = g.averageElo
                      g.hasFinalStage,
                   );
                   const copyBtn = copyText
-                     ? `<button class="copy-btn game-copy-btn" type="button" title="Скопировать" aria-label="Скопировать информацию об игре" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();copyGameInfo(this.dataset.copyText,this);return false;">📋</button>`
+                     ? `<button class="copy-btn game-copy-btn" type="button" data-tooltip="Скопировать" aria-label="Скопировать информацию об игре" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();copyGameInfo(this.dataset.copyText,this);return false;">${icon("copy")}</button>`
                      : "";
                   const searchBtn = copyText
-                     ? `<button class="copy-btn game-copy-btn" type="button" title="Найти" aria-label="Найти игру в браузере" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();searchGameInBrowser(this.dataset.copyText,this);return false;">🔍</button>`
+                     ? `<button class="copy-btn game-copy-btn" type="button" data-tooltip="Найти" aria-label="Найти игру в браузере" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();searchGameInBrowser(this.dataset.copyText,this);return false;">${icon("search")}</button>`
                      : "";
                   const linkBtn = g.tournamentUrl
-                     ? `<button class="copy-btn game-copy-btn" type="button" title="Открыть турнир" aria-label="Открыть турнир" data-tourn-url="${escapeHtml(g.tournamentUrl)}" data-game-num="${escapeHtml(String(g.gameNumber || ""))}" onclick="event.preventDefault();event.stopPropagation();openGameInTournament(this.dataset.tournUrl, this.dataset.gameNum);return false;">🔗</button>`
+                     ? `<button class="copy-btn game-copy-btn" type="button" data-tooltip="Открыть турнир" aria-label="Открыть турнир" data-tourn-url="${escapeHtml(g.tournamentUrl)}" data-game-num="${escapeHtml(String(g.gameNumber || ""))}" onclick="event.preventDefault();event.stopPropagation();openGameInTournament(this.dataset.tournUrl, this.dataset.gameNum);return false;">${icon("link")}</button>`
                      : "";
                   const vkQuery = buildVkSearchQuery(
                      g.tournamentName,
@@ -11481,7 +12189,7 @@ const tableEloBadge = g.averageElo
                      g.hasFinalStage,
                   );
                   const vkBtn = vkQuery
-                     ? `<button class="copy-btn game-copy-btn" type="button" title="Найти в VK: ${escapeHtml(vkQuery)}" aria-label="Найти видео игры во VK" data-vk-query="${escapeHtml(vkQuery)}" onclick="event.preventDefault();event.stopPropagation();searchVkVideo(this.dataset.vkQuery,this);return false;">📹</button>`
+                     ? `<button class="copy-btn game-copy-btn" type="button" data-tooltip="Найти в VK: ${escapeHtml(vkQuery)}" aria-label="Найти видео игры во VK" data-vk-query="${escapeHtml(vkQuery)}" onclick="event.preventDefault();event.stopPropagation();searchVkVideo(this.dataset.vkQuery,this);return false;">${icon("video")}</button>`
                      : "";
                   const judgeHtml = g.tableJudge
                      ? `<div class="game-judge-centered">👨‍⚖️ Судья: ${escapeHtml(g.tableJudge)}</div>`
@@ -11495,7 +12203,7 @@ const tableEloBadge = g.averageElo
 return `<div class="modal-game-card ${g.isWin ? "is-win" : "is-loss"}${watched ? " watched" : ""}" data-game-key="${escapeHtml(gameKey)}">
   <div class="modal-game-header">
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;">
-      <a href="${g.tournamentUrl || "#"}" target="_blank" class="modal-tournament-link">${g.tournamentName} ↗</a>
+      <a href="${g.tournamentUrl || "#"}" target="_blank" class="modal-tournament-link">${g.tournamentName} ${icon("arrow-up-right")}</a>
       ${dateStr}
       <span style="font-weight:600;color:var(--text-secondary);font-size:.8rem;display:inline-flex;align-items:center;gap:.35rem;">${gameInfoLeft}</span>
       ${tableEloBadge}
@@ -11675,24 +12383,31 @@ return `<div class="modal-game-card ${g.isWin ? "is-win" : "is-loss"}${watched ?
 
             function buildContent(el) {
                const title = el.getAttribute("data-tooltip-title") || "";
+               const text = el.getAttribute("data-tooltip") || "";
                const body = el.querySelector(".tq-tooltip-body");
                let html = "";
                if (title)
                   html += `<div class="custom-tooltip-title">${title}</div>`;
                if (body) html += body.innerHTML;
+               else if (text) html += `<div class="custom-tooltip-text">${text}</div>`;
                return html;
             }             function position(el) {
                 const rect = el.getBoundingClientRect();
                 const tooltipRect = tooltip.getBoundingClientRect();
                 const offset = 10;
                 let x = rect.left + (rect.width - tooltipRect.width) / 2;
-                let y = rect.bottom + offset;
-                if (x + tooltipRect.width > window.innerWidth - 8)
-                   x = window.innerWidth - tooltipRect.width - 8;
-                if (x < 8) x = 8;
-                if (y + tooltipRect.height > window.innerHeight - 8)
-                   y = rect.top - tooltipRect.height - offset;
-                if (y < 8) y = 8;
+                                 let y = rect.top - tooltipRect.height - offset;
+                 if (x + tooltipRect.width > window.innerWidth - 8)
+                    x = window.innerWidth - tooltipRect.width - 8;
+                 if (x < 8) x = 8;
+                 let above = true;
+                 if (y < 8) {
+                    y = rect.bottom + offset;
+                    above = false;
+                 }
+                 if (y + tooltipRect.height > window.innerHeight - 8)
+                    y = Math.max(8, window.innerHeight - tooltipRect.height - 8);
+                tooltip.classList.toggle("above", above);
                 tooltip.style.left = x + "px";
                 tooltip.style.top = y + "px";
              }
@@ -11718,14 +12433,14 @@ return `<div class="modal-game-card ${g.isWin ? "is-win" : "is-loss"}${watched ?
             }
 
             document.addEventListener("mouseover", (e) => {
-               const el = e.target.closest(".has-tooltip");
+               const el = e.target.closest(".has-tooltip, [data-tooltip]");
                if (!el) return;
                const from = e.relatedTarget;
                if (from && el.contains(from)) return;
                show(el, e);
             });
             document.addEventListener("mouseout", (e) => {
-               const el = e.target.closest(".has-tooltip");
+               const el = e.target.closest(".has-tooltip, [data-tooltip]");
                if (!el) return;
                const to = e.relatedTarget;
                if (to && el.contains(to)) return;
@@ -11737,7 +12452,7 @@ return `<div class="modal-game-card ${g.isWin ? "is-win" : "is-loss"}${watched ?
                   hide();
                   return;
                }
-               position(el);
+               position(currentTarget);
             });
             document.addEventListener(
                "scroll",
@@ -11754,18 +12469,50 @@ return `<div class="modal-game-card ${g.isWin ? "is-win" : "is-loss"}${watched ?
          const themeToggle = document.getElementById("themeToggle");
          if (localStorage.getItem("theme") === "dark") {
             document.body.classList.add("dark-mode");
-            themeToggle.textContent = "☀️ Светлая тема";
+            themeToggle.innerHTML = '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>Светлая тема';
          }
          themeToggle.addEventListener("click", () => {
             document.body.classList.toggle("dark-mode");
             const isDark = document.body.classList.contains("dark-mode");
-            themeToggle.textContent = isDark
-               ? "☀️ Светлая тема"
-               : "🌙 Тёмная тема";
+            themeToggle.innerHTML = isDark ? '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>Светлая тема' : '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>Тёмная тема';
             localStorage.setItem("theme", isDark ? "dark" : "light");
             if (state.flatGames.length && state.currentTab === "analytics")
                renderAnalyticsCharts();
          });
-      </script>
+      
+          function syncRolePickerFromHidden(picker) {
+             const ids = picker.dataset.rolePicker === "viz" ? ["filterPeaceful", "filterSheriffRole", "filterMafia", "filterDon"] : ["eloListPeaceful", "eloListSheriff", "eloListMafia", "eloListDon"];
+             const roles = ["peaceful", "sheriff", "mafia", "don"];
+             const selected = ids.map((id, index) => document.getElementById(id)?.value === "yes" ? roles[index] : null).filter(Boolean);
+             picker.querySelectorAll(".role-picker-option").forEach((item) => item.classList.toggle("is-selected", item.dataset.role === "all" ? selected.length === 0 : selected.includes(item.dataset.role)));
+             picker.querySelector(".role-picker-trigger").textContent = selected.length ? `Роли: ${selected.length}` : "Роли: Все";
+          }
+          function toggleRolePicker(trigger) {
+             const picker = trigger.closest(".role-picker");
+             const open = picker.classList.toggle("is-open");
+             trigger.setAttribute("aria-expanded", String(open));
+          }
+          function selectRolePickerOption(option) {
+             const picker = option.closest(".role-picker");
+             const allOptions = [...picker.querySelectorAll(".role-picker-option")];
+             const role = option.dataset.role;
+             let selected = allOptions.filter((item) => item.classList.contains("is-selected")).map((item) => item.dataset.role).filter((value) => value !== "all");
+             if (role === "all") selected = [];
+             else {
+                selected = selected.includes(role) ? selected.filter((value) => value !== role) : [...selected, role];
+                if (selected.length === 4) selected = [];
+             }
+             allOptions.forEach((item) => item.classList.toggle("is-selected", item.dataset.role === "all" ? selected.length === 0 : selected.includes(item.dataset.role)));
+             picker.querySelector(".role-picker-trigger").textContent = selected.length ? `Роли: ${selected.length}` : "Роли: Все";
+             const ids = picker.dataset.rolePicker === "viz" ? ["filterPeaceful", "filterSheriffRole", "filterMafia", "filterDon"] : ["eloListPeaceful", "eloListSheriff", "eloListMafia", "eloListDon"];
+             ids.forEach((id, index) => { const el = document.getElementById(id); if (el) el.value = selected.length && selected.includes(["peaceful", "sheriff", "mafia", "don"][index]) ? "yes" : "all"; });
+             const callback = picker.dataset.rolePickerCallback;
+             if (callback && typeof window[callback] === "function") window[callback]();
+          }
+          document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".role-picker").forEach(syncRolePickerFromHidden));
+          document.addEventListener("click", (event) => {
+             document.querySelectorAll(".role-picker.is-open").forEach((picker) => { if (!picker.contains(event.target)) { picker.classList.remove("is-open"); picker.querySelector(".role-picker-trigger")?.setAttribute("aria-expanded", "false"); } });
+          });
+</script>
    </body>
 </html>
