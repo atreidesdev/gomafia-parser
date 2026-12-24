@@ -13,9 +13,9 @@
          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
          rel="stylesheet"
       />
-      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-      <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.2.0/dist/chartjs-plugin-zoom.min.js"></script>
-      <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+      <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.2.0/dist/chartjs-plugin-zoom.min.js" defer></script>
+      <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
       <style>
          :root {
             --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -227,7 +227,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
             box-shadow: var(--shadow-sm);
          }
          .theme-btn:hover {
@@ -260,7 +260,7 @@
             font-size: 0.9rem;
             border: none;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
             box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
          }
          .upload-btn:hover {
@@ -331,7 +331,7 @@
             font-size: 0.9rem;
             border-radius: var(--radius-md);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
             white-space: nowrap;
          }
          .tab-btn:hover {
@@ -724,7 +724,7 @@
             font-size: 0.88rem;
             cursor: pointer;
             font-weight: 500;
-            transition: all 0.2s;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, opacity 0.2s;
             box-shadow: var(--shadow-sm);
          }
          .filter-select:hover,
@@ -759,7 +759,7 @@
             padding: 0.35rem 0.75rem;
             border-radius: 9999px;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
          }
          .pill-btn:hover {
             border-color: var(--accent);
@@ -949,7 +949,7 @@
             justify-content: center;
             padding: 0.15rem 0.45rem;
             border-radius: var(--radius-sm);
-            transition: all 0.15s;
+            transition: transform 0.15s, background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, opacity 0.15s;
          }
          .cell-clickable:hover {
             background: var(--accent-soft);
@@ -1134,7 +1134,7 @@
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            transition: background 0.2s;
+            transition: background-color 0.2s, color 0.2s;
          }
          .close-btn:hover {
             background: var(--border-color);
@@ -1598,7 +1598,7 @@
             padding: 0.2rem 0.45rem;
             font-size: 0.8rem;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
          }
          .copy-btn:hover {
             background: var(--card-bg-subtle);
@@ -2040,7 +2040,7 @@
             font-weight: 700;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, opacity 0.2s;
             box-shadow: var(--shadow-sm);
          }
          .load-more-btn:hover {
@@ -2060,7 +2060,7 @@
             align-items: center;
             gap: 0.4rem;
             box-shadow: var(--shadow-sm);
-            transition: all 0.2s;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, opacity 0.2s;
          }
          .export-btn:hover {
             background: #059669;
@@ -2079,7 +2079,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
             box-shadow: var(--shadow-sm);
             white-space: nowrap;
          }
@@ -2205,7 +2205,7 @@
             align-items: center;
             gap: 0.25rem;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
             box-shadow: var(--shadow-sm);
             white-space: nowrap;
             line-height: 1.2;
@@ -2507,10 +2507,130 @@
                break-inside: avoid;
             }
          }
-       </style>
+       
+          /* ========== A11Y & TOUCH ========== */
+         html {
+            scroll-padding-top: 92px;
+         }
+         .section-title,
+         h2,
+         h3 {
+            scroll-margin-top: 92px;
+         }
+         .skip-link {
+            position: absolute;
+            left: 1rem;
+            top: -4rem;
+            z-index: 10000;
+            padding: 0.65rem 1rem;
+            border-radius: var(--radius-md);
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            transition: top 0.2s ease;
+         }
+         .skip-link:focus-visible {
+            top: 1rem;
+         }
+         .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+         }
+         .search-hint {
+            flex: 1 1 100%;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+         }
+         body {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            padding-left: max(1.5rem, env(safe-area-inset-left));
+            padding-right: max(1.5rem, env(safe-area-inset-right));
+         }
+         .modal-overlay {
+            overscroll-behavior: contain;
+            padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+         }
+         .modal-games-list {
+            overscroll-behavior: contain;
+         }
+         .modal-game-card {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 430px;
+         }
+         .th-sort-btn {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            cursor: pointer;
+         }
+         button.clickable-num,
+         button.player-name-clickable,
+         button.cell-clickable {
+            font: inherit;
+            border: 0;
+            background: transparent;
+         }
+         button.player-name-clickable {
+            padding: 0;
+            text-align: left;
+         }
+         button.heatmap-cell {
+            font: inherit;
+            text-align: center;
+            width: 100%;
+         }
+         .close-btn {
+            width: 44px;
+            height: 44px;
+         }
+         @media (pointer: coarse) {
+            .copy-btn,
+            .pill-btn,
+            .watched-btn {
+               min-width: 44px;
+               min-height: 44px;
+               display: inline-flex;
+               align-items: center;
+               justify-content: center;
+            }
+            .filter-select,
+            .search-input,
+            input[type="text"],
+            input[type="number"],
+            input[type="date"] {
+               min-height: 44px;
+            }
+         }
+         @media (max-width: 768px) {
+            .filter-select,
+            .search-input,
+            input[type="text"],
+            input[type="number"],
+            input[type="date"] {
+               font-size: 16px;
+            }
+            body {
+               padding-left: max(0.75rem, env(safe-area-inset-left));
+               padding-right: max(0.75rem, env(safe-area-inset-right));
+            }
+         }
+</style>
    </head>
    <body>
-      <div class="container">
+      <a class="skip-link" href="#mainContent">Перейти к содержимому</a>
+      <div class="container" id="mainContent" tabindex="-1">
          <header>
             <h1>🕵️ Mafia Stats</h1>
             <p class="header-sub">
@@ -2543,9 +2663,9 @@
                   📥 Из репозитория
                </button>
             </div>
-            <div id="loadingIndicator" class="loading hidden">
+            <div id="loadingIndicator" class="loading hidden" role="status" aria-live="polite">
                <div class="spinner"></div>
-               <span id="loadingText">Загрузка...</span>
+               <span id="loadingText">Загрузка…</span>
             </div>
             <div id="errorContainer"></div>
          </header>
@@ -2775,8 +2895,7 @@
                </div>
             </div>
             <div class="section">
-               <div class="section-title">🔥 Серии</div>
-               <div class="table-container">
+               <h2 class="section-title">🔥 Серии</h2>               <div class="table-container">
                   <table class="streaks-table">
                      <thead>
                         <tr>
@@ -2821,15 +2940,13 @@
             </div>
 
             <div class="section">
-               <div class="section-title">🎭 Статистика по ролям</div>
-               <div class="role-stats-grid" id="roleStatsGridViz"></div>
+               <h2 class="section-title">🎭 Статистика по ролям</h2>               <div class="role-stats-grid" id="roleStatsGridViz"></div>
             </div>
 
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   🪑 Винрейт по позиции за столом (1–10)
-               </div>
-               <div
+               </h2>               <div
                   style="
                      font-size: 0.85rem;
                      color: var(--text-secondary);
@@ -2864,8 +2981,7 @@
 
             <div class="filter-panel">
                <div class="filter-group">
-                  <label class="filter-label">Результат</label
-                  ><select
+                  <label class="filter-label" for="filterResult">Результат</label><select
                      id="filterResult"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2876,8 +2992,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Мирный</label
-                  ><select
+                  <label class="filter-label" for="filterPeaceful">Мирный</label><select
                      id="filterPeaceful"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2888,8 +3003,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Шериф</label
-                  ><select
+                  <label class="filter-label" for="filterSheriffRole">Шериф</label><select
                      id="filterSheriffRole"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2900,8 +3014,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Мафия</label
-                  ><select
+                  <label class="filter-label" for="filterMafia">Мафия</label><select
                      id="filterMafia"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2912,8 +3025,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Дон</label
-                  ><select
+                  <label class="filter-label" for="filterDon">Дон</label><select
                      id="filterDon"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2924,8 +3036,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Качество игры</label
-                  ><select
+                  <label class="filter-label" for="filterQuality">Качество игры</label><select
                      id="filterQuality"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2936,8 +3047,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Покидание</label
-                  ><select
+                  <label class="filter-label" for="filterLeave">Покидание</label><select
                      id="filterLeave"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2948,8 +3058,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Смерть шерифа</label
-                  ><select
+                  <label class="filter-label" for="filterSheriffDeath">Смерть шерифа</label><select
                      id="filterSheriffDeath"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2960,8 +3069,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">MVP</label
-                  ><select
+                  <label class="filter-label" for="filterMvp">MVP</label><select
                      id="filterMvp"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2972,8 +3080,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">MVP проигравших</label
-                  ><select
+                  <label class="filter-label" for="filterLosingMvp">MVP проигравших</label><select
                      id="filterLosingMvp"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2984,8 +3091,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Тип турнира</label
-                  ><select
+                  <label class="filter-label" for="filterTournamentType">Тип турнира</label><select
                      id="filterTournamentType"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -2996,8 +3102,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Финал</label
-                  ><select
+                  <label class="filter-label" for="filterTournamentFinal">Финал</label><select
                      id="filterTournamentFinal"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -3010,8 +3115,7 @@
                   </select>
                </div>
                <div class="filter-group">
-                  <label class="filter-label">Просмотрено</label
-                  ><select
+                  <label class="filter-label" for="filterWatched">Просмотрено</label><select
                      id="filterWatched"
                      class="filter-select"
                      onchange="applyVizFilters()"
@@ -3166,9 +3270,9 @@
                   type="text"
                   id="playerSearch"
                   class="search-input"
-                  placeholder="🔍 Игрок или несколько через запятую"
+                  placeholder="🔍 Игроки через запятую: Игрок1, Игрок2…"
                   oninput="onPlayerSearchInput()"
-               />
+                name="playerSearch" autocomplete="off" spellcheck="false" aria-label="Поиск игроков через запятую"/>
                <label
                   class="toggle-label player-mode-switch"
                   title="По умолчанию все перечисленные игроки должны быть в игре. Включите, чтобы хватило хотя бы одного."
@@ -3182,9 +3286,9 @@
                   type="text"
                   id="tournamentSearch"
                   class="search-input"
-                  placeholder="🏆 Поиск турнира по названию"
+                  placeholder="🏆 Поиск турнира по названию…"
                   oninput="onTournamentSearchInput()"
-               />
+                name="tournamentSearch" autocomplete="off" spellcheck="false" aria-label="Поиск турнира по названию"/>
                                <div class="extra-points-control">
                    <label class="filter-label" for="filterExtraPoints">⭐ Доп. балл: <span id="filterExtraPointsLabel">0.0</span></label>
                    <input type="range" id="filterExtraPoints" min="0" max="2" step="0.1" value="0" oninput="onExtraPointsFilterInput(this)" onchange="onExtraPointsFilterInput(this)" />
@@ -3236,7 +3340,7 @@
                </button>
             </div>
 
-            <div id="filterResultInfo" class="filter-result-info"></div>
+            <div id="filterResultInfo" class="filter-result-info" aria-live="polite"></div>
             <div id="tournamentsContainer"></div>
          </section>
 
@@ -3263,7 +3367,7 @@
             <div class="role-stats-grid" id="anRoleStatsGrid"></div>
             <div class="charts-split-container">
                <div class="section" style="margin-bottom: 0">
-                  <div class="section-title">
+                  <h2 class="section-title">
                      <span>🎭 Распределение ролей</span>
                      <button
                         class="chart-export-btn"
@@ -3272,13 +3376,12 @@
                      >
                         📷 Скачать
                      </button>
-                  </div>
-                  <div class="chart-container-split">
+                  </h2>                  <div class="chart-container-split">
                      <canvas id="rolesChart"></canvas>
                   </div>
                </div>
                <div class="section" style="margin-bottom: 0">
-                  <div class="section-title">
+                  <h2 class="section-title">
                      <span>🕸️ Радар стиля игры</span>
                      <div
                         style="
@@ -3289,7 +3392,7 @@
                         "
                      >
                         <select
-                           id="radarRoleSelect"
+                           id="radarRoleSelect" aria-label="Роль радара"
                            class="filter-select"
                            onchange="renderRadarChart()"
                         >
@@ -3306,14 +3409,13 @@
                            📷 Скачать
                         </button>
                      </div>
-                  </div>
-                  <div class="chart-container-split">
+                  </h2>                  <div class="chart-container-split">
                      <canvas id="radarChart"></canvas>
                   </div>
                </div>
             </div>
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   <span>📈 Винрейт</span>
                   <div
                      style="
@@ -3324,7 +3426,7 @@
                      "
                   >
                      <select
-                        id="wrChartRoleFilter"
+                        id="wrChartRoleFilter" aria-label="Роль в графике винрейта"
                         class="filter-select"
                         onchange="renderWinrateChart()"
                      >
@@ -3335,7 +3437,7 @@
                         <option value="don">👑 Дон</option>
                      </select>
                      <select
-                        id="wrChartMode"
+                        id="wrChartMode" aria-label="Режим графика винрейта"
                         class="filter-select"
                         onchange="onWrChartModeChange()"
                      >
@@ -3343,7 +3445,7 @@
                         <option value="rolling">Скользящее окно</option>
                      </select>
                      <select
-                        id="wrChartWindow"
+                        id="wrChartWindow" aria-label="Окно скользящего винрейта"
                         class="filter-select"
                         onchange="renderWinrateChart()"
                         style="display: none"
@@ -3368,14 +3470,12 @@
                         📷 Скачать
                      </button>
                   </div>
-               </div>
-               <div class="chart-container" id="wrChartContainer">
+               </h2>               <div class="chart-container" id="wrChartContainer">
                   <canvas id="wrChart"></canvas>
                </div>
             </div>
             <div class="section">
-               <div class="section-title">🔥 Тепловая карта взаимодействий</div>
-               <div
+               <h2 class="section-title">🔥 Тепловая карта взаимодействий</h2>               <div
                   style="
                      font-size: 0.9rem;
                      color: var(--text-secondary);
@@ -3394,7 +3494,7 @@
                      >РЕЖИМ:</label
                   >
                   <select
-                     id="heatmapMode"
+                     id="heatmapMode" aria-label="Режим тепловой карты"
                      class="filter-select"
                      onchange="renderHeatmap()"
                   >
@@ -3416,7 +3516,7 @@
                      </option>
                      <option value="all_opposite">Разноцвет</option>
                   </select>
-                  <label style="font-weight:600;font-size:0.85rem;color:var(--text-secondary);">МИН. ИГР:</label>
+                  <label style="font-weight:600;font-size:0.85rem;color:var(--text-secondary);" for="heatmapMinGames">МИН. ИГР:</label>
                   <input type="number" id="heatmapMinGames" class="filter-select" min="1" value="10" style="width:80px;padding:0.4rem 0.5rem;font-size:0.85rem;" oninput="renderHeatmap()" onchange="renderHeatmap()">
                   <label
                      style="
@@ -3428,7 +3528,7 @@
                      >СОРТИРОВКА:</label
                   >
                   <select
-                     id="heatmapSort"
+                     id="heatmapSort" aria-label="Сортировка тепловой карты"
                      class="filter-select"
                      onchange="renderHeatmap()"
                   >
@@ -3447,20 +3547,19 @@
                </button>
             </div>
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   📋 Детальная статистика партнёров
                   <button class="export-btn" onclick="exportToCSV()">
                      📥 Экспорт CSV
                   </button>
-               </div>
-               <div class="table-toolbar" style="flex-wrap: wrap">
+               </h2>               <div class="table-toolbar" style="flex-wrap: wrap">
                   <input
                      type="text"
                      id="tableSearch"
                      class="search-input"
-                     placeholder="🔍 Поиск игрока..."
+                     placeholder="🔍 Поиск игрока…"
                      oninput="onTableSearchInput()"
-                  />
+                   name="tableSearch" autocomplete="off" spellcheck="false" aria-label="Поиск игрока"/>
                   <div class="date-filter-box">
                      <span
                         style="
@@ -3488,7 +3587,7 @@
                         title="Дата по"
                      />
                      <button
-                        class="pill-btn"
+                        class="pill-btn" aria-label="Сбросить даты"
                         onclick="clearAnalyticsDateFilter()"
                         title="Сбросить даты"
                      >
@@ -3526,15 +3625,15 @@
                   <table id="statsTable" class="stats-table">
                      <thead>
                         <tr>
-                           <th rowspan="2" onclick="sortTable(0)" data-col="0">
+                           <th rowspan="2"  data-col="0"><button type="button" class="th-sort-btn" onclick="sortTable(0)">
                               Игрок
-                           </th>
-                           <th rowspan="2" onclick="sortTable(1)" data-col="1">
+                           </button></th>
+                           <th rowspan="2"  data-col="1"><button type="button" class="th-sort-btn" onclick="sortTable(1)">
                               Всего
-                           </th>
-                           <th rowspan="2" onclick="sortTable(2)" data-col="2">
+                           </button></th>
+                           <th rowspan="2"  data-col="2"><button type="button" class="th-sort-btn" onclick="sortTable(2)">
                               Ср. баллы
-                           </th>
+                           </button></th>
                            <th
                               colspan="2"
                               class="header-peaceful-sheriff no-sort"
@@ -3561,14 +3660,14 @@
                            </th>
                         </tr>
                         <tr>
-                           <th onclick="sortTable(3)" data-col="3">Игры</th>
-                           <th onclick="sortTable(4)" data-col="4">WR</th>
-                           <th onclick="sortTable(5)" data-col="5">Игры</th>
-                           <th onclick="sortTable(6)" data-col="6">WR</th>
-                           <th onclick="sortTable(7)" data-col="7">Игры</th>
-                           <th onclick="sortTable(8)" data-col="8">WR</th>
-                           <th onclick="sortTable(9)" data-col="9">Игры</th>
-                           <th onclick="sortTable(10)" data-col="10">WR</th>
+                           <th  data-col="3"><button type="button" class="th-sort-btn" onclick="sortTable(3)">Игры</button></th>
+                           <th  data-col="4"><button type="button" class="th-sort-btn" onclick="sortTable(4)">WR</button></th>
+                           <th  data-col="5"><button type="button" class="th-sort-btn" onclick="sortTable(5)">Игры</button></th>
+                           <th  data-col="6"><button type="button" class="th-sort-btn" onclick="sortTable(6)">WR</button></th>
+                           <th  data-col="7"><button type="button" class="th-sort-btn" onclick="sortTable(7)">Игры</button></th>
+                           <th  data-col="8"><button type="button" class="th-sort-btn" onclick="sortTable(8)">WR</button></th>
+                           <th  data-col="9"><button type="button" class="th-sort-btn" onclick="sortTable(9)">Игры</button></th>
+                           <th  data-col="10"><button type="button" class="th-sort-btn" onclick="sortTable(10)">WR</button></th>
                         </tr>
                      </thead>
                      <tbody id="statsTableBody"></tbody>
@@ -3576,7 +3675,7 @@
                </div>
             </div>
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   <span>📈 График ELO</span>
                   <div
                      style="
@@ -3595,7 +3694,7 @@
                         >(старт 1000)</span
                      >
                      <select
-                        id="eloChartMode"
+                        id="eloChartMode" aria-label="Режим графика ELO"
                         class="filter-select"
                         onchange="renderEloChart()"
                      >
@@ -3612,13 +3711,12 @@
                         📷 Скачать
                      </button>
                   </div>
-               </div>
-               <div class="chart-container" id="eloChartContainer">
+               </h2>               <div class="chart-container" id="eloChartContainer">
                   <canvas id="eloChart"></canvas>
                </div>
             </div>
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   <span>📊 ELO: профиль и турниры</span>
                   <button
                      class="chart-export-btn"
@@ -3627,8 +3725,7 @@
                   >
                      📷 Скачать
                   </button>
-               </div>
-               <div class="section-desc">
+               </h2>               <div class="section-desc">
                   Сравнение личного ELO с турнирным
                   <code>elo_average</code>. Исторического ELO по играм в данных
                   нет, поэтому личная кривая строится от 1000 с накоплением
@@ -3643,7 +3740,7 @@
                </div>
             </div>
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   <span>🎮 Персональный ELO по играм</span>
                   <div
                      style="
@@ -3654,7 +3751,7 @@
                      "
                   >
                      <select
-                        id="eloGamesRoleFilter"
+                        id="eloGamesRoleFilter" aria-label="Роль в ELO-графике по играм"
                         class="filter-select"
                         onchange="renderEloGamesChart()"
                      >
@@ -3672,8 +3769,7 @@
                         📷 Скачать
                      </button>
                   </div>
-               </div>
-               <div class="section-desc">
+               </h2>               <div class="section-desc">
                   Оценка ELO по играм:
                   <code>elo_delta</code> турнира распределяется равномерно между
                   играми игрока в этом турнире. Пунктир — текущий ELO профиля.
@@ -3683,10 +3779,9 @@
                </div>
             </div>
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   🏋️ Винрейт и средний балл по силе стола
-               </div>
-               <div class="section-desc">
+               </h2>               <div class="section-desc">
                   Разбивка по среднему ELO стола (<code>averageElo</code>) — общее и по ролям.
                    Слайдер задаёт минимальный порог ELO: игры со средним ELO
                    ниже порога не считаются.
@@ -3715,7 +3810,7 @@
                 </div>
             </div>
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   <span>🎭 ELO по ролям</span>
                   <button
                      class="chart-export-btn"
@@ -3724,8 +3819,7 @@
                   >
                      📷 Скачать
                   </button>
-               </div>
-               <div class="section-desc">
+               </h2>               <div class="section-desc">
                   Вклад ролей в ELO рассчитан той же оценкой: дельта турнира
                   делится между играми и относится к роли в каждой игре.
                </div>
@@ -3750,7 +3844,7 @@
                </div>
             </div>
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   <span>🎯 GG по годам</span>
                   <div
                      style="
@@ -3761,7 +3855,7 @@
                      "
                   >
                      <select
-                        id="ggChartMode"
+                        id="ggChartMode" aria-label="Режим графика GG"
                         class="filter-select"
                         onchange="onGgChartModeChange()"
                      >
@@ -3773,7 +3867,7 @@
                         </option>
                      </select>
                      <select
-                        id="ggYearSelect"
+                        id="ggYearSelect" aria-label="Год для графика GG"
                         class="filter-select"
                         style="display: none"
                         onchange="renderGgChart()"
@@ -3786,18 +3880,16 @@
                         📷 Скачать
                      </button>
                   </div>
-               </div>
-               <div class="chart-container" id="ggChartContainer">
+               </h2>               <div class="chart-container" id="ggChartContainer">
                   <canvas id="ggChart"></canvas>
                </div>
             </div>
 
             <!-- ===== СЕРИИ (победы / поражения) ===== -->
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   <span>🎢 Влияние серий на винрейт</span>
-               </div>
-               <div class="section-desc">
+               </h2>               <div class="section-desc">
                   Винрейт в игре в зависимости от текущей серии побед или
                   поражений. Серии показываются, пока ситуация встречалась хотя
                   бы
@@ -3857,10 +3949,9 @@
 
             <!-- ===== УСТАЛОСТЬ ===== -->
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   <span>⏱️ Винрейт по номеру игры в турнире</span>
-               </div>
-               <div class="section-desc">
+               </h2>               <div class="section-desc">
                   Винрейт в зависимости от порядкового номера игры внутри
                   турнира (1 — первая игра турнира).
                </div>
@@ -3875,8 +3966,7 @@
 
             <!-- ===== РАСПРЕДЕЛЕНИЕ MVP ===== -->
             <div class="section">
-               <div class="section-title">💪 Распределение наград MVP</div>
-               <div class="section-desc">
+               <h2 class="section-title">💪 Распределение наград MVP</h2>               <div class="section-desc">
                   Сколько раз игрок получал MVP или MVP проигравших, и какую
                   долю это составляет от общего числа игр и побед.
                </div>
@@ -3885,10 +3975,9 @@
 
             <!-- ===== ОТБОР vs ФИНАЛ ===== -->
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   🔥 Эффективность в отборе и финале
-               </div>
-               <div class="section-desc">
+               </h2>               <div class="section-desc">
                   Сравнение винрейта и среднего балла в отборе и финале.
                   <b>Учитываются только турниры, где есть финальная стадия</b>
                   и где игрок сыграл хотя бы одну игру.
@@ -3907,10 +3996,9 @@
                   <!-- ELO GAMES TAB -->
          <section id="tab-elo-games" class="tab-panel hidden">
             <div class="section">
-               <div class="section-title">
+               <h2 class="section-title">
                   🏋️ Игры по минимальному ELO стола
-               </div>
-               <div class="section-desc">
+               </h2>               <div class="section-desc">
                   Все найденные игры выводятся одним списком — как будто они в
                   одном турнире. При этом каждая карточка сохраняет свой
                   турнир: кнопки 📹 VK, 🔍, 📋 и 🔗 в карточке ищут видео и
@@ -3968,7 +4056,7 @@
                </div>
                <div class="filter-panel" style="margin-bottom: 0">
                   <div class="filter-group">
-                     <label class="filter-label">Результат</label>
+                     <label class="filter-label" for="eloListResult">Результат</label>
                      <select
                         id="eloListResult"
                         class="filter-select"
@@ -3980,7 +4068,7 @@
                      </select>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">Моя роль</label>
+                     <label class="filter-label" for="eloListRole">Моя роль</label>
                      <select
                         id="eloListRole"
                         class="filter-select"
@@ -3999,9 +4087,9 @@
                         type="text"
                         id="eloListPlayerSearch"
                         class="search-input"
-                        placeholder="🔍 Игрок или несколько через запятую"
+                        placeholder="🔍 Игроки через запятую: Игрок1, Игрок2…"
                         oninput="onEloListSearchInput()"
-                     />
+                      name="eloListPlayerSearch" autocomplete="off" spellcheck="false"/>
                   </div>
                   <div class="filter-group">
                      <label class="filter-label">Турнир</label>
@@ -4009,12 +4097,12 @@
                         type="text"
                         id="eloListTournamentSearch"
                         class="search-input"
-                        placeholder="🏆 Поиск турнира по названию"
+                        placeholder="🏆 Поиск турнира по названию…"
                         oninput="onEloListSearchInput()"
-                     />
+                      name="eloListTournamentSearch" autocomplete="off" spellcheck="false"/>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">Качество игры</label>
+                     <label class="filter-label" for="eloListQuality">Качество игры</label>
                      <select
                         id="eloListQuality"
                         class="filter-select"
@@ -4026,7 +4114,7 @@
                      </select>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">Покидание</label>
+                     <label class="filter-label" for="eloListLeave">Покидание</label>
                      <select
                         id="eloListLeave"
                         class="filter-select"
@@ -4038,7 +4126,7 @@
                      </select>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">Смерть шерифа</label>
+                     <label class="filter-label" for="eloListSheriffDeath">Смерть шерифа</label>
                      <select
                         id="eloListSheriffDeath"
                         class="filter-select"
@@ -4050,7 +4138,7 @@
                      </select>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">MVP</label>
+                     <label class="filter-label" for="eloListMvp">MVP</label>
                      <select
                         id="eloListMvp"
                         class="filter-select"
@@ -4062,7 +4150,7 @@
                      </select>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">MVP проигравших</label>
+                     <label class="filter-label" for="eloListLosingMvp">MVP проигравших</label>
                      <select
                         id="eloListLosingMvp"
                         class="filter-select"
@@ -4074,7 +4162,7 @@
                      </select>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">Тип турнира</label>
+                     <label class="filter-label" for="eloListTournamentType">Тип турнира</label>
                      <select
                         id="eloListTournamentType"
                         class="filter-select"
@@ -4086,7 +4174,7 @@
                      </select>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">Финал</label>
+                     <label class="filter-label" for="eloListTournamentFinal">Финал</label>
                      <select
                         id="eloListTournamentFinal"
                         class="filter-select"
@@ -4100,7 +4188,7 @@
                      </select>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">Просмотрено</label>
+                     <label class="filter-label" for="eloListWatched">Просмотрено</label>
                      <select
                         id="eloListWatched"
                         class="filter-select"
@@ -4132,7 +4220,7 @@
                      </div>
                   </div>
                   <div class="filter-group">
-                     <label class="filter-label">Сортировка списка</label>
+                     <label class="filter-label" for="eloListSort">Сортировка списка</label>
                      <select
                         id="eloListSort"
                         class="filter-select"
@@ -4157,7 +4245,7 @@
                      </button>
                   </div>
                </div>
-               <div id="eloListInfo" class="filter-result-info"></div>
+               <div id="eloListInfo" class="filter-result-info" aria-live="polite"></div>
                <details class="tournament-block" open id="eloListBlock">
                   <summary>
                      <span class="tournament-header-inner">
@@ -4181,8 +4269,7 @@
 <!-- SHERIFFS TAB -->
          <section id="tab-sheriffs" class="tab-panel hidden">
             <div class="section">
-               <div class="section-title">🕵️ Аналитика по шерифам</div>
-               <div
+               <h2 class="section-title">🕵️ Аналитика по шерифам</h2>               <div
                   style="
                      font-size: 0.9rem;
                      color: var(--text-secondary);
@@ -4198,9 +4285,9 @@
                      type="text"
                      id="sheriffSearch"
                      class="search-input"
-                     placeholder="🔍 Поиск игрока..."
+                     placeholder="🔍 Поиск игрока…"
                      oninput="onSheriffSearchInput()"
-                  />
+                   name="sheriffSearch" autocomplete="off" spellcheck="false" aria-label="Поиск игрока"/>
                   <div class="date-filter-box">
                      <span
                         style="
@@ -4229,7 +4316,7 @@
                         title="Дата по"
                      />
                      <button
-                        class="pill-btn"
+                        class="pill-btn" aria-label="Сбросить даты"
                         onclick="clearSheriffDateFilter()"
                         title="Сбросить даты"
                      >
@@ -4267,17 +4354,17 @@
                            <th
                               rowspan="3"
                               data-col="0"
-                              onclick="sortSheriffs(0)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortSheriffs(0)">
                               Игрок
-                           </th>
+                           </button></th>
                            <th
                               rowspan="3"
                               data-col="1"
-                              onclick="sortSheriffs(1)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortSheriffs(1)">
                               Игр шерифом
-                           </th>
+                           </button></th>
                            <th
                               colspan="6"
                               class="header-peaceful-sheriff no-sort"
@@ -4315,60 +4402,60 @@
                            </th>
                         </tr>
                         <tr>
-                           <th data-col="2" onclick="sortSheriffs(2)">И</th>
-                           <th data-col="3" onclick="sortSheriffs(3)">WR</th>
-                           <th data-col="4" onclick="sortSheriffs(4)">И</th>
-                           <th data-col="5" onclick="sortSheriffs(5)">WR</th>
+                           <th data-col="2" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(2)">И</button></th>
+                           <th data-col="3" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(3)">WR</button></th>
+                           <th data-col="4" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(4)">И</button></th>
+                           <th data-col="5" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(5)">WR</button></th>
                            <th
                               data-col="6"
                               class="col-pair-total"
-                              onclick="sortSheriffs(6)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortSheriffs(6)">
                               И
-                           </th>
+                           </button></th>
                            <th
                               data-col="7"
                               class="col-pair-total"
-                              onclick="sortSheriffs(7)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortSheriffs(7)">
                               WR
-                           </th>
-                           <th data-col="8" onclick="sortSheriffs(8)">И</th>
-                           <th data-col="9" onclick="sortSheriffs(9)">WR</th>
-                           <th data-col="10" onclick="sortSheriffs(10)">И</th>
-                           <th data-col="11" onclick="sortSheriffs(11)">WR</th>
+                           </button></th>
+                           <th data-col="8" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(8)">И</button></th>
+                           <th data-col="9" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(9)">WR</button></th>
+                           <th data-col="10" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(10)">И</button></th>
+                           <th data-col="11" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(11)">WR</button></th>
                            <th
                               data-col="12"
                               class="col-pair-total"
-                              onclick="sortSheriffs(12)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortSheriffs(12)">
                               И
-                           </th>
+                           </button></th>
                            <th
                               data-col="13"
                               class="col-pair-total"
-                              onclick="sortSheriffs(13)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortSheriffs(13)">
                               WR
-                           </th>
-                           <th data-col="14" onclick="sortSheriffs(14)">И</th>
-                           <th data-col="15" onclick="sortSheriffs(15)">WR</th>
-                           <th data-col="16" onclick="sortSheriffs(16)">И</th>
-                           <th data-col="17" onclick="sortSheriffs(17)">WR</th>
+                           </button></th>
+                           <th data-col="14" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(14)">И</button></th>
+                           <th data-col="15" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(15)">WR</button></th>
+                           <th data-col="16" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(16)">И</button></th>
+                           <th data-col="17" ><button type="button" class="th-sort-btn" onclick="sortSheriffs(17)">WR</button></th>
                            <th
                               data-col="18"
                               class="col-pair-total"
-                              onclick="sortSheriffs(18)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortSheriffs(18)">
                               И
-                           </th>
+                           </button></th>
                            <th
                               data-col="19"
                               class="col-pair-total"
-                              onclick="sortSheriffs(19)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortSheriffs(19)">
                               WR
-                           </th>
+                           </button></th>
                         </tr>
                      </thead>
                      <tbody id="sheriffStatsBody"></tbody>
@@ -4380,8 +4467,7 @@
          <!-- JUDGES TAB -->
          <section id="tab-judges" class="tab-panel hidden">
             <div class="section">
-               <div class="section-title">🧑‍⚖️ Статистика по судьям</div>
-               <div
+               <h2 class="section-title">🧑‍⚖️ Статистика по судьям</h2>               <div
                   style="
                      font-size: 0.9rem;
                      color: var(--text-secondary);
@@ -4398,9 +4484,9 @@
                      type="text"
                      id="judgeSearch"
                      class="search-input"
-                     placeholder="🔍 Поиск судьи..."
+                     placeholder="🔍 Поиск судьи…"
                      oninput="onJudgeSearchInput()"
-                  />
+                   name="judgeSearch" autocomplete="off" spellcheck="false" aria-label="Поиск судьи"/>
                   <div class="date-filter-box">
                      <span
                         style="
@@ -4429,7 +4515,7 @@
                         title="Дата по"
                      />
                      <button
-                        class="pill-btn"
+                        class="pill-btn" aria-label="Сбросить даты"
                         onclick="clearJudgeDateFilter()"
                         title="Сбросить даты"
                      >
@@ -4464,12 +4550,12 @@
                   <table class="judge-table" id="judgeTable">
                      <thead>
                         <tr>
-                           <th rowspan="2" data-col="0" onclick="sortJudges(0)">
+                           <th rowspan="2" data-col="0" ><button type="button" class="th-sort-btn" onclick="sortJudges(0)">
                               Судья
-                           </th>
-                           <th rowspan="2" data-col="1" onclick="sortJudges(1)">
+                           </button></th>
+                           <th rowspan="2" data-col="1" ><button type="button" class="th-sort-btn" onclick="sortJudges(1)">
                               Игр
-                           </th>
+                           </button></th>
                            <th
                               colspan="3"
                               class="header-peaceful-sheriff no-sort"
@@ -4499,39 +4585,39 @@
                            </th>
                         </tr>
                         <tr>
-                           <th data-col="2" onclick="sortJudges(2)">И</th>
-                           <th data-col="3" onclick="sortJudges(3)">WR</th>
-                           <th data-col="4" onclick="sortJudges(4)">Ср</th>
-                           <th data-col="5" onclick="sortJudges(5)">И</th>
-                           <th data-col="6" onclick="sortJudges(6)">WR</th>
-                           <th data-col="7" onclick="sortJudges(7)">Ср</th>
-                           <th data-col="8" onclick="sortJudges(8)">И</th>
-                           <th data-col="9" onclick="sortJudges(9)">WR</th>
-                           <th data-col="10" onclick="sortJudges(10)">Ср</th>
-                           <th data-col="11" onclick="sortJudges(11)">И</th>
-                           <th data-col="12" onclick="sortJudges(12)">WR</th>
-                           <th data-col="13" onclick="sortJudges(13)">Ср</th>
+                           <th data-col="2" ><button type="button" class="th-sort-btn" onclick="sortJudges(2)">И</button></th>
+                           <th data-col="3" ><button type="button" class="th-sort-btn" onclick="sortJudges(3)">WR</button></th>
+                           <th data-col="4" ><button type="button" class="th-sort-btn" onclick="sortJudges(4)">Ср</button></th>
+                           <th data-col="5" ><button type="button" class="th-sort-btn" onclick="sortJudges(5)">И</button></th>
+                           <th data-col="6" ><button type="button" class="th-sort-btn" onclick="sortJudges(6)">WR</button></th>
+                           <th data-col="7" ><button type="button" class="th-sort-btn" onclick="sortJudges(7)">Ср</button></th>
+                           <th data-col="8" ><button type="button" class="th-sort-btn" onclick="sortJudges(8)">И</button></th>
+                           <th data-col="9" ><button type="button" class="th-sort-btn" onclick="sortJudges(9)">WR</button></th>
+                           <th data-col="10" ><button type="button" class="th-sort-btn" onclick="sortJudges(10)">Ср</button></th>
+                           <th data-col="11" ><button type="button" class="th-sort-btn" onclick="sortJudges(11)">И</button></th>
+                           <th data-col="12" ><button type="button" class="th-sort-btn" onclick="sortJudges(12)">WR</button></th>
+                           <th data-col="13" ><button type="button" class="th-sort-btn" onclick="sortJudges(13)">Ср</button></th>
                            <th
                               data-col="14"
                               class="col-pair-total"
-                              onclick="sortJudges(14)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortJudges(14)">
                               И
-                           </th>
+                           </button></th>
                            <th
                               data-col="15"
                               class="col-pair-total"
-                              onclick="sortJudges(15)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortJudges(15)">
                               WR
-                           </th>
+                           </button></th>
                            <th
                               data-col="16"
                               class="col-pair-total"
-                              onclick="sortJudges(16)"
-                           >
+                              
+                           ><button type="button" class="th-sort-btn" onclick="sortJudges(16)">
                               Ср
-                           </th>
+                           </button></th>
                         </tr>
                      </thead>
                      <tbody id="judgeStatsBody"></tbody>
@@ -4546,10 +4632,10 @@
          class="modal-overlay hidden"
          onclick="if(event.target===this) closeModal()"
       >
-         <div class="modal-content">
+         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalPlayerName">
             <div class="modal-header">
                <h2 id="modalPlayerName">Игры с игроком</h2>
-               <button class="close-btn" onclick="closeModal()">&times;</button>
+               <button class="close-btn" aria-label="Закрыть" onclick="closeModal()">&times;</button>
             </div>
             <div id="modalGamesList" class="modal-games-list"></div>
          </div>
@@ -4617,6 +4703,15 @@
          // UTILS
          // =====================================================================
          const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+         const intFormatter = new Intl.NumberFormat("ru-RU");
+         const pctFormatter = new Intl.NumberFormat("ru-RU", { style: "percent", maximumFractionDigits: 1 });
+         const scoreFormatter = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+         const oneDecimalFormatter = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+         const fmtInt = (v) => intFormatter.format(v);
+         const fmtPct = (ratio) => pctFormatter.format(ratio);
+         const fmtScore = (v) => scoreFormatter.format(v);
+         const fmt1 = (v) => oneDecimalFormatter.format(v);
+         const shortDateFormatter = new Intl.DateTimeFormat("ru-RU", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
          function showLoading(text) {
             document.getElementById("loadingText").textContent = text;
             document
@@ -4628,7 +4723,7 @@
          }
          function showError(msg) {
             document.getElementById("errorContainer").innerHTML =
-               `<div class="error-msg">${msg}</div>`;
+               `<div class="error-msg" role="alert">${msg}</div>`;
          }
          function renderPlayerNameLink(el, name, url) {
             if (!el) return;
@@ -5236,9 +5331,7 @@
          }
          function formatDateShort(d) {
             if (!d) return "";
-            const dd = String(d.getUTCDate()).padStart(2, "0");
-            const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
-            return `${dd}.${mm}`;
+            return shortDateFormatter.format(d);
          }
          function getGameDate(
             gameNumber,
@@ -5539,11 +5632,11 @@
 
          async function handleFile(file) {
             document.getElementById("errorContainer").innerHTML = "";
-            showLoading("Чтение файла...");
+            showLoading("Чтение файла…");
             await delay(30);
             try {
                const text = await readFile(file);
-               showLoading("Парсинг JSON...");
+               showLoading("Парсинг JSON…");
                await delay(30);
                const data = JSON.parse(text);
                state.currentFile = "";
@@ -5589,7 +5682,7 @@
                   '<option value="">— выберите из репозитория —</option>' +
                   data.files
                      .map((f) => {
-                        const sizeKB = (f.size / 1024).toFixed(1);
+                        const sizeKB = fmt1(f.size / 1024);
                         const date = f.modified
                            ? new Date(f.modified).toLocaleDateString("ru-RU")
                            : "";
@@ -5614,11 +5707,11 @@
                return;
             }
             document.getElementById("errorContainer").innerHTML = "";
-            showLoading("Загрузка из репозитория...");
+            showLoading("Загрузка из репозитория…");
             try {
                const res = await fetch(url, { cache: "no-cache" });
                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-               showLoading("Парсинг JSON...");
+               showLoading("Парсинг JSON…");
                const data = await res.json();
                state.currentFile = url;
                await processData(data);
@@ -5649,7 +5742,7 @@
             data.forEach((t) => {
                if (Array.isArray(t.games)) total += t.games.length;
             });
-            showLoading(`Обработка 0/${total} игр...`);
+            showLoading(`Обработка 0/${total} игр…`);
             const flatGames = [];
             let processed = 0;
             for (const t of data) {
@@ -5658,7 +5751,7 @@
                   flatGames.push({ game: g, tournament: t });
                   processed++;
                   if (processed % 100 === 0) {
-                     showLoading(`Обработка ${processed}/${total} игр...`);
+                     showLoading(`Обработка ${processed}/${total} игр…`);
                      await delay(0);
                   }
                }
@@ -6928,8 +7021,8 @@
         <span class="tournament-header-inner">
           <span class="tournament-title-group">
             <a href="${tournamentUrl}" target="_blank" class="tournament-title" title="${escapeHtml(tournamentFullName)}" onclick="event.stopPropagation()">🏆 ${tournamentFullName} ↗</a>
-            <button class="copy-btn" type="button" title="Скопировать: ${tournamentNameEsc}" data-tournament-name="${tournamentNameEsc}" onclick="event.preventDefault();event.stopPropagation();copyTournamentName(this.dataset.tournamentName,this);return false;">📋</button>
-            <button class="copy-btn" type="button" title="Экспорт PNG" onclick="event.preventDefault();event.stopPropagation();exportTournamentToPng(this.closest('details'));return false;">📷</button>
+            <button class="copy-btn" type="button" title="Скопировать: ${tournamentNameEsc}" aria-label="Скопировать название турнира" data-tournament-name="${tournamentNameEsc}" onclick="event.preventDefault();event.stopPropagation();copyTournamentName(this.dataset.tournamentName,this);return false;">📋</button>
+            <button class="copy-btn" type="button" title="Экспорт PNG" aria-label="Экспорт турнира в PNG" onclick="event.preventDefault();event.stopPropagation();exportTournamentToPng(this.closest('details'));return false;">📷</button>
           </span>
           <span class="tournament-quick">${quickHtml}</span>
         </span>
@@ -7284,13 +7377,13 @@ function renderGameCard(game, tournament) {
       hasFinalStage,
    );
    const copyBtn = copyText
-      ? `<button class="copy-btn game-copy-btn" type="button" title="Скопировать: ${escapeHtml(copyText)}" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();copyGameInfo(this.dataset.copyText,this);return false;">📋</button>`
+      ? `<button class="copy-btn game-copy-btn" type="button" title="Скопировать: ${escapeHtml(copyText)}" aria-label="Скопировать информацию об игре" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();copyGameInfo(this.dataset.copyText,this);return false;">📋</button>`
       : "";
    const searchBtn = copyText
-      ? `<button class="copy-btn game-copy-btn" type="button" title="Найти в браузере" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();searchGameInBrowser(this.dataset.copyText,this);return false;">🔍</button>`
+      ? `<button class="copy-btn game-copy-btn" type="button" title="Найти в браузере" aria-label="Найти игру в браузере" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();searchGameInBrowser(this.dataset.copyText,this);return false;">🔍</button>`
       : "";
    const linkBtn = tournament.url
-      ? `<button class="copy-btn game-copy-btn" type="button" title="Открыть турнир" data-tourn-url="${escapeHtml(tournament.url)}" data-game-num="${escapeHtml(String(game.gameNumber || ""))}" onclick="event.preventDefault();event.stopPropagation();openGameInTournament(this.dataset.tournUrl, this.dataset.gameNum);return false;">🔗</button>`
+      ? `<button class="copy-btn game-copy-btn" type="button" title="Открыть турнир" aria-label="Открыть турнир" data-tourn-url="${escapeHtml(tournament.url)}" data-game-num="${escapeHtml(String(game.gameNumber || ""))}" onclick="event.preventDefault();event.stopPropagation();openGameInTournament(this.dataset.tournUrl, this.dataset.gameNum);return false;">🔗</button>`
       : "";
    const vkQuery = buildVkSearchQuery(
       tournament.tournament,
@@ -7302,7 +7395,7 @@ function renderGameCard(game, tournament) {
       hasFinalStage,
    );
    const vkBtn = vkQuery
-      ? `<button class="copy-btn game-copy-btn" type="button" title="Найти в VK: ${escapeHtml(vkQuery)}" data-vk-query="${escapeHtml(vkQuery)}" onclick="event.preventDefault();event.stopPropagation();searchVkVideo(this.dataset.vkQuery,this);return false;">📹</button>`
+      ? `<button class="copy-btn game-copy-btn" type="button" title="Найти в VK: ${escapeHtml(vkQuery)}" aria-label="Найти видео игры во VK" data-vk-query="${escapeHtml(vkQuery)}" onclick="event.preventDefault();event.stopPropagation();searchVkVideo(this.dataset.vkQuery,this);return false;">📹</button>`
       : "";
    const judgeHtml = game.tableJudge
       ? `<div class="game-judge-centered">👨‍⚖️ Судья: ${escapeHtml(game.tableJudge)}</div>`
@@ -7619,10 +7712,10 @@ s.games.push({
             document.getElementById("anTotalGames").textContent = totalGames;
             document.getElementById("anWinrate").textContent =
                totalGames > 0
-                  ? ((totalWins / totalGames) * 100).toFixed(1) + "%"
+                  ? fmtPct(totalWins / totalGames)
                   : "0%";
             document.getElementById("anAvgPoints").textContent =
-               totalGames > 0 ? (totalPoints / totalGames).toFixed(2) : "0.00";
+               totalGames > 0 ? fmtScore(totalPoints / totalGames) : "0.00";
             renderAnRoleStats(roleStats);
             renderHeatmap();
             renderTable();
@@ -10321,7 +10414,8 @@ s.games.push({
                const border = isDark
                   ? `hsla(${hue}, 50%, 30%, 0.4)`
                   : `hsla(${hue}, 70%, 80%, 0.8)`;
-               const cell = document.createElement("div");
+               const cell = document.createElement("button");
+               cell.type = "button";
                cell.className = "heatmap-cell";
                cell.style.background = bg;
                cell.style.color = text;
@@ -10388,7 +10482,7 @@ s.games.push({
                const alpha = (0.06 + intensity * 0.26).toFixed(2);
                const escapedName = playerName.replace(/'/g, "\\'");
                const escapedTitle = (title || "").replace(/'/g, "\\'");
-               return `<td style="text-align:center;"><span class="clickable-num" style="background:rgba(59,130,246,${alpha});" onclick="openModal('${escapedName}', '${matchType || ""}', '${escapedTitle}')">${n}</span></td>`;
+               return `<td style="text-align:center;"><button type="button" class="clickable-num" style="background:rgba(59,130,246,${alpha});" onclick="openModal('${escapedName}', '${matchType || ""}', '${escapedTitle}')">${n}</button></td>`;
             };
             const wrTd = (n, wr, wins) => {
                if (n === 0)
@@ -10416,7 +10510,7 @@ s.games.push({
                        ? "text-danger"
                        : "text-neutral";
                tr.innerHTML = `
-      <td style="font-weight:600;text-align:left;"><span class="player-name-clickable" onclick="openModal('${p.name.replace(/'/g, "\\'")}')">${p.name}</span></td>
+      <td style="font-weight:600;text-align:left;"><button type="button" class="player-name-clickable" onclick="openModal('${p.name.replace(/'/g, "\\'")}')">${p.name}</button></td>
       ${gamesTd(p.total, maxes.total, p.name, null, "Все игры")}
       <td style="text-align:center;font-weight:700;" class="${cls}">${p.avgPoints > 0 ? "+" : ""}${avg}</td>
       ${gamesTd(p.togetherRed, maxes.togetherRed, p.name, "togetherRed", "🟥 Вместе (Красные)")}${wrTd(p.togetherRed, p.wrTogetherRed, p.winsTogetherRed)}
@@ -10462,8 +10556,11 @@ s.games.push({
                .querySelectorAll("#statsTable th[data-col]")
                .forEach((th) => {
                   th.classList.remove("sort-asc", "sort-desc");
-                  if (+th.getAttribute("data-col") === colIdx)
+                  th.removeAttribute("aria-sort");
+                  if (+th.getAttribute("data-col") === colIdx) {
                      th.classList.add(isAsc ? "sort-asc" : "sort-desc");
+                     th.setAttribute("aria-sort", isAsc ? "ascending" : "descending");
+                  }
                });
             state.displayedPartnerStats.sort((a, b) => {
                let va = a[cfg.key],
@@ -10745,13 +10842,19 @@ const item = {
                .querySelectorAll("#sheriffTable th[data-col]")
                .forEach((th) => {
                   th.classList.remove("sort-asc", "sort-desc");
+                  th.removeAttribute("aria-sort");
                   if (
                      state.sheriffSort &&
                      +th.dataset.col === state.sheriffSort.col
-                  )
+                  ) {
                      th.classList.add(
                         state.sheriffSort.dir === 1 ? "sort-asc" : "sort-desc",
                      );
+                     th.setAttribute(
+                        "aria-sort",
+                        state.sheriffSort.dir === 1 ? "ascending" : "descending",
+                     );
+                  }
                });
          }
          function onSheriffMinGamesChange() {
@@ -10803,7 +10906,7 @@ const item = {
                      : pct <= 40
                        ? "winrate-bad"
                        : "winrate-mid";
-               return `<td class="${totalClass}"><span class="cell-clickable${isTotal ? " total-badge" : ""}" onclick="openSheriffCategoryModal('${escaped}', '${catKey}', '${label}')">${data.games}</span></td><td class="${totalClass}"><div class="mini-wr-cell"><span class="${wrCls}">${pct}%</span><div class="mini-wr-bar"><div class="mini-wr-fill ${barCls}" style="width:${pct}%"></div></div></div></td>`;
+               return `<td class="${totalClass}"><button type="button" class="cell-clickable${isTotal ? " total-badge" : ""}" onclick="openSheriffCategoryModal('${escaped}', '${catKey}', '${label}')">${data.games}</button></td><td class="${totalClass}"><div class="mini-wr-cell"><span class="${wrCls}">${pct}%</span><div class="mini-wr-bar"><div class="mini-wr-fill ${barCls}" style="width:${pct}%"></div></div></div></td>`;
             };
             tbody.innerHTML = filtered
                .map((s) => {
@@ -10812,10 +10915,10 @@ const item = {
                   const escapedName = s.name.replace(/'/g, "\\'");
                   const sheriffGamesCell =
                      s.sheriffGames > 0
-                        ? `<span class="cell-clickable" onclick="openSheriffCategoryModal('${escapedName}', 'sheriffGames', 'Все игры шерифом')">${s.sheriffGames}</span>`
+                        ? `<button type="button" class="cell-clickable" onclick="openSheriffCategoryModal('${escapedName}', 'sheriffGames', 'Все игры шерифом')">${s.sheriffGames}</button>`
                         : '<span class="text-neutral">0</span>';
                   return `<tr>
-        <td style="font-weight:600;text-align:left;"><span class="player-name-clickable" onclick="openModal('${escapedName}')">${s.name}</span></td>
+        <td style="font-weight:600;text-align:left;"><button type="button" class="player-name-clickable" onclick="openModal('${escapedName}')">${s.name}</button></td>
         <td style="font-weight:700;">${sheriffGamesCell}</td>
         ${renderCellPair(s.name, "peacefulPlusSheriff", c.peacefulPlusSheriff, "Я мирный + шериф", false)}${renderCellPair(s.name, "sheriffPlusPeaceful", c.sheriffPlusPeaceful, "Я шериф + мирный", false)}${renderCellPair(s.name, "pair_group1", p.group1, "Мирный + Шериф (Итого)", true)}
         ${renderCellPair(s.name, "sheriffVsMafia", c.sheriffVsMafia, "Я шериф vs мафия", false)}${renderCellPair(s.name, "sheriffVsDon", c.sheriffVsDon, "Я шериф vs дон", false)}${renderCellPair(s.name, "pair_group2", p.group2, "Я шериф vs Чёрные (Итого)", true)}
@@ -10885,8 +10988,7 @@ const item = {
     </div>
     <div id="modalGamesContainer"></div>`;
             applyGameFilter();
-            document.getElementById("gameModal").classList.remove("hidden");
-            document.body.style.overflow = "hidden";
+            openGameModal();
          }
 
          // =====================================================================
@@ -11036,13 +11138,19 @@ const item = {
                .querySelectorAll("#judgeTable th[data-col]")
                .forEach((th) => {
                   th.classList.remove("sort-asc", "sort-desc");
+                  th.removeAttribute("aria-sort");
                   if (
                      state.judgeSort &&
                      +th.dataset.col === state.judgeSort.col
-                  )
+                  ) {
                      th.classList.add(
                         state.judgeSort.dir === 1 ? "sort-asc" : "sort-desc",
                      );
+                     th.setAttribute(
+                        "aria-sort",
+                        state.judgeSort.dir === 1 ? "ascending" : "descending",
+                     );
+                  }
                });
          }
          function onJudgeMinGamesChange() {
@@ -11108,7 +11216,7 @@ const item = {
                const alpha = (0.06 + intensity * 0.26).toFixed(2);
                const escapedName = judgeName.replace(/'/g, "\\'");
                const escapedTitle = title.replace(/'/g, "\\'");
-               return `<span class="clickable-num" style="background:rgba(59,130,246,${alpha});" onclick="openJudgeGamesModal('${escapedName}','${category}','${escapedTitle}')">${n}</span>`;
+               return `<button type="button" class="clickable-num" style="background:rgba(59,130,246,${alpha});" onclick="openJudgeGamesModal('${escapedName}','${category}','${escapedTitle}')">${n}</button>`;
             };
             const wrInner = (wr, wins, n) => {
                if (wr === null || wr === undefined)
@@ -11201,8 +11309,7 @@ const item = {
     </div>
     <div id="modalGamesContainer"></div>`;
             applyGameFilter();
-            document.getElementById("gameModal").classList.remove("hidden");
-            document.body.style.overflow = "hidden";
+            openGameModal();
          }
 
          // =====================================================================
@@ -11236,8 +11343,7 @@ const item = {
     </div>
     <div id="modalGamesContainer"></div>`;
             applyGameFilter();
-            document.getElementById("gameModal").classList.remove("hidden");
-            document.body.style.overflow = "hidden";
+            openGameModal();
          }
 
          function applyGameFilter() {
@@ -11357,13 +11463,13 @@ const tableEloBadge = g.averageElo
                      g.hasFinalStage,
                   );
                   const copyBtn = copyText
-                     ? `<button class="copy-btn game-copy-btn" type="button" title="Скопировать" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();copyGameInfo(this.dataset.copyText,this);return false;">📋</button>`
+                     ? `<button class="copy-btn game-copy-btn" type="button" title="Скопировать" aria-label="Скопировать информацию об игре" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();copyGameInfo(this.dataset.copyText,this);return false;">📋</button>`
                      : "";
                   const searchBtn = copyText
-                     ? `<button class="copy-btn game-copy-btn" type="button" title="Найти" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();searchGameInBrowser(this.dataset.copyText,this);return false;">🔍</button>`
+                     ? `<button class="copy-btn game-copy-btn" type="button" title="Найти" aria-label="Найти игру в браузере" data-copy-text="${escapeHtml(copyText)}" onclick="event.preventDefault();event.stopPropagation();searchGameInBrowser(this.dataset.copyText,this);return false;">🔍</button>`
                      : "";
                   const linkBtn = g.tournamentUrl
-                     ? `<button class="copy-btn game-copy-btn" type="button" title="Открыть турнир" data-tourn-url="${escapeHtml(g.tournamentUrl)}" data-game-num="${escapeHtml(String(g.gameNumber || ""))}" onclick="event.preventDefault();event.stopPropagation();openGameInTournament(this.dataset.tournUrl, this.dataset.gameNum);return false;">🔗</button>`
+                     ? `<button class="copy-btn game-copy-btn" type="button" title="Открыть турнир" aria-label="Открыть турнир" data-tourn-url="${escapeHtml(g.tournamentUrl)}" data-game-num="${escapeHtml(String(g.gameNumber || ""))}" onclick="event.preventDefault();event.stopPropagation();openGameInTournament(this.dataset.tournUrl, this.dataset.gameNum);return false;">🔗</button>`
                      : "";
                   const vkQuery = buildVkSearchQuery(
                      g.tournamentName,
@@ -11375,7 +11481,7 @@ const tableEloBadge = g.averageElo
                      g.hasFinalStage,
                   );
                   const vkBtn = vkQuery
-                     ? `<button class="copy-btn game-copy-btn" type="button" title="Найти в VK: ${escapeHtml(vkQuery)}" data-vk-query="${escapeHtml(vkQuery)}" onclick="event.preventDefault();event.stopPropagation();searchVkVideo(this.dataset.vkQuery,this);return false;">📹</button>`
+                     ? `<button class="copy-btn game-copy-btn" type="button" title="Найти в VK: ${escapeHtml(vkQuery)}" aria-label="Найти видео игры во VK" data-vk-query="${escapeHtml(vkQuery)}" onclick="event.preventDefault();event.stopPropagation();searchVkVideo(this.dataset.vkQuery,this);return false;">📹</button>`
                      : "";
                   const judgeHtml = g.tableJudge
                      ? `<div class="game-judge-centered">👨‍⚖️ Судья: ${escapeHtml(g.tableJudge)}</div>`
@@ -11405,9 +11511,40 @@ return `<div class="modal-game-card ${g.isWin ? "is-win" : "is-loss"}${watched ?
                .join("");
          }
 
+         let lastModalTrigger = null;
+         function openGameModal() {
+            lastModalTrigger = document.activeElement;
+            const modal = document.getElementById("gameModal");
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            modal.querySelector(".close-btn")?.focus();
+         }
+         document.addEventListener("keydown", (e) => {
+            if (e.key !== "Tab") return;
+            const modal = document.getElementById("gameModal");
+            if (!modal || modal.classList.contains("hidden")) return;
+            const focusable = [
+               ...modal.querySelectorAll(
+                  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+               ),
+            ].filter((el) => !el.disabled && el.offsetParent !== null);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+               e.preventDefault();
+               last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+               e.preventDefault();
+               first.focus();
+            }
+         });
          function closeModal() {
             document.getElementById("gameModal").classList.add("hidden");
             document.body.style.overflow = "";
+            if (lastModalTrigger && typeof lastModalTrigger.focus === "function")
+               lastModalTrigger.focus();
+            lastModalTrigger = null;
          }
 
          // =====================================================================
