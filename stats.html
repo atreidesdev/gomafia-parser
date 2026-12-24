@@ -2828,6 +2828,28 @@
                >
                <button
                   class="chart-export-btn"
+                  onclick="exportWatchedGames()"
+                  title="Скачать отметки о просмотренных играх в JSON"
+               >
+                  📤 Экспорт просмотров
+               </button>
+               <div class="file-upload">
+                  <button
+                     class="chart-export-btn"
+                     type="button"
+                     title="Загрузить отметки о просмотренных играх из JSON"
+                  >
+                     📥 Импорт просмотров
+                  </button>
+                  <input
+                     type="file"
+                     id="watchedImportInput"
+                     accept=".json,application/json"
+                     onchange="importWatchedGames(event)"
+                  />
+               </div>
+               <button
+                  class="chart-export-btn"
                   onclick="clearAllWatched()"
                   title="Снять все отметки о просмотренных играх"
                >
@@ -4493,13 +4515,35 @@
          // WATCHED GAMES (localStorage)
          // =====================================================================
          function getWatchedStorageKey() {
-            const scope = state.playerId || state.targetPlayer || "unknown";
-            return `mafia-watched-v1-${scope}`;
+            return "mafia-watched-v3";
+         }
+         function getLegacyWatchedStorageKeyV2() {
+            return "mafia-watched-v2";
+         }
+         function getTournamentIdentity(url) {
+            const value = String(url || "").trim();
+            const match = value.match(/(?:^|\/)tournament\/(\d+)(?:[/?#]|$)/i);
+            return match ? `id:${match[1]}` : `url:${value.toLowerCase()}`;
+         }
+         function parseStoredWatchedGames(raw) {
+            if (!raw) return {};
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") return {};
+            if (isTournamentWatchedGroups(parsed)) return tournamentGroupsToWatchedMap(parsed);
+            const result = {};
+            Object.keys(parsed).forEach((k) => {
+               if (parsed[k]) {
+                  const normalized = normalizeImportedWatchedKey(k);
+                  if (normalized) result[normalized] = true;
+               }
+            });
+            return result;
          }
          function loadWatchedGames() {
             try {
-               const raw = localStorage.getItem(getWatchedStorageKey());
-               return raw ? JSON.parse(raw) : {};
+               const rawV3 = localStorage.getItem(getWatchedStorageKey());
+               if (rawV3 !== null) return parseStoredWatchedGames(rawV3);
+               return parseStoredWatchedGames(localStorage.getItem(getLegacyWatchedStorageKeyV2()));
             } catch (e) {
                console.warn("Failed to load watched games", e);
                return {};
@@ -4509,17 +4553,125 @@
             try {
                localStorage.setItem(
                   getWatchedStorageKey(),
-                  JSON.stringify(map),
+                  JSON.stringify(watchedMapToTournamentGroups(map)),
                );
             } catch (e) {
                console.warn("Failed to save watched games", e);
             }
          }
+         function makeWatchedKey(tournamentIdentity, gameNumber, tableNumber) {
+            const gn = String(gameNumber ?? "").trim();
+            const tn = String(tableNumber ?? "").trim();
+            return `mafia|${String(tournamentIdentity || "").trim()}|${gn}|${tn}`;
+         }
          function getGameUniqueKey(game, url) {
-            const u = url || "";
-            const gn = String(game.gameNumber || "").trim();
-            const tn = String(game.tableNumber || "").trim();
-            return `${u}|${gn}|${tn}`;
+            return makeWatchedKey(getTournamentIdentity(url), game?.gameNumber, game?.tableNumber);
+         }
+         function watchedKeyToRecord(key) {
+            const parts = String(key || "").trim().split("|");
+            let tournamentIdentity = "";
+            let gameNumber = "";
+            let tableNumber = "";
+            if (parts[0] === "mafia" && parts.length >= 4) {
+               tournamentIdentity = parts[1];
+               gameNumber = parts[2];
+               tableNumber = parts.slice(3).join("|");
+            } else if (parts.length >= 3) {
+               tableNumber = parts.pop();
+               gameNumber = parts.pop();
+               tournamentIdentity = getTournamentIdentity(parts.join("|"));
+            } else {
+               return null;
+            }
+            const record = { gameNumber, tableNumber };
+            if (tournamentIdentity.startsWith("id:")) {
+               const tournamentId = tournamentIdentity.slice(3);
+               record.tournamentId = /^\d+$/.test(tournamentId) ? Number(tournamentId) : tournamentId;
+            } else if (tournamentIdentity.startsWith("url:")) {
+               record.tournamentUrl = tournamentIdentity.slice(4);
+            } else {
+               record.tournamentId = tournamentIdentity;
+            }
+            return record;
+         }
+         function watchedRecordToKey(record) {
+            if (!record || typeof record !== "object") return "";
+            let tournamentIdentity = "";
+            if (record.tournamentId !== undefined && record.tournamentId !== null && record.tournamentId !== "") {
+               const value = String(record.tournamentId).trim();
+               if (value.startsWith("id:") || value.startsWith("url:")) tournamentIdentity = value;
+               else if (/^\d+$/.test(value)) tournamentIdentity = `id:${value}`;
+               else if (/tournament\//i.test(value)) tournamentIdentity = getTournamentIdentity(value);
+               else tournamentIdentity = value;
+            } else {
+               tournamentIdentity = getTournamentIdentity(record.tournamentUrl || record.url || record.tournament || "");
+            }
+            return makeWatchedKey(tournamentIdentity, record.gameNumber, record.tableNumber);
+         }
+         function normalizeImportedWatchedKey(item) {
+            if (typeof item === "string") {
+               if (item.trim().startsWith("mafia|")) return item.trim();
+               const record = watchedKeyToRecord(item);
+               return record ? watchedRecordToKey(record) : "";
+            }
+            if (item && typeof item === "object") return watchedRecordToKey(item);
+            return "";
+         }
+         function isTournamentWatchedGroups(value) {
+            if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+            const entries = Object.entries(value);
+            return entries.length > 0 && entries.every(([k, v]) => (Array.isArray(v) || (v && typeof v === "object")) && !k.startsWith("mafia|"));
+         }
+         function tournamentGroupsToWatchedMap(groups) {
+            const result = {};
+            if (!groups || typeof groups !== "object") return result;
+            Object.entries(groups).forEach(([tournamentId, games]) => {
+               const addRecord = (item) => {
+                  let record = null;
+                  if (typeof item === "string") {
+                     const parsed = watchedKeyToRecord(item);
+                     record = parsed && (parsed.tournamentId !== undefined || parsed.tournamentUrl !== undefined)
+                        ? parsed
+                        : { tournamentId, gameNumber: item, tableNumber: "" };
+                  } else if (item && typeof item === "object") {
+                     record = { ...item, tournamentId: item.tournamentId ?? item.tournamentUrl ?? tournamentId };
+                  }
+                  const key = record ? watchedRecordToKey(record) : "";
+                  if (key) result[key] = true;
+               };
+               if (Array.isArray(games)) {
+                  games.forEach(addRecord);
+               } else if (games && typeof games === "object") {
+                  Object.entries(games).forEach(([gameNumber, tables]) => {
+                     if (Array.isArray(tables)) tables.forEach((tableNumber) => addRecord({ gameNumber, tableNumber }));
+                     else if (tables && typeof tables === "object") addRecord({ gameNumber, ...tables });
+                     else addRecord({ gameNumber, tableNumber: tables });
+                  });
+               } else if (typeof games === "string") {
+                  addRecord(games);
+               }
+            });
+            return result;
+         }
+         function watchedMapToTournamentGroups(map) {
+            const groups = {};
+            if (!map || typeof map !== "object") return groups;
+            Object.keys(map).filter((k) => map[k]).forEach((key) => {
+               const record = watchedKeyToRecord(key);
+               if (!record) return;
+               const tournamentId = String(record.tournamentId ?? record.tournamentUrl ?? "unknown");
+               if (!groups[tournamentId]) groups[tournamentId] = [];
+               groups[tournamentId].push({ gameNumber: record.gameNumber, tableNumber: record.tableNumber });
+            });
+            return groups;
+         }
+         function watchedRecordsToTournamentGroups(records) {
+            const map = {};
+            (records || []).forEach((record) => {
+               const key = watchedRecordToKey(record);
+               if (key) map[key] = true;
+            });
+            return watchedMapToTournamentGroups(map);
          }
          function watchedBtnHtml(gameKey, isWatched) {
             const label = isWatched ? "Просмотрено" : "Отметить";
@@ -4547,6 +4699,116 @@
                      label.textContent = isWatched
                         ? "Просмотрено"
                         : "Отметить";
+               } else {
+                  el.classList.toggle("watched", isWatched);
+               }
+            });
+         }
+         function exportWatchedGames() {
+            const map = state.watchedGames || {};
+            const keys = Object.keys(map).filter((k) => map[k]);
+            if (!keys.length) {
+               alert("Нет отметок о просмотренных играх для экспорта.");
+               return;
+            }
+            const groups = watchedMapToTournamentGroups(map);
+            const payload = {
+               type: "mafia-watched-games",
+               version: 3,
+               exportedAt: new Date().toISOString(),
+               count: keys.length,
+               watchedGames: groups,
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], {
+               type: "application/json",
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const stamp = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `mafiahub_${stamp}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+         }
+         function extractWatchedKeysFromImport(data) {
+            if (!data) return [];
+            if (Array.isArray(data)) {
+               return data.map((x) => normalizeImportedWatchedKey(x)).filter(Boolean);
+            }
+            if (typeof data === "object") {
+               if (isTournamentWatchedGroups(data.watchedGames)) {
+                  return Object.keys(tournamentGroupsToWatchedMap(data.watchedGames));
+               }
+               if (isTournamentWatchedGroups(data)) {
+                  return Object.keys(tournamentGroupsToWatchedMap(data));
+               }
+               const src =
+                  Array.isArray(data.watchedGames)
+                     ? data.watchedGames
+                     : data.watchedGames && typeof data.watchedGames === "object"
+                       ? Object.keys(data.watchedGames).filter(
+                            (k) => data.watchedGames[k],
+                         )
+                       : Object.keys(data).filter(
+                            (k) => data[k] === true || data[k] === 1,
+                         );
+               return src.map((x) => normalizeImportedWatchedKey(x)).filter(Boolean);
+            }
+            return [];
+         }
+         async function importWatchedGames(event) {
+            const input = event?.target;
+            const file = input?.files?.[0];
+            if (!file) return;
+            try {
+               const text = await readFile(file);
+               const data = JSON.parse(text);
+               const keys = extractWatchedKeysFromImport(data);
+               if (!keys.length) {
+                  alert(
+                     "В файле не найдено отметок о просмотренных играх.",
+                  );
+                  return;
+               }
+               if (!state.watchedGames) state.watchedGames = {};
+               let added = 0;
+               keys.forEach((k) => {
+                  if (!state.watchedGames[k]) {
+                     state.watchedGames[k] = true;
+                     added++;
+                  }
+               });
+               saveWatchedGames(state.watchedGames);
+               refreshWatchedUi();
+               alert(
+                  `Импорт завершён: добавлено ${added} из ${keys.length} отметок (всего ${Object.keys(state.watchedGames).length}).`,
+               );
+            } catch (e) {
+               console.error("Watched import error:", e);
+               alert("Ошибка импорта просмотров: " + e.message);
+            } finally {
+               if (input) input.value = "";
+            }
+         }
+         function refreshWatchedUi() {
+            if (!state.flatGames.length) return;
+            if (state.currentTab === "viz") applyVizFilters();
+            if (state.currentTab === "elo-games") renderEloGamesList();
+            if (
+               !document.getElementById("gameModal").classList.contains("hidden")
+            )
+               applyGameFilter();
+            document.querySelectorAll("[data-game-key]").forEach((el) => {
+               const isWatched = !!state.watchedGames[el.dataset.gameKey];
+               if (el.classList.contains("watched-btn")) {
+                  el.classList.toggle("is-watched", isWatched);
+                  const icon = el.querySelector(".watch-icon");
+                  if (icon) icon.textContent = isWatched ? "✅" : "☐";
+                  const label = el.querySelector(".watch-label");
+                  if (label)
+                     label.textContent = isWatched ? "Просмотрено" : "Отметить";
                } else {
                   el.classList.toggle("watched", isWatched);
                }
