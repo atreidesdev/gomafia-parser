@@ -3083,6 +3083,130 @@
          .role-picker-check { width: 1rem; visibility: hidden; font-weight: 800; }
          .role-picker-option.is-selected .role-picker-check { visibility: visible; }
          .role-picker-hidden { display: none !important; }
+       
+         .filter-panel-grouped {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: stretch;
+            justify-content: flex-start;
+            padding: 1.25rem;
+         }
+         .filter-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            padding: 0.85rem 0.9rem 0.95rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            background: var(--card-bg-subtle);
+         }
+         .filter-section-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+         }
+         .filter-section-fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+            align-items: flex-start;
+         }
+         .filter-section-inline-actions .filter-section-fields {
+            align-items: flex-end;
+         }
+         .watched-controls-panel {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            background: var(--card-bg-subtle);
+         }
+         .watched-controls-panel .filter-section-title {
+            margin-right: 0.25rem;
+         }
+         .watched-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+         }
+       
+          .role-visibility-switch {
+             position: relative;
+             display: inline-grid;
+             grid-template-columns: repeat(3, 1fr);
+             align-items: center;
+             padding: 3px;
+             margin: 0;
+             border: 1px solid var(--border-color);
+             border-radius: 999px;
+             background: var(--card-bg-subtle);
+             box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.06);
+             transition: border-color 0.2s, box-shadow 0.2s;
+          }
+          .role-visibility-switch:hover { border-color: var(--accent); }
+          .role-visibility-switch:has(input:focus-visible) {
+             outline: 2px solid var(--accent);
+             outline-offset: 2px;
+          }
+          .role-visibility-switch input {
+             position: absolute;
+             width: 1px;
+             height: 1px;
+             opacity: 0;
+             pointer-events: none;
+          }
+          .role-visibility-switch label {
+             position: relative;
+             z-index: 1;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             min-width: 6.8em;
+             padding: 0.42rem 0.7rem;
+             border-radius: 999px;
+             color: var(--text-secondary);
+             font-weight: 600;
+             text-align: center;
+             white-space: nowrap;
+             cursor: pointer;
+             transition: color 0.2s;
+          }
+          .role-visibility-switch .switch-slider {
+             position: absolute;
+             top: 3px;
+             bottom: 3px;
+             left: 3px;
+             width: calc((100% - 6px) / 3);
+             border-radius: 999px;
+             background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+             box-shadow: 0 2px 8px rgb(59 130 246 / 0.35);
+             transition: transform 0.24s cubic-bezier(0.34, 1.4, 0.64, 1);
+          }
+          .role-visibility-switch:has(input[value="others"]:checked) .switch-slider { transform: translateX(100%); }
+          .role-visibility-switch:has(input[value="all"]:checked) .switch-slider { transform: translateX(200%); }
+          .role-visibility-switch:has(input[value="none"]:checked) label[for="hideRolesNone"],
+          .role-visibility-switch:has(input[value="others"]:checked) label[for="hideRolesOthers"],
+          .role-visibility-switch:has(input[value="all"]:checked) label[for="hideRolesAll"] {
+             color: #fff;
+             font-weight: 700;
+          }
+          .hidden-role-badge {
+             background: var(--card-bg-subtle) !important;
+             color: var(--text-secondary) !important;
+             border: 1px dashed var(--border-color);
+          }
+          @media (max-width: 640px) {
+             .role-visibility-switch { width: 100%; }
+             .role-visibility-switch label { min-width: 0; padding: 0.42rem 0.45rem; font-size: 0.78rem; }
+          }
        </style>
    </head>
    <body>
@@ -3701,8 +3825,11 @@
                </div>
             </div>
 
-            <div class="filter-panel">
-               <div class="filter-group">
+            <div class="filter-panel filter-panel-grouped">
+               <div class="filter-section">
+                  <div class="filter-section-title">Результат и роли</div>
+                  <div class="filter-section-fields">
+                     <div class="filter-group">
                   <label class="filter-label" for="filterResult">Результат</label><select
                      id="filterResult"
                      class="filter-select"
@@ -3713,13 +3840,18 @@
                      <option value="loss">Поражения ❌</option>
                   </select>
                </div>
-               <div class="filter-group role-picker" data-role-picker="viz" data-role-picker-callback="applyVizFilters">
+                     <div class="filter-group role-picker" data-role-picker="viz" data-role-picker-callback="applyVizFilters">
   <span class="filter-label">Роли</span>
   <button type="button" class="filter-select role-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleRolePicker(this)">Роли: Все</button>
   <div class="role-picker-menu" role="listbox" aria-label="Выбор ролей"><button type="button" class="role-picker-option is-selected" data-role="all" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Все роли</button><button type="button" class="role-picker-option" data-role="peaceful" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Мирный</button><button type="button" class="role-picker-option" data-role="sheriff" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Шериф</button><button type="button" class="role-picker-option" data-role="mafia" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Мафия</button><button type="button" class="role-picker-option" data-role="don" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Дон</button></div>
   <select id="filterPeaceful" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="filterSheriffRole" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="filterMafia" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="filterDon" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select>
 </div>
-               <div class="filter-group">
+                  </div>
+               </div>
+               <div class="filter-section">
+                  <div class="filter-section-title">Качество и статус</div>
+                  <div class="filter-section-fields">
+                     <div class="filter-group">
                   <label class="filter-label" for="filterQuality">Качество игры</label><select
                      id="filterQuality"
                      class="filter-select"
@@ -3730,7 +3862,7 @@
                      <option value="r">Плохо 🔻</option>
                   </select>
                </div>
-               <div class="filter-group">
+                     <div class="filter-group">
                   <label class="filter-label" for="filterLeave">Покидание</label><select
                      id="filterLeave"
                      class="filter-select"
@@ -3741,7 +3873,7 @@
                      <option value="not_lg">Не первый</option>
                   </select>
                </div>
-               <div class="filter-group">
+                     <div class="filter-group">
                   <label class="filter-label" for="filterSheriffDeath">Смерть шерифа</label><select
                      id="filterSheriffDeath"
                      class="filter-select"
@@ -3752,7 +3884,8 @@
                      <option value="no">Жив в 1 ночь 🛡️</option>
                   </select>
                </div>
-               <div class="filter-group">
+                  
+                     <div class="filter-group">
                   <label class="filter-label" for="filterMvp">MVP</label><select
                      id="filterMvp"
                      class="filter-select"
@@ -3763,7 +3896,7 @@
                      <option value="no">Не MVP</option>
                   </select>
                </div>
-               <div class="filter-group">
+                     <div class="filter-group">
                   <label class="filter-label" for="filterLosingMvp">MVP проигравших</label><select
                      id="filterLosingMvp"
                      class="filter-select"
@@ -3774,7 +3907,15 @@
                      <option value="no">Не MVP проигравших</option>
                   </select>
                </div>
-               <div class="filter-group">
+                  
+
+                     </div>
+               </div>
+
+               <div class="filter-section">
+                  <div class="filter-section-title">Турнир и просмотр</div>
+                  <div class="filter-section-fields">
+                     <div class="filter-group">
                   <label class="filter-label" for="filterTournamentType">Тип турнира</label><select
                      id="filterTournamentType"
                      class="filter-select"
@@ -3785,7 +3926,7 @@
                      <option value="individual">Личные 👤</option>
                   </select>
                </div>
-               <div class="filter-group">
+                     <div class="filter-group">
                   <label class="filter-label" for="filterTournamentFinal">Финал</label><select
                      id="filterTournamentFinal"
                      class="filter-select"
@@ -3798,7 +3939,7 @@
                      <option value="not_in_final">Не прошёл в финал ❌</option>
                   </select>
                </div>
-               <div class="filter-group">
+                     <div class="filter-group">
                   <label class="filter-label" for="filterWatched">Просмотрено</label><select
                      id="filterWatched"
                      class="filter-select"
@@ -3809,9 +3950,9 @@
                      <option value="no">Не просмотрено ☐</option>
                   </select>
                </div>
-            </div>
-
-            <div class="legend">
+                  </div>
+               </div>
+            </div><div class="legend">
                <div class="legend-group">
                   <div class="legend-group-title">
                      <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-drama"></use></svg> Роли<span class="lg-count">4</span>
@@ -3986,16 +4127,27 @@
                   <option value="role">По роли 🎭</option>
                   <option value="points">По моим очкам ⭐</option>
                </select>
-               <label
-                  class="toggle-label player-mode-switch"
-                  data-tooltip="Показать все роли или скрыть чужие, оставив только свою"
-                  ><input
-                     type="checkbox"
-                     id="hideRolesToggle"
-                     onchange="toggleHideRoles()"
-                  /><span class="switch-slider" aria-hidden="true"></span><span class="switch-option switch-option-all">Все роли</span><span class="switch-option switch-option-any">Скрыть чужие</span></label
+               <fieldset
+                  class="role-visibility-switch"
+                  data-tooltip="Все роли — показать всё; Скрыть чужие — скрыть роли и баллы остальных (мафия и дон видят свою команду); Скрыть все — скрыть все роли и баллы, включая ваши"
                >
-               <button
+                  <legend class="sr-only">Отображение ролей</legend>
+                  <input type="radio" name="hideRolesMode" id="hideRolesNone" value="none" checked onchange="onRoleVisibilityChange()" />
+                  <label for="hideRolesNone">Все роли</label>
+                  <input type="radio" name="hideRolesMode" id="hideRolesOthers" value="others" onchange="onRoleVisibilityChange()" />
+                  <label for="hideRolesOthers">Скрыть чужие</label>
+                  <input type="radio" name="hideRolesMode" id="hideRolesAll" value="all" onchange="onRoleVisibilityChange()" />
+                  <label for="hideRolesAll">Скрыть все</label>
+                  <span class="switch-slider" aria-hidden="true"></span>
+               </fieldset>
+
+            </div>
+
+            
+            <div class="watched-controls-panel" aria-label="Управление просмотренными играми">
+               <div class="filter-section-title">Просмотренные игры</div>
+               <div class="watched-controls-row">
+                  <button
                   class="chart-export-btn"
                   onclick="exportWatchedGames()" data-tooltip="Скачать отметки о просмотренных играх в JSON"
                >
@@ -4021,9 +4173,9 @@
                >
                   <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-eraser"></use></svg> Сбросить просмотры
                </button>
+               </div>
             </div>
-
-            <div id="filterResultInfo" class="filter-result-info" aria-live="polite"></div>
+<div id="filterResultInfo" class="filter-result-info" aria-live="polite"></div>
             <div id="tournamentsContainer"></div>
          </section>
 
@@ -4719,8 +4871,11 @@
                      style="font-size: 0.8rem; color: var(--text-muted)"
                   ></span>
                </div>
-               <div class="filter-panel" style="margin-bottom: 0">
-                  <div class="filter-group">
+               <div class="filter-panel filter-panel-grouped" style="margin-bottom: 0">
+                  <div class="filter-section">
+                     <div class="filter-section-title">Результат и роли</div>
+                     <div class="filter-section-fields">
+                        <div class="filter-group">
                      <label class="filter-label" for="eloListResult">Результат</label>
                      <select
                         id="eloListResult"
@@ -4732,13 +4887,18 @@
                         <option value="loss">Поражения ❌</option>
                      </select>
                   </div>
-                  <div class="filter-group role-picker" data-role-picker="elo" data-role-picker-callback="onEloListFilterChange">
+                        <div class="filter-group role-picker" data-role-picker="elo" data-role-picker-callback="onEloListFilterChange">
   <span class="filter-label">Роли</span>
   <button type="button" class="filter-select role-picker-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleRolePicker(this)">Роли: Все</button>
   <div class="role-picker-menu" role="listbox" aria-label="Выбор ролей"><button type="button" class="role-picker-option is-selected" data-role="all" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Все роли</button><button type="button" class="role-picker-option" data-role="peaceful" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Мирный</button><button type="button" class="role-picker-option" data-role="sheriff" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Шериф</button><button type="button" class="role-picker-option" data-role="mafia" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Мафия</button><button type="button" class="role-picker-option" data-role="don" onclick="selectRolePickerOption(this)"><span class="role-picker-check">✓</span>Дон</button></div>
   <select id="eloListPeaceful" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="eloListSheriff" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="eloListMafia" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select><select id="eloListDon" class="role-picker-hidden" aria-hidden="true"><option value="all">all</option><option value="yes">yes</option></select>
 </div>
-                  <div class="filter-group">
+                     </div>
+                  </div>
+                  <div class="filter-section">
+                     <div class="filter-section-title">Поиск</div>
+                     <div class="filter-section-fields">
+                        <div class="filter-group">
                      <label class="filter-label">Игрок за столом</label>
                      <input
                         type="text"
@@ -4748,7 +4908,7 @@
                         oninput="onEloListSearchInput()"
                       name="eloListPlayerSearch" autocomplete="off" spellcheck="false"/>
                   </div>
-                  <div class="filter-group">
+                        <div class="filter-group">
                      <label class="filter-label">Турнир</label>
                      <input
                         type="text"
@@ -4758,7 +4918,12 @@
                         oninput="onEloListSearchInput()"
                       name="eloListTournamentSearch" autocomplete="off" spellcheck="false"/>
                   </div>
-                  <div class="filter-group">
+                     </div>
+                  </div>
+                  <div class="filter-section">
+                     <div class="filter-section-title">Качество и статус</div>
+                     <div class="filter-section-fields">
+                        <div class="filter-group">
                      <label class="filter-label" for="eloListQuality">Качество игры</label>
                      <select
                         id="eloListQuality"
@@ -4770,7 +4935,7 @@
                         <option value="r">Плохо 🔻</option>
                      </select>
                   </div>
-                  <div class="filter-group">
+                        <div class="filter-group">
                      <label class="filter-label" for="eloListLeave">Покидание</label>
                      <select
                         id="eloListLeave"
@@ -4782,7 +4947,7 @@
                         <option value="not_lg">Не первый</option>
                      </select>
                   </div>
-                  <div class="filter-group">
+                        <div class="filter-group">
                      <label class="filter-label" for="eloListSheriffDeath">Смерть шерифа</label>
                      <select
                         id="eloListSheriffDeath"
@@ -4794,7 +4959,7 @@
                         <option value="no">Жив в 1 ночь 🛡️</option>
                      </select>
                   </div>
-                  <div class="filter-group">
+                     <div class="filter-group">
                      <label class="filter-label" for="eloListMvp">MVP</label>
                      <select
                         id="eloListMvp"
@@ -4806,7 +4971,7 @@
                         <option value="no">Не MVP</option>
                      </select>
                   </div>
-                  <div class="filter-group">
+                        <div class="filter-group">
                      <label class="filter-label" for="eloListLosingMvp">MVP проигравших</label>
                      <select
                         id="eloListLosingMvp"
@@ -4817,8 +4982,13 @@
                         <option value="yes">Я MVP проигравших 🥈</option>
                         <option value="no">Не MVP проигравших</option>
                      </select>
+                  </div></div>
                   </div>
-                  <div class="filter-group">
+
+                  <div class="filter-section">
+                     <div class="filter-section-title">Турнир и просмотр</div>
+                     <div class="filter-section-fields">
+                        <div class="filter-group">
                      <label class="filter-label" for="eloListTournamentType">Тип турнира</label>
                      <select
                         id="eloListTournamentType"
@@ -4830,7 +5000,7 @@
                         <option value="individual">Личные 👤</option>
                      </select>
                   </div>
-                  <div class="filter-group">
+                        <div class="filter-group">
                      <label class="filter-label" for="eloListTournamentFinal">Финал</label>
                      <select
                         id="eloListTournamentFinal"
@@ -4844,7 +5014,7 @@
                         <option value="not_in_final">Не прошёл в финал ❌</option>
                      </select>
                   </div>
-                  <div class="filter-group">
+                        <div class="filter-group">
                      <label class="filter-label" for="eloListWatched">Просмотрено</label>
                      <select
                         id="eloListWatched"
@@ -4856,7 +5026,7 @@
                         <option value="no">Не просмотрено ☐</option>
                      </select>
                   </div>
-                  <div class="filter-group">
+                        <div class="filter-group">
                      <label class="filter-label">Дата турнира</label>
                      <div style="display: flex; gap: 0.4rem; align-items: center">
                         <input
@@ -4876,7 +5046,12 @@
                         />
                      </div>
                   </div>
-                  <div class="filter-group">
+                     </div>
+                  </div>
+                  <div class="filter-section filter-section-inline-actions">
+                     <div class="filter-section-title">Сортировка</div>
+                     <div class="filter-section-fields">
+                        <div class="filter-group">
                      <label class="filter-label" for="eloListSort">Сортировка списка</label>
                      <select
                         id="eloListSort"
@@ -4891,7 +5066,7 @@
                         <option value="date_old">Сначала старые 📜</option>
                      </select>
                   </div>
-                  <div class="filter-group">
+                        <div class="filter-group">
                      <label class="filter-label">&nbsp;</label>
                      <button
                         class="pill-btn"
@@ -4899,6 +5074,8 @@
                      >
                         <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg> Сбросить
                      </button>
+                  </div>
+                     </div>
                   </div>
                </div>
                <div id="eloListInfo" class="filter-result-info" aria-live="polite"></div>
@@ -5316,7 +5493,7 @@
             playerId: null,
             filters: {},
             sortMode: "date",
-            hideRoles: false,
+            hideRolesMode: "none",
             currentTab: "viz",
             watchedGames: {},
             charts: {
@@ -5451,6 +5628,22 @@
                don: "badge-role-don",
                other: "badge-role-red",
             }[k];
+         }
+         function shouldHidePlayerRole(player, myRoleKey, mode) {
+            if (mode === "all") return true;
+            if (mode !== "others") return false;
+            if (player?.isYou) return false;
+            if (myRoleKey === "mafia" || myRoleKey === "don") {
+               const playerRoleKey = getRoleKey(player?.role);
+               return !(playerRoleKey === "mafia" || playerRoleKey === "don");
+            }
+            return true;
+         }
+         function getCompositionRoleKey(composition, game) {
+            const me = Array.isArray(composition)
+               ? composition.find((p) => p.isYou)
+               : null;
+            return getRoleKey(me ? me.role : game?.role);
          }
          const FIRST_KILL_PLAY_TYPES = ["lg", "b", "g"];
          const PLAY_TYPE_LH_STATUS = {
@@ -6485,7 +6678,7 @@
             state.currentTab = "viz";
             state.filters = {};
             state.sortMode = "date";
-            state.hideRoles = false;
+            state.hideRolesMode = "none";
             state.heatmapDisplayCount = 20;
             state.minSheriffGames = 1;
             state.minJudgeGames = 1;
@@ -6626,8 +6819,12 @@
                   const v = String(el.value ?? "");
                   if (v !== "" && v !== String(def)) params.set(param, v);
                });
-               const hideRolesEl = document.getElementById("hideRolesToggle");
-               if (hideRolesEl?.checked) params.set("hideRoles", "1");
+               const hideMode =
+                  document.querySelector('input[name="hideRolesMode"]:checked')?.value ||
+                  state.hideRolesMode ||
+                  "none";
+               if (hideMode === "others") params.set("hideRoles", "1");
+               else if (hideMode === "all") params.set("hideRoles", "all");
                const playerAnyEl = document.getElementById("playerSearchAnyToggle");
                if (playerAnyEl?.checked) params.set("playerAny", "1");
                const ggYearEl = document.getElementById("ggYearSelect");
@@ -6682,10 +6879,9 @@
                setElValueIfValid(document.getElementById(id), params.get(param));
             });
             if (params.has("hideRoles")) {
-               const hide = params.get("hideRoles") === "1";
-               state.hideRoles = hide;
-               const el = document.getElementById("hideRolesToggle");
-               if (el) el.checked = hide;
+               const raw = params.get("hideRoles");
+               const mode = raw === "all" ? "all" : raw === "1" ? "others" : "none";
+               setRoleVisibilityMode(mode);
             }
             if (params.has("playerAny")) {
                const el = document.getElementById("playerSearchAnyToggle");
@@ -6842,8 +7038,7 @@
                state.targetPlayer,
                state.playerUrl,
             );
-            document.getElementById("hideRolesToggle").checked =
-               state.hideRoles;
+            setRoleVisibilityMode(state.hideRolesMode);
             renderRoleStatsViz();
             renderSeatTable();
             renderInsights();
@@ -8070,6 +8265,7 @@ function renderGameCard(game, tournament) {
       : null;
    const myRole = me ? me.role : game.role;
    const myRoleKey = getRoleKey(myRole);
+   const hideAllRoles = state.hideRolesMode === "all";
    const winnerTitle = getWinnerName(game, myRoleKey);
    const resultBadge = isWin
       ? `<span class="badge" style="background:#d1fae5;color:#065f46;margin-left:auto;">${icon("circle-check")} ${winnerTitle}</span>`
@@ -8129,18 +8325,20 @@ return `<div class="game-card ${isWin ? "is-win" : "is-loss"}${watched ? " watch
   <span style="display:inline-flex;align-items:center;gap:.35rem;flex-wrap:nowrap;white-space:nowrap;">${copyBtn}${searchBtn}${vkBtn}${linkBtn}</span>
 </div>
 ${judgeHtml}
-<div style="display:flex;gap:.35rem;margin-bottom:.5rem;flex-wrap:wrap;align-items:center;"><span class="badge ${getRoleBadgeClass(myRole)}">${myRole || "?"}</span>${resultBadge}</div>
+<div style="display:flex;gap:.35rem;margin-bottom:.5rem;flex-wrap:wrap;align-items:center;">${hideAllRoles ? `<span class="badge hidden-role-badge">Роль скрыта</span>` : `<span class="badge ${getRoleBadgeClass(myRole)}">${myRole || "?"}</span>`}${resultBadge}</div>
 <div class="composition">${formatComposition(game.composition, game)}</div>
 <div class="game-card-watched-row">${watchedBtn}</div>
 </div>`;
 }
          function formatComposition(composition, game) {
             if (!Array.isArray(composition)) return "";
+            const visibilityMode = state.hideRolesMode || "none";
+            const myRoleKey = getCompositionRoleKey(composition, game);
             let html = '<ol class="player-list">';
             composition.forEach((p) => {
                const isYou = p.isYou;
-               const hideThis = state.hideRoles && !isYou;
-               const hidePlayInfo = hideThis;
+               const hideThis = shouldHidePlayerRole(p, myRoleKey, visibilityMode);
+               const hidePlayInfo = visibilityMode === "all" || hideThis;
                const roleClass = hideThis
                   ? "hidden-role"
                   : getRoleClass(p.role);
@@ -8153,7 +8351,9 @@ ${judgeHtml}
                const playIcon = hidePlayInfo ? "" : getPlayIcon(playType);
                const points = p.points !== undefined ? p.points : 0;
                const pointsStr = points > 0 ? `+${points}` : `${points}`;
-               const roleTooltip = `Роль: ${p.role || "—"}${isFk && lhStatus ? ` | ЛХ: ${lhStatus}` : ""}`;
+               const roleTooltip = hideThis
+                  ? "???? ??????"
+                  : `????: ${p.role || "?"}${!hidePlayInfo && isFk && lhStatus ? ` | ??: ${lhStatus}` : ""}`;
                 const breakdown = p.scoreBreakdown || {};
                 const breakdownValue = (key) => {
                    const value = p[`${key}Points`] ?? breakdown[key];
@@ -8168,9 +8368,10 @@ ${judgeHtml}
                    ["Дисциплина", breakdownValue("discipline")],
                    ["Компенсация", breakdownValue("compensation")],
                 ].filter(([, value]) => value !== null);
-                const scoreTooltip = breakdownRows.length
-                   ? `<div class="tq-tooltip-body">${breakdownRows.map(([label, value]) => `<div class="custom-tooltip-row"><span class="tt-role">${label}</span><span class="tt-val ${value > 0 ? "tt-positive" : value < 0 ? "tt-negative" : ""}">${value > 0 ? "+" : ""}${value}</span></div>`).join("")}</div>`
-                   : "";
+                const scoreTooltip =
+                   !hidePlayInfo && breakdownRows.length
+                      ? `<div class="tq-tooltip-body">${breakdownRows.map(([label, value]) => `<div class="custom-tooltip-row"><span class="tt-role">${label}</span><span class="tt-val ${value > 0 ? "tt-positive" : value < 0 ? "tt-negative" : ""}">${value > 0 ? "+" : ""}${value}</span></div>`).join("")}</div>`
+                      : "";
                 const title = "";
                const pointsHtml = hidePlayInfo
                   ? ""
@@ -8190,9 +8391,20 @@ ${judgeHtml}
             return html;
          }
 
-         function toggleHideRoles() {
-            state.hideRoles =
-               document.getElementById("hideRolesToggle").checked;
+         function setRoleVisibilityMode(mode) {
+            state.hideRolesMode =
+               mode === "all" || mode === "others" ? mode : "none";
+            document
+               .querySelectorAll('input[name="hideRolesMode"]')
+               .forEach((el) => {
+                  el.checked = el.value === state.hideRolesMode;
+               });
+         }
+         function onRoleVisibilityChange() {
+            const checked = document.querySelector(
+               'input[name="hideRolesMode"]:checked',
+            );
+            state.hideRolesMode = checked ? checked.value : "none";
             renderTournaments();
             if (
                !document
@@ -12095,13 +12307,15 @@ const item = {
             }
             container.innerHTML = games
                .map((g) => {
+                  const visibilityMode = state.hideRolesMode || "none";
+                  const modalRoleKey = getCompositionRoleKey(g.composition, g);
                   const compHtml =
                      `<div class="composition-grid">` +
                      g.composition
                         .map((p, i) => {
                            const isYou = p.isYou;
-                           const hideThis = state.hideRoles && !isYou;
-                           const hidePlayInfo = hideThis;
+                           const hideThis = shouldHidePlayerRole(p, modalRoleKey, visibilityMode);
+                           const hidePlayInfo = visibilityMode === "all" || hideThis;
                            const roleClass = hideThis
                               ? "hidden-role"
                               : getRoleClass(p.role);
@@ -12137,7 +12351,7 @@ const item = {
                            else if (isLosingMvp)
                               mvpBadgeHtml = `<span class="losing-mvp-badge-inline" title="MVP проигравшей команды">${icon("medal")} MVP</span>`;
                            let titleText = `${p.name}${isYou ? " (Вы)" : ""}`;
-                           if (isFk && lhStatus)
+                           if (!hidePlayInfo && isFk && lhStatus)
                               titleText += ` | ЛХ: ${lhStatus}`;
                            return `<div class="composition-player ${roleClass} ${youClass} ${lgClass}"><div class="player-info" style="display:flex;align-items:center;gap:.4rem;flex:1;min-width:0;"><span class="player-num">${i + 1}.</span><span class="player-name-text" title="${titleText}">${p.name}${isYou ? " (Вы)" : ""}${mvpBadgeHtml}${playIcon ? " " + playIcon : ""}</span></div>${pointsHtml}</div>`;
                         })
@@ -12152,9 +12366,12 @@ const item = {
                   const winnerBadge = g.isWin
                      ? `<span class="badge" style="background:#d1fae5;color:#065f46;">${icon("circle-check")} ${winnerTitle}</span>`
                      : `<span class="badge" style="background:#fee2e2;color:#991b1b;">${icon("circle-x")} ${winnerTitle}</span>`;
-                  const myRoleBadge = myRole
-                     ? `<span class="badge ${getRoleBadgeClass(myRole)}">${myRole}</span>`
-                     : "";
+                  const myRoleBadge =
+                     visibilityMode === "all"
+                        ? `<span class="badge hidden-role-badge">Роль скрыта</span>`
+                        : myRole
+                          ? `<span class="badge ${getRoleBadgeClass(myRole)}">${myRole}</span>`
+                          : "";
 const tableEloBadge = g.averageElo
    ? `<span class="badge" style="background:var(--accent-soft);color:var(--accent);font-size:0.7rem;padding:0.2rem 0.5rem;letter-spacing:0.03em;" title="Среднее ELO стола">📊 ${g.averageElo}</span>`
    : "";
@@ -12485,7 +12702,8 @@ return `<div class="modal-game-card ${g.isWin ? "is-win" : "is-loss"}${watched ?
              const roles = ["peaceful", "sheriff", "mafia", "don"];
              const selected = ids.map((id, index) => document.getElementById(id)?.value === "yes" ? roles[index] : null).filter(Boolean);
              picker.querySelectorAll(".role-picker-option").forEach((item) => item.classList.toggle("is-selected", item.dataset.role === "all" ? selected.length === 0 : selected.includes(item.dataset.role)));
-             picker.querySelector(".role-picker-trigger").textContent = selected.length ? `Роли: ${selected.length}` : "Роли: Все";
+             const labels = { peaceful: "Мир", sheriff: "Шер", mafia: "Маф", don: "Дон" };
+             picker.querySelector(".role-picker-trigger").textContent = selected.length ? `Роли: ${selected.map((r) => labels[r] || r).join(", ")}` : "Роли: Все";
           }
           function toggleRolePicker(trigger) {
              const picker = trigger.closest(".role-picker");
@@ -12503,7 +12721,8 @@ return `<div class="modal-game-card ${g.isWin ? "is-win" : "is-loss"}${watched ?
                 if (selected.length === 4) selected = [];
              }
              allOptions.forEach((item) => item.classList.toggle("is-selected", item.dataset.role === "all" ? selected.length === 0 : selected.includes(item.dataset.role)));
-             picker.querySelector(".role-picker-trigger").textContent = selected.length ? `Роли: ${selected.length}` : "Роли: Все";
+             const labels = { peaceful: "Мир", sheriff: "Шер", mafia: "Маф", don: "Дон" };
+             picker.querySelector(".role-picker-trigger").textContent = selected.length ? `Роли: ${selected.map((r) => labels[r] || r).join(", ")}` : "Роли: Все";
              const ids = picker.dataset.rolePicker === "viz" ? ["filterPeaceful", "filterSheriffRole", "filterMafia", "filterDon"] : ["eloListPeaceful", "eloListSheriff", "eloListMafia", "eloListDon"];
              ids.forEach((id, index) => { const el = document.getElementById(id); if (el) el.value = selected.length && selected.includes(["peaceful", "sheriff", "mafia", "don"][index]) ? "yes" : "all"; });
              const callback = picker.dataset.rolePickerCallback;
