@@ -1,95 +1,107 @@
 {
-  "generated": "2026-12-11T05:55:25.184Z",
+  "generated": "2026-12-27T22:14:59.162Z",
   "files": [
     {
       "filename": "007-все_игры_all.json",
       "playerName": "007",
       "size": 7420751,
-      "modified": "2026-12-11T05:45:21.404Z"
+      "modified": "2026-12-11T05:59:34.723Z"
     },
     {
       "filename": "Воробушек-все_игры_all.json",
       "playerName": "Воробушек",
       "size": 4802834,
-      "modified": "2026-12-11T05:42:19.122Z"
+      "modified": "2026-12-11T05:58:25.742Z"
     },
     {
       "filename": "Градиент-все_игры_all.json",
       "playerName": "Градиент",
       "size": 6566821,
-      "modified": "2026-12-11T05:35:50.673Z"
+      "modified": "2026-12-11T05:57:29.092Z"
     },
     {
       "filename": "ДаФомин-все_игры_all.json",
       "playerName": "ДаФомин",
       "size": 6146642,
-      "modified": "2026-12-11T05:36:29.682Z"
+      "modified": "2026-12-11T05:57:40.658Z"
+    },
+    {
+      "filename": "День-все_игры_all.json",
+      "playerName": "День",
+      "size": 4811683,
+      "modified": "2026-12-27T22:01:36.332Z"
     },
     {
       "filename": "Кр_стный_Отец-все_игры_all.json",
       "playerName": "Кр стный Отец",
       "size": 3071417,
-      "modified": "2026-12-11T05:46:18.226Z"
+      "modified": "2026-12-11T06:00:22.039Z"
     },
     {
       "filename": "Кэтти-все_игры_all.json",
       "playerName": "Кэтти",
       "size": 3716223,
-      "modified": "2026-12-11T05:45:34.678Z"
+      "modified": "2026-12-11T05:59:49.824Z"
     },
     {
       "filename": "Неон-все_игры_all.json",
       "playerName": "Неон",
       "size": 3943777,
-      "modified": "2026-12-11T05:43:23.717Z"
+      "modified": "2026-12-11T05:58:47.863Z"
     },
     {
       "filename": "Оксюморон-все_игры_all.json",
       "playerName": "Оксюморон",
       "size": 4330070,
-      "modified": "2026-12-11T05:42:50.660Z"
+      "modified": "2026-12-11T05:58:36.687Z"
     },
     {
       "filename": "РФ-все_игры_all.json",
       "playerName": "РФ",
       "size": 7008399,
-      "modified": "2026-12-11T05:37:05.031Z"
+      "modified": "2026-12-11T05:57:52.183Z"
+    },
+    {
+      "filename": "Стоников-все_игры_1-2.json",
+      "playerName": "Стоников",
+      "size": 215849,
+      "modified": "2026-12-20T23:26:25.965Z"
     },
     {
       "filename": "Стоников-все_игры_all.json",
       "playerName": "Стоников",
       "size": 5171108,
-      "modified": "2026-12-11T05:37:41.167Z"
+      "modified": "2026-12-11T05:58:03.747Z"
     },
     {
       "filename": "Тихий_Закат-все_игры_all.json",
       "playerName": "Тихий Закат",
       "size": 5111630,
-      "modified": "2026-12-11T05:44:44.299Z"
+      "modified": "2026-12-11T05:59:20.861Z"
     },
     {
       "filename": "Ferrari-все_игры_all.json",
       "playerName": "Ferrari",
       "size": 4547082,
-      "modified": "2026-12-11T05:45:46.790Z"
+      "modified": "2026-12-11T06:00:00.496Z"
     },
     {
       "filename": "Insight-все_игры_all.json",
       "playerName": "Insight",
       "size": 2355178,
-      "modified": "2026-12-11T05:46:29.759Z"
+      "modified": "2026-12-11T06:00:32.919Z"
     },
     {
       "filename": "Lemona-все_игры_all.json",
       "playerName": "Lemona",
       "size": 3079329,
-      "modified": "2026-12-11T05:44:17.339Z"
+      "modified": "2026-12-11T05:59:08.848Z"
     },
     {
       "filename": "Licht-все_игры_all.json",
       "playerName": "Licht",
       "size": 2089170,
-      "modified": "2026-12-11T05:41:47.276Z"
+      "modified": "2026-12-11T05:58:14.419Z"
     },
     {
       "filename": "NFRМL-все_игры_all.json",
@@ -101,13 +113,13 @@
       "filename": "Unicef-все_игры_all.json",
       "playerName": "Unicef",
       "size": 4641744,
-      "modified": "2026-12-11T05:43:41.330Z"
+      "modified": "2026-12-11T05:58:58.361Z"
     },
     {
       "filename": "ZHIREKTOR-все_игры_all.json",
       "playerName": "ZHIREKTOR",
       "size": 3763228,
-      "modified": "2026-12-11T05:46:04.846Z"
+      "modified": "2026-12-11T06:00:12.087Z"
     }
   ]
 }
