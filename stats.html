@@ -3026,19 +3026,19 @@
             content: "";
             position: absolute;
             left: 50%;
-            bottom: -6px;
+            top: -6px;
             width: 12px;
             height: 12px;
             margin-left: -6px;
             background: var(--surface-1);
             border-right: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
-            transform: rotate(45deg);
+            transform: rotate(225deg);
          }
          .custom-tooltip.above::after {
-            bottom: auto;
-            top: -6px;
-            transform: rotate(225deg);
+            top: auto;
+            bottom: -6px;
+            transform: rotate(45deg);
          }
           /* ========== DROPDOWN TEXT ALIGN ========== */
          select.filter-select {
@@ -8353,7 +8353,7 @@ ${judgeHtml}
                const pointsStr = points > 0 ? `+${points}` : `${points}`;
                const roleTooltip = hideThis
                   ? "???? ??????"
-                  : `????: ${p.role || "?"}${!hidePlayInfo && isFk && lhStatus ? ` | ??: ${lhStatus}` : ""}`;
+                  : `${p.role || "?"}${!hidePlayInfo && isFk && lhStatus ? ` | ЛХ: ${lhStatus}` : ""}`;
                 const breakdown = p.scoreBreakdown || {};
                 const breakdownValue = (key) => {
                    const value = p[`${key}Points`] ?? breakdown[key];
