@@ -1,125 +1,119 @@
 {
-  "generated": "2026-12-27T22:14:59.162Z",
+  "generated": "2026-12-28T00:20:56.896Z",
   "files": [
     {
       "filename": "007-все_игры_all.json",
       "playerName": "007",
-      "size": 7420751,
-      "modified": "2026-12-11T05:59:34.723Z"
+      "size": 11838455,
+      "modified": "2026-12-27T23:25:18.028Z"
     },
     {
       "filename": "Воробушек-все_игры_all.json",
       "playerName": "Воробушек",
-      "size": 4802834,
-      "modified": "2026-12-11T05:58:25.742Z"
+      "size": 9733865,
+      "modified": "2026-12-27T22:51:52.673Z"
     },
     {
       "filename": "Градиент-все_игры_all.json",
       "playerName": "Градиент",
-      "size": 6566821,
-      "modified": "2026-12-11T05:57:29.092Z"
+      "size": 11593076,
+      "modified": "2026-12-27T22:22:18.327Z"
     },
     {
       "filename": "ДаФомин-все_игры_all.json",
       "playerName": "ДаФомин",
-      "size": 6146642,
-      "modified": "2026-12-11T05:57:40.658Z"
+      "size": 10760010,
+      "modified": "2026-12-27T22:29:13.186Z"
     },
     {
       "filename": "День-все_игры_all.json",
       "playerName": "День",
       "size": 4811683,
-      "modified": "2026-12-27T22:01:36.332Z"
+      "modified": "2026-12-27T23:53:43.858Z"
     },
     {
       "filename": "Кр_стный_Отец-все_игры_all.json",
       "playerName": "Кр стный Отец",
-      "size": 3071417,
-      "modified": "2026-12-11T06:00:22.039Z"
+      "size": 7293157,
+      "modified": "2026-12-27T23:45:37.636Z"
     },
     {
       "filename": "Кэтти-все_игры_all.json",
       "playerName": "Кэтти",
-      "size": 3716223,
-      "modified": "2026-12-11T05:59:49.824Z"
+      "size": 8552459,
+      "modified": "2026-12-27T23:30:22.494Z"
     },
     {
       "filename": "Неон-все_игры_all.json",
       "playerName": "Неон",
-      "size": 3943777,
-      "modified": "2026-12-11T05:58:47.863Z"
+      "size": 7853233,
+      "modified": "2026-12-27T23:02:33.038Z"
     },
     {
       "filename": "Оксюморон-все_игры_all.json",
       "playerName": "Оксюморон",
-      "size": 4330070,
-      "modified": "2026-12-11T05:58:36.687Z"
+      "size": 8432007,
+      "modified": "2026-12-27T22:57:31.276Z"
     },
     {
       "filename": "РФ-все_игры_all.json",
       "playerName": "РФ",
-      "size": 7008399,
-      "modified": "2026-12-11T05:57:52.183Z"
-    },
-    {
-      "filename": "Стоников-все_игры_1-2.json",
-      "playerName": "Стоников",
-      "size": 215849,
-      "modified": "2026-12-20T23:26:25.965Z"
+      "size": 11556657,
+      "modified": "2026-12-27T22:36:07.926Z"
     },
     {
       "filename": "Стоников-все_игры_all.json",
       "playerName": "Стоников",
-      "size": 5171108,
-      "modified": "2026-12-11T05:58:03.747Z"
+      "size": 10386509,
+      "modified": "2026-12-27T22:42:38.826Z"
     },
     {
       "filename": "Тихий_Закат-все_игры_all.json",
       "playerName": "Тихий Закат",
-      "size": 5111630,
-      "modified": "2026-12-11T05:59:20.861Z"
+      "size": 7815826,
+      "modified": "2026-12-27T23:17:40.922Z"
     },
     {
       "filename": "Ferrari-все_игры_all.json",
       "playerName": "Ferrari",
-      "size": 4547082,
-      "modified": "2026-12-11T06:00:00.496Z"
+      "size": 9700974,
+      "modified": "2026-12-27T23:36:04.567Z"
     },
     {
       "filename": "Insight-все_игры_all.json",
       "playerName": "Insight",
-      "size": 2355178,
-      "modified": "2026-12-11T06:00:32.919Z"
+      "size": 7959198,
+      "modified": "2026-12-27T23:50:30.217Z"
     },
     {
       "filename": "Lemona-все_игры_all.json",
       "playerName": "Lemona",
-      "size": 3079329,
-      "modified": "2026-12-11T05:59:08.848Z"
-    },
-    {
-      "filename": "Licht-все_игры_all.json",
-      "playerName": "Licht",
-      "size": 2089170,
-      "modified": "2026-12-11T05:58:14.419Z"
+      "size": 7466421,
+      "modified": "2026-12-27T23:12:40.137Z"
     },
     {
       "filename": "NFRМL-все_игры_all.json",
       "playerName": "NFRМL",
-      "size": 1975075,
-      "modified": "2026-11-09T19:16:26.818Z"
+      "size": 5658190,
+      "modified": "2026-12-27T22:46:12.603Z"
+    },
+    {
+      "filename": "Paradise-все_игры_all.json",
+      "playerName": "Paradise",
+      "size": 6784648,
+      "modified": "2026-12-27T23:57:43.752Z"
     },
     {
       "filename": "Unicef-все_игры_all.json",
       "playerName": "Unicef",
-      "size": 4641744,
-      "modified": "2026-12-11T05:58:58.361Z"
+      "size": 8283133,
+      "modified": "2026-12-27T23:07:32.918Z"
     },
     {
       "filename": "ZHIREKTOR-все_игры_all.json",
       "playerName": "ZHIREKTOR",
-      "size": 3763228,
-      "modified": "2026-12-11T06:00:12.087Z"
+      "size": 7674661,
+      "modified": "2026-12-27T23:41:05.611Z"
     }
   ]
 }
